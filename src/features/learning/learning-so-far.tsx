@@ -67,7 +67,7 @@ const runs = (i: LearnedItem) => (i.source_runs === null ? 'Supplied' : `${i.sou
 /** The detail panel for one learned item. */
 function ItemSheet({ item, onClose }: { item: LearnedItem | null; onClose: () => void }) {
   return (
-    <DetailSheet open={item !== null} onClose={onClose} title={item?.title ?? ''} description={item ? KIND[item.kind].label : undefined}>
+    <DetailSheet mode="panel" open={item !== null} onClose={onClose} title={item?.title ?? ''} description={item ? KIND[item.kind].label : undefined}>
       {item && (
         <div className="flex flex-col gap-5 p-5">
           <div className="flex flex-wrap items-center gap-2">

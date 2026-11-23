@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { ScrollArea } from '@/components/ui/scroll-area'
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 import { PageContainer } from './page-container'
 
@@ -32,6 +34,7 @@ export function DetailSheet({
   children,
   footer,
   width = 'md',
+  mode = 'page',
 }: {
   open: boolean
   onClose: () => void
@@ -42,7 +45,38 @@ export function DetailSheet({
   footer?: React.ReactNode
   /** How wide the content column is. */
   width?: 'md' | 'lg' | '2xl'
+  /** `panel` keeps a right-hand panel: only for a preview beside a canvas that must stay in view. */
+  mode?: 'page' | 'panel'
 }) {
+  if (mode === 'panel') return <SidePanel open={open} onClose={onClose} title={title} description={description} footer={footer} width={width}>{children}</SidePanel>
+  return <DetailPage open={open} onClose={onClose} title={title} description={description} footer={footer} width={width}>{children}</DetailPage>
+}
+
+type Props = { open: boolean; onClose: () => void; title: React.ReactNode; description?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode; width: 'md' | 'lg' | '2xl' }
+
+function SidePanel({ open, onClose, title, description, children, footer, width }: Props) {
+  return (
+    <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent showCloseButton={false} className={cn('w-full gap-0', width === 'md' && 'data-[side=right]:sm:max-w-md', width === 'lg' && 'data-[side=right]:sm:max-w-lg', width === '2xl' && 'data-[side=right]:sm:max-w-2xl')}>
+        <SheetHeader className="flex-row items-center gap-4 border-b px-6 py-4">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <SheetTitle className="text-section">{title}</SheetTitle>
+            {description ? <SheetDescription>{description}</SheetDescription> : <SheetDescription className="sr-only">Details</SheetDescription>}
+          </div>
+          <SheetClose asChild>
+            <Button variant="ghost" size="icon-sm" className="shrink-0" aria-label="Close"><X aria-hidden="true" /></Button>
+          </SheetClose>
+        </SheetHeader>
+        <ScrollArea className="min-h-0 flex-1 [&_[data-radix-scroll-area-viewport]>div]:!block">
+          <div className="px-6 py-5">{children}</div>
+        </ScrollArea>
+        {footer && <SheetFooter className="flex-row border-t px-6">{footer}</SheetFooter>}
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function DetailPage({ open, onClose, title, description, children, footer, width }: Props) {
   const [root, setRoot] = useState<HTMLElement | null>(null)
   useLayoutEffect(() => setRoot(document.getElementById(ROOT_ID)), [])
 
