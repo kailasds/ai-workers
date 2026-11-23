@@ -46,7 +46,7 @@ it and however small it is. Do not generate UI code until all of them are done.
    - Sections: `Panel` (`src/components/platform/panel.tsx`).
    - Tabs: `TabBar`; page areas: `BannerTabs` inside `SummaryBanner`.
    - Lists: `Pager` / `ListPager` with `ROW_PAGE` (7) or `CARD_PAGE` (9) from `src/lib/list-sizes.ts`.
-   - Explanations: `InfoTip`; deep detail: `DetailSheet`.
+   - Explanations: `InfoTip`; deep detail: `DetailSheet` (renders as a full page with a back button).
    - Status: `StatusBadge`; icons: `lucide-react` only.
 3. Data never lives in a component. Add a typed read to `src/lib/api/*` that calls the real
    endpoint when `USE_MOCK` is false and serves `src/data/mock/*.json` otherwise, in the backend's

@@ -17,7 +17,7 @@ export function MoreFigures() {
   if (!f) return null
   const prev = (n: number | null) => (n === null ? undefined : `prev. ${formatCount(n)}`)
   return (
-    <Panel id="more-figures" title="More figures" icon={TrendingUp} collapsible>
+    <Panel id="more-figures" title="More figures" icon={TrendingUp} collapsible defaultOpen={false}>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard icon={ClipboardCheck} hue="violet" label="Met Definition of Done" value={f.met_dod.value} unit={prev(f.met_dod.previous)} />
         <KpiCard icon={Activity} hue="cyan" label="Runs" value={f.runs.value} unit={prev(f.runs.previous)} />

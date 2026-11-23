@@ -16,11 +16,12 @@ export function IconTile({ icon: Icon, hue, size = 'md' }: { icon: LucideIcon | 
 }
 
 const storeKey = (id: string) => `panel-open:${id}`
-function readOpen(id: string) {
+function readOpen(id: string, fallback: boolean) {
   try {
-    return localStorage.getItem(storeKey(id)) !== 'false'
+    const v = localStorage.getItem(storeKey(id))
+    return v === null ? fallback : v !== 'false'
   } catch {
-    return true
+    return fallback
   }
 }
 
@@ -30,8 +31,8 @@ function readOpen(id: string) {
  * edge to edge. A `collapsible` panel folds to its header (the whole header toggles it); the
  * choice is remembered in this browser.
  */
-export function Panel({ id, title, icon, hue = 'blue', count, aside, flush, collapsible, fill, children, className }: { id: string; title?: string; icon?: LucideIcon; hue?: Hue; count?: number; aside?: React.ReactNode; flush?: boolean; collapsible?: boolean; /** The body takes the panel's full height, for a `Paged fill` list. */ fill?: boolean; children: React.ReactNode; className?: string }) {
-  const [open, setOpen] = useState(() => !collapsible || readOpen(id))
+export function Panel({ id, title, icon, hue = 'blue', count, aside, flush, collapsible, defaultOpen = true, fill, children, className }: { id: string; title?: string; icon?: LucideIcon; hue?: Hue; count?: number; aside?: React.ReactNode; flush?: boolean; collapsible?: boolean; /** A collapsible panel's state before the reader has opened or closed it. */ defaultOpen?: boolean; /** The body takes the panel's full height, for a `Paged fill` list. */ fill?: boolean; children: React.ReactNode; className?: string }) {
+  const [open, setOpen] = useState(() => !collapsible || readOpen(id, defaultOpen))
   const toggle = () =>
     setOpen((o) => {
       try {

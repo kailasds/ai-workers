@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { History } from 'lucide-react'
 import { Card, CardAction, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { ScrollArea } from '@/components/ui/scroll-area'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { DetailSheet } from '@/components/platform/detail-sheet'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { CopyValue } from '@/components/platform/copy-value'
 import { Fact, FactList } from '@/components/platform/fact-list'
@@ -110,21 +109,9 @@ export function RunsTab({ ws, ops = null, selected, onSelect }: { ws: WorkerWork
         </>
       )}
 
-      <Sheet open={open !== null} onOpenChange={(o) => !o && onSelect(null)}>
-        <SheetContent className="w-full gap-0 data-[side=right]:sm:max-w-md">
-          {open && (
-            <>
-              <SheetHeader className="border-b">
-                <SheetTitle className="text-section">Run · {formatRunName(open.completed_at)}</SheetTitle>
-                <SheetDescription>{open.context_label}</SheetDescription>
-              </SheetHeader>
-              <ScrollArea className="min-h-0 flex-1">
-                <RunDetail run={open} ws={ws} />
-              </ScrollArea>
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
+      <DetailSheet open={open !== null} onClose={() => onSelect(null)} title={open ? `Run · ${formatRunName(open.completed_at)}` : ''} description={open?.context_label}>
+        {open && <RunDetail run={open} ws={ws} />}
+      </DetailSheet>
     </Card>
     </div>
   )

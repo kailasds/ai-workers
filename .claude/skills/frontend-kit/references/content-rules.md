@@ -45,8 +45,10 @@ small lucide `Info` button beside the label. The text shows on hover and on keyb
 - Table rows get room: at least `py-3` per cell.
 - Tabs nested under another tab bar use `TabBar variant="sub"` (tinted strip, raised pill), so
   the two levels never look alike.
-- A library or list item opens on its own page with a back button (breadcrumb + `PageHeader`),
-  not a right-hand panel, unless it is a quick preview inside a canvas.
+- An item's detail opens as a page with a back button, never a right-hand panel: a routed page
+  (breadcrumb + `PageHeader`) for library items, or `DetailSheet`, which now renders as a full page
+  in the content area and returns to the same scroll position on Back. Don't use `Sheet` for detail.
+- Overview bands and "More figures" sections start folded; the reader's choice is remembered.
 
 ## 4. Every list is paginated
 

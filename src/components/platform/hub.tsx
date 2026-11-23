@@ -51,7 +51,8 @@ const FIGURES_KEY = 'hub-figures-open'
 
 function readOpen() {
   try {
-    return localStorage.getItem(FIGURES_KEY) !== 'false'
+    // Folded by default; opening it is remembered in this browser.
+    return localStorage.getItem(FIGURES_KEY) === 'true'
   } catch {
     return true
   }

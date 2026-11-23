@@ -232,3 +232,7 @@
     }
   }
 }
+/* A detail page (DetailSheet) sets the current page aside while it is open. */
+body[data-detail-open] #main {
+  display: none;
+}

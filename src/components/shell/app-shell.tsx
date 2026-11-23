@@ -4,6 +4,7 @@ import { PageContainer } from '@/components/platform/page-container'
 import { LoadingRegion } from '@/components/platform/states'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import { DetailRoot } from '@/components/platform/detail-sheet'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { WorkNotices } from './work-notices'
@@ -51,6 +52,7 @@ export function AppShell() {
               </Suspense>
             </PageErrorBoundary>
           </main>
+          <DetailRoot />
         </SidebarInset>
         <WorkNotices />
         <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} features={MOCK_SESSION.features} />
