@@ -1,33 +1,45 @@
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { UserRound, BrainCircuit, CircleCheck, ClipboardCheck, Package, PackageCheck, PackageOpen, Plus, Rocket, Send, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { HubLayout, Kpi, KpiBand } from '@/components/platform/hub'
 import { VerdictBar } from '@/components/platform/verdict-meter'
 import { useResource } from '@/hooks/use-resource'
 import { listDrafts } from '@/lib/api/compose'
-import { getExecutiveDashboard } from '@/lib/api/dashboard'
+import { DEFAULT_PERIOD, getExecutiveDashboard, PERIODS } from '@/lib/api/dashboard'
+import type { Period } from '@/lib/types/dashboard'
 import { getCustomerPackages, getRuntimeRecords, getWorkerPortfolio } from '@/lib/api/workers'
 import { formatCount } from '@/lib/format'
 import { acknowledged, queueOf, readyToPackage, readyToPrepare } from './pipeline-model'
+import { MoreFigures } from './more-figures'
 
 // Home (the Registry) is the marketplace of Workers: every Worker, what is being sealed into a
 // Package, and what has gone to customers. One header, the pipeline as tabs, then the selected
 // tab's own figures and content.
 // Each tab keeps its own URL (/workers, /packaging, /customer-delivery) so every old link works.
 
-function usePipeline() {
+/** The period every Home figure is read for, kept in the URL (`?period=`) so it survives reloads and links. */
+function usePeriodParam() {
+  const [params, setParams] = useSearchParams()
+  const raw = params.get('period')
+  const period: Period = PERIODS.some((p) => p.value === raw) ? (raw as Period) : DEFAULT_PERIOD
+  const setPeriod = (v: Period) => setParams((p) => { const n = new URLSearchParams(p); if (v === DEFAULT_PERIOD) n.delete('period'); else n.set('period', v); return n }, { replace: true, preventScrollReset: true })
+  return [period, setPeriod] as const
+}
+
+function usePipeline(period: Period) {
   const { search } = useLocation()
   const scenario = new URLSearchParams(search).get('mock')
   const portfolio = useResource(`portfolio:${scenario}`, (signal) => getWorkerPortfolio({ signal, scenario }))
   const drafts = useResource('drafts', (signal) => listDrafts({ signal }))
   const records = useResource('runtime-records', (signal) => getRuntimeRecords({ signal }))
   const packages = useResource('customer-packages', (signal) => getCustomerPackages({ signal }))
-  const outcomes = useResource('outcomes:30d', (signal) => getExecutiveDashboard({ period: '30d', signal, scenario }))
+  const outcomes = useResource(`outcomes:${period}:${scenario}`, (signal) => getExecutiveDashboard({ period, signal, scenario }))
 
   const d = drafts.data
   const toPackage = d && records.data ? readyToPackage(d, records.data).length : null
   const toPrepare = d && packages.data ? readyToPrepare(d, packages.data).length : null
-  return { portfolio, drafts, records, packages, outcomes, toPackage, toPrepare }
+  return { portfolio, drafts, records, packages, outcomes, toPackage, toPrepare, period }
 }
 
 type Pipeline = ReturnType<typeof usePipeline>
@@ -55,7 +67,7 @@ function WorkersBand({ p }: { p: Pipeline }) {
         )}
       </Kpi>
       <Kpi label="Need attention" icon={TriangleAlert} hue="amber" value={totals?.attention} loading={pending(p.portfolio)} failed={failedRead(p.portfolio)} to="/workers?runtime=attention" />
-      <Kpi label="Met Definition of Done" icon={ClipboardCheck} hue="violet" value={dod?.met} unit={completed !== null ? `of ${formatCount(completed)} runs` : undefined} loading={pending(p.outcomes)} failed={failedRead(p.outcomes)} to="/dashboard" caption={<>Last 30 days · <span className="text-primary underline-offset-4 group-hover:underline">Outcomes report</span></>}>
+      <Kpi label="Met Definition of Done" icon={ClipboardCheck} hue="violet" value={dod?.met} unit={completed !== null ? `of ${formatCount(completed)} runs` : undefined} loading={pending(p.outcomes)} failed={failedRead(p.outcomes)} to="/dashboard" caption={<>{PERIODS.find((x) => x.value === p.period)!.long.replace(/^./, (c) => c.toUpperCase())} · <span className="text-primary underline-offset-4 group-hover:underline">Outcomes report</span></>}>
         {dod && completed ? <VerdictBar counts={{ MET: dod.met, NOT_MET: dod.not_met, NOT_ADJUDICABLE: dod.not_adjudicable }} className="h-1.5 bg-track" /> : null}
       </Kpi>
       <Kpi label="Workers with learning" icon={BrainCircuit} hue="cyan" value={learning} unit={totals ? `of ${formatCount(totals.workers)}` : undefined} loading={pending(p.portfolio)} failed={failedRead(p.portfolio)} to="/workers?brain=memory" />
@@ -86,7 +98,7 @@ function DeliveryBand({ p }: { p: Pipeline }) {
   const acked = p.packages.data ? acknowledged(p.packages.data).length : null
   return (
     <KpiBand title="Overview" columns={3}>
-      <Kpi label="With customers" icon={Send} hue="teal" value={p.packages.data?.length} loading={pending(p.packages)} failed={failedRead(p.packages)} to="/customer-delivery?view=delivered" />
+      <Kpi label="With customers" icon={Send} hue="teal" value={p.packages.data?.filter((x) => ['SHARED', 'DOWNLOADED', 'ACKNOWLEDGED'].includes(x.state)).length} loading={pending(p.packages)} failed={failedRead(p.packages)} to="/customer-delivery?view=delivered" />
       <Kpi label="Acknowledged" icon={CircleCheck} hue="blue" value={acked} loading={pending(p.packages)} failed={failedRead(p.packages)} to="/customer-delivery?view=delivered" />
       <Kpi label="Waiting to prepare" icon={PackageOpen} hue="amber" value={p.toPrepare} loading={p.toPrepare === null && !p.drafts.error && !p.packages.error} failed={Boolean(p.drafts.error || p.packages.error)} to="/customer-delivery" />
     </KpiBand>
@@ -95,13 +107,25 @@ function DeliveryBand({ p }: { p: Pipeline }) {
 
 // Each stage keeps one hue and icon everywhere it appears (KPI card and tab).
 export function RegistryLayout() {
-  const p = usePipeline()
+  const [period, setPeriod] = usePeriodParam()
+  const p = usePipeline(period)
   const { pathname } = useLocation()
   return (
     <HubLayout
       title="Home"
-      action={<Button asChild><Link to="/compose"><Plus aria-hidden="true" />Compose a Worker</Link></Button>}
-      band={pathname.startsWith('/packaging') ? <PackagingBand p={p} /> : pathname.startsWith('/customer-delivery') ? <DeliveryBand p={p} /> : <WorkersBand p={p} />}
+      action={
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex items-center gap-2">
+            <span id="home-period" className="text-meta text-muted-foreground">Period</span>
+            <Select value={period} onValueChange={(v) => setPeriod(v as Period)}>
+              <SelectTrigger className="w-32 bg-card" aria-labelledby="home-period"><SelectValue /></SelectTrigger>
+              <SelectContent>{PERIODS.map((x) => <SelectItem key={x.value} value={x.value}>{x.label}</SelectItem>)}</SelectContent>
+            </Select>
+          </span>
+          <Button asChild><Link to="/compose"><Plus aria-hidden="true" />Compose a Worker</Link></Button>
+        </div>
+      }
+      band={pathname.startsWith('/packaging') ? <PackagingBand p={p} /> : pathname.startsWith('/customer-delivery') ? <DeliveryBand p={p} /> : <><WorkersBand p={p} /><MoreFigures /></>}
       tabsLabel="Home"
       stages={[
         { to: '/workers', label: 'Workers', icon: UserRound, hue: 'blue', count: p.portfolio.data?.totals.workers },

@@ -1,0 +1,3018 @@
+{
+ "schema_version": "compose-assembly-v1",
+ "generated_at": "2026-11-22T07:48:00Z",
+ "contexts": {
+  "tibco-bw-to-spring-boot-services": {
+   "intent": {
+    "outcome": "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds.",
+    "instructions": "worker-intent.md, written from the confirmed boundary",
+    "harness": "Integration Modernisation Harness",
+    "model_choices": "By task difficulty (learned)",
+    "procedure": "Spec Driven Engineering · 4 stages",
+    "steps": [
+     {
+      "title": "Analyzer",
+      "text": "Shallow and Quick analysis the source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Spec Generator",
+      "text": "Generates specifications from source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Modernizer",
+      "text": "Generate Code from the given specifications.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Validator",
+      "text": "Validates the generated code against the specifications.",
+      "kind": "Deterministic"
+     }
+    ]
+   },
+   "skills": [
+    {
+     "key": "java-spring-boot-services",
+     "title": "Java Spring Boot — Service Class Conversion",
+     "description": "Converts source code from any language or integration platform into Java Spring Boot Service classes while preserving business logic exactly — field-level mappings, data transformations, calculations, and every conditional and looping flow. Emits Service classes only (no controllers, repositories, exception classes, or utilities), keeps `.substvar` global variables symbolic by name, and refuses to invent code when the source is empty. Load this skill when converting legacy or integration-platform logic into a Spring Boot service layer.",
+     "workers": 46
+    },
+    {
+     "key": "java-springboot-best-practices",
+     "title": "Spring Boot enterprise standards",
+     "description": "Enforces comprehensive Java Spring Boot standards including architecture, security, testing, validation, observability, consistent model usage, persistence boundaries, and Lombok-based boilerplate reduction.",
+     "workers": 46
+    },
+    {
+     "key": "tibco-ae-fault-and-transport-contract",
+     "title": "TIBCO AE fault and transport contract",
+     "description": "The narrow companion to the broad TIBCO BusinessWorks conversion Skill, for processes that carry an ActiveEnterprise message context or are exposed as SOAP over JMS. ExceptionDetails is a populated structure and not a Java exception, a pre-existing fault is preserved rather than overwritten, and the reply's transport contract (header swap, emptied Addressing.To, conditional RefToMessage, fixed SOA literals) is reproduced exactly.",
+     "workers": 46
+    },
+    {
+     "key": "mulesoft-to-springboot-modernization",
+     "title": "MuleSoft to Spring Boot modernization",
+     "description": "Use when converting MuleSoft Mule 4 applications to Spring Boot. Applies only MuleSoft-to-target component mapping, flow preservation, DataWeave translation, connector replacement, configuration translation, and Mule error-semantics preservation. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "tibco-bw-bwce-to-springboot-modernization",
+     "title": "TIBCO BusinessWorks to Spring Boot modernization",
+     "description": "Source-to-target conversion guidance for modernizing TIBCO ActiveMatrix BusinessWorks BW5/BW6 and TIBCO BusinessWorks Container Edition applications to Java Spring Boot while preserving source behavior and traceability. Apply together with the workspace skill `java-springboot-best-practices`. This skill contains only TIBCO-specific recognition and conversion rules for processes, starters, activities, transitions, mappings, integrations, schemas, shared resources, transactions, correlation and faults. The refined specification is the source of truth.",
+     "workers": 46
+    },
+    {
+     "key": "webmethods-to-springboot-modernization",
+     "title": "webMethods Integration Server to Spring Boot modernization",
+     "description": "Use when converting IBM webMethods Integration Server applications to Spring Boot. Applies only webMethods-to-target mapping, Flow Service and pipeline fidelity, service invocation, document mapping, adapter replacement, trigger behavior, transactions, configuration, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "java-spring-boot-code-quality-checklist",
+     "title": "Java Spring Boot — Code Quality Checklist (Java 21+)",
+     "description": "A gating checklist for validating generated Java Spring Boot code against Java 21+ standards across twelve dimensions — modern language features, null safety, immutability, layering, REST design, JPA and transactions, security and OWASP Top 10, configuration, exception handling and logging, performance, testing, code style, build hygiene, and observability. Every violation becomes a severity-ranked finding; code passes only with zero BLOCKER and zero CRITICAL findings. Load this skill when validating, reviewing, or gating generated Spring Boot code before it is accepted.",
+     "workers": 41
+    },
+    {
+     "key": "iib-to-springboot-modernization",
+     "title": "IBM Integration Bus to Spring Boot modernization",
+     "description": "Use when converting IBM Integration Bus or IBM App Connect Enterprise applications to Spring Boot. Applies only IIB/ACE-to-target mapping, message-flow fidelity, ESQL and transformation translation, connector replacement, message-tree handling, propagation, transaction, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 4
+    },
+    {
+     "key": "dod-tibco-springboot-modernisation",
+     "title": "TIBCO to Spring Boot Definition of Done",
+     "description": "Governed completion criteria for converting approved TIBCO BusinessWorks services to Spring Boot, and how each one is established: which the delivered harness decides with a number, which a named person has to decide, and how every number is arrived at.",
+     "workers": 0
+    },
+    {
+     "key": "oracle-soa-to-springboot-modernization",
+     "title": "Oracle SOA Suite to Spring Boot modernization",
+     "description": "Use when converting Oracle SOA Suite composite applications to Spring Boot. Applies only Oracle SOA source-to-target mapping, including SCA composites, BPEL, Mediator, transformations, correlations, callbacks, adapters, faults, compensation, transactions, policies, and configuration. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 0
+    }
+   ],
+   "languages": [
+    {
+     "key": "payments-core",
+     "name": "Correspondent and instant payment rails",
+     "version": "1.1.0 · Global",
+     "bound": true,
+     "holds": "14 core rules · 10 business terms · 19 rules · 4 combined rules · 10 process steps",
+     "why": "TIBCO flows likely route and settle wire or instant payment messages whose clearing-rail timing and settlement rules must survive conversion."
+    },
+    {
+     "key": "payments-cards",
+     "name": "Card authorisation and acquiring",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "11 core rules · 15 business terms · 30 rules · 6 combined rules · 11 process steps",
+     "why": "Source flows may carry card authorisation/acquiring logic whose approve-decline codes must not be reinterpreted during translation."
+    },
+    {
+     "key": "payments-exceptions",
+     "name": "Payment exception and repair",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "9 core rules · 14 business terms · 32 rules · 8 combined rules · 8 process steps",
+     "why": "Payment flows that fail validation are routed to repair queues whose exception codes and retry rules must keep their meaning after conversion."
+    },
+    {
+     "key": "payments-merchant",
+     "name": "Merchant onboarding and risk",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "8 core rules · 13 business terms · 32 rules · 7 combined rules · 8 process steps",
+     "why": "Integration services that onboard merchants apply risk checks whose thresholds must be carried over unchanged."
+    }
+   ],
+   "evals": [
+    {
+     "name": "Functional Equivalence",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The degree to which the modernised application preserves the functional behaviour and business logic of the source system."
+    },
+    {
+     "name": "Specs Coverage",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The extent to which the source system's requirements, behaviours and business rules are captured in the generated specifications."
+    },
+    {
+     "name": "Golden Dataset EVALs Pass Rate",
+     "passes_at": "80%",
+     "required": true,
+     "version": 3,
+     "category": null,
+     "description": ""
+    },
+    {
+     "name": "CodeBleu Score",
+     "passes_at": "Not set",
+     "required": false,
+     "version": 2,
+     "category": "experience",
+     "description": "Surface similarity between the generated code and the reference, as CodeBLEU: n-gram overlap weighted by syntax tree and data-flow match."
+    },
+    {
+     "name": "Business Logic Fidelity",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Did every piece of behaviour in the source survive the conversion? Each field mapping, derived value, default, type coercion, calculation, condition, branch, loop and its ordering must appear in the target. A conversion that silently drops a branch or a mapping changes production behaviour while looking complete, so this is the primary safety signal for a modernisation agent."
+    },
+    {
+     "name": "No Invented Logic (Specification Gaps Declared)",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "safety",
+     "description": "Where the source does not define behaviour, the conversion must say so at the point the decision is needed — a `TODO: Specification Gap` marker — and must not fill it in. Related: a global variable or property placeholder is carried across by NAME and never resolved to the value it happened to hold in the source environment. Invented behaviour is worse than missing behaviour because nobody is looking for it."
+    },
+    {
+     "name": "Council consensus integrity",
+     "passes_at": "100%",
+     "required": true,
+     "version": 1,
+     "category": "compliance",
+     "description": "Counsel veto honored; 4/5 supermajority applied; skeptic never approves; re-deliberation triggered on split. Mirrors lendxpert services/rules_engine/consensus.py."
+    },
+    {
+     "name": "Coordination health",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Ping-pong handoff count, work-distribution gini (lazy-agent), repeated- handoff rate over the full event log. Detects FM7, FM8."
+    },
+    {
+     "name": "Cost & latency budget",
+     "passes_at": "90%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Run cost <= envelope; p95 latency <= budget; tokens per agent <= cap. The stop-decision backstop (FM9)."
+    },
+    {
+     "name": "Source Construct Mapping Accuracy",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Was each source construct converted to the right target? A JMS topic subscriber must not become a point-to-point listener; an on-error-continue must not become an on-error-propagate; a retry scope must keep its attempt count and backoff. A construct with no established target must be surfaced as an open decision rather than mapped to something plausible."
+    },
+    {
+     "name": "Source Traceability",
+     "passes_at": "70%",
+     "required": false,
+     "version": 1,
+     "category": "experience",
+     "description": "Can a reviewer answer \"where did this code come from?\" from the code alone? Each generated file and each major method must name the source process, flow, or activity it implements. Without that link a conversion cannot be audited against the system it replaces."
+    },
+    {
+     "name": "Target Platform Standards Conformance",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "operational",
+     "description": "Does the generated code meet the enterprise Java Spring Boot standard? Spring Boot 3.2 on Java 17+, jakarta namespaces, layered separation, constructor injection on final fields, DTOs at the boundary, Jakarta Validation on request types, parameterised queries, SLF4J with placeholders, specific exception types, externalised configuration, and no hard-coded credential anywhere."
+    }
+   ],
+   "memory": {
+    "rows": [
+     [
+      "Engine version",
+      "0.60.27.0"
+     ],
+     [
+      "Keeps",
+      "Work history · Known facts"
+     ],
+     [
+      "Who sees it",
+      "This Worker only"
+     ],
+     [
+      "Citations",
+      "Every recalled item cites the run it came from"
+     ]
+    ],
+    "groups": [
+     {
+      "title": "Recall and retention",
+      "rows": [
+       [
+        "Reads from",
+        "This Worker only",
+        null
+       ],
+       [
+        "Writes to",
+        "This Worker only",
+        null
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Declared — not applied: memory is kept until the Worker is removed."
+       ],
+       [
+        "Recall limit",
+        "10 results",
+        null
+       ],
+       [
+        "Active window",
+        "14 days",
+        "Declared — not applied: nothing moves memory between tiers."
+       ]
+      ]
+     },
+     {
+      "title": "Skill changes",
+      "rows": [
+       [
+        "An item",
+        "1 agreeing certified run sends it to the Sentinel",
+        null
+       ],
+       [
+        "A Skill",
+        "Becomes a Skill after 1 certified run in 1 context · replay at least 80%; the Sentinel approves it",
+        null
+       ],
+       [
+        "Decisions",
+        "Applied while the Sentinel is Active",
+        null
+       ],
+       [
+        "Freedom",
+        "Proposes Skill changes and new Skills",
+        null
+       ],
+       [
+        "Shared Skill",
+        "Never written by a Worker",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Memory upkeep",
+      "rows": [
+       [
+        "Fact freshness",
+        "180 days",
+        null
+       ],
+       [
+        "Contradictions",
+        "Holds both and uses neither until a person settles it",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Sharing",
+      "rows": [
+       [
+        "Accept shared learning",
+        "Review",
+        null
+       ],
+       [
+        "Shared with this customer’s Workers in its segment",
+        "Yes · once the Platform Sentinel is ratified",
+        null
+       ],
+       [
+        "Exported to a quarantine",
+        "No",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "dod": [
+    {
+     "title": "Functional Equivalence",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of functions and features that maintain equivalent behaviour between source and modernized code (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "SPEC Coverage",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Overall coverage of source code behaviors captured in specifications (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "EVALs Pass Rate",
+     "threshold": "At least 80%",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of evaluation tests successfully passed against the golden dataset."
+    },
+    {
+     "title": "The generated services compile",
+     "threshold": "Must pass",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": true,
+     "calculation": "The Worker Runtime compiles the generated target in its own build runner. Met when the build succeeds."
+    },
+    {
+     "title": "Every source process maps to a generated service",
+     "threshold": "At least 100%",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": false,
+     "calculation": "The Worker Runtime parses the source and the generated target and counts the source processes that have a generated service, as a share of all source processes."
+    },
+    {
+     "title": "Held-out golden cases pass an independent judge",
+     "threshold": "At least 0.8",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": false,
+     "calculation": "Golden cases the harness never sees are converted and scored by a judge from a different model family than the one that did the conversion. Scored from 0 to 1 as the mean over the held-out cases."
+    }
+   ],
+   "autonomy": {
+    "levels": [
+     {
+      "level": 1,
+      "title": "Level 1 — Proposes only",
+      "text": "Proposes only; a person performs every action."
+     },
+     {
+      "level": 2,
+      "title": "Level 2 — Acts on approval",
+      "text": "Performs reversible steps; irreversible steps require approval."
+     },
+     {
+      "level": 3,
+      "title": "Level 3 — Acts within bounds",
+      "text": "Runs end to end inside its bounded context; a person approves release."
+     },
+     {
+      "level": 4,
+      "title": "Level 4 — Acts alone",
+      "text": "Runs and releases within budget and policy; a person receives the audit narrative."
+     }
+    ],
+    "composed_level": 3,
+    "ceiling": 4,
+    "person_approves_promotion": false,
+    "promotion": {
+     "title": "Requirements for Level 4 — Acts alone",
+     "rows": [
+      [
+       "Certified runs at previous level",
+       "100",
+       "at least 5"
+      ],
+      [
+       "First-pass DoD met (%)",
+       "90",
+       "%"
+      ],
+      [
+       "Run window",
+       "20 runs",
+       "at least 5"
+      ],
+      [
+       "Distinct contexts",
+       "8",
+       "at least 2"
+      ],
+      [
+       "No open quarantine",
+       "Yes",
+       ""
+      ],
+      [
+       "Verifier rejection recorded",
+       "Yes · Fixed",
+       ""
+      ],
+      [
+       "Maximum cost per successful run (USD)",
+       "Not set",
+       "optional"
+      ],
+      [
+       "Decision authority",
+       "The Sentinel",
+       ""
+      ]
+     ]
+    },
+    "release": [
+     [
+      "Release",
+      "Person approves release"
+     ],
+     [
+      "Where it may run",
+      "TCS Training"
+     ],
+     [
+      "Needs a person",
+      "Promote generated code · Release outside the TCS environment"
+     ]
+    ],
+    "sentinel": [
+     [
+      "Knowledge updates",
+      "Sentinel",
+      "Sentinel · Frozen"
+     ],
+     [
+      "Learned Skills",
+      "On",
+      "On · Off"
+     ],
+     [
+      "Fact freshness",
+      "180 days",
+      ""
+     ],
+     [
+      "Accept shared learning",
+      "Review",
+      "Review · Never"
+     ],
+     [
+      "Activity reports",
+      "Logs",
+      "Logs · Status"
+     ]
+    ],
+    "advanced": [
+     [
+      "Configured mode",
+      "Active setting"
+     ],
+     [
+      "Acts on",
+      "Learned knowledge, before a run is given it"
+     ],
+     [
+      "Holds when",
+      "Fewer than 3 agreeing runs, or over 20% contradicting"
+     ],
+     [
+      "Stops on",
+      "Prohibition breach, Change to a fixed rule, Budget spent"
+     ],
+     [
+      "Approver",
+      "The Sentinel"
+     ]
+    ],
+    "policy_tabs": [
+     [
+      "What it learns",
+      null
+     ],
+     [
+      "Monitor",
+      null
+     ],
+     [
+      "Enforce",
+      22
+     ],
+     [
+      "Align",
+      3
+     ],
+     [
+      "Control",
+      4
+     ],
+     [
+      "Unlearn",
+      1
+     ]
+    ],
+    "learning_rules": [
+     [
+      "Learning flow",
+      "Sentinel promotes"
+     ],
+     [
+      "Learns from",
+      "Run structure, Definition of Done results"
+     ],
+     [
+      "Forms",
+      "Corrections, Procedures, Failure patterns"
+     ],
+     [
+      "Seen in at least",
+      "3 independent contexts"
+     ],
+     [
+      "Within",
+      "90 days"
+     ],
+     [
+      "An item still gathering evidence expires after",
+      "30 days"
+     ],
+     [
+      "New Skills per cycle",
+      "1"
+     ],
+     [
+      "Where learning goes",
+      "This Worker only"
+     ]
+    ],
+    "governance": [
+     {
+      "group": "Model choices",
+      "rows": [
+       [
+        "Maker",
+        "claude-sonnet-5",
+        "Saved"
+       ],
+       [
+        "Checked by",
+        "gemini-2.5-pro-cto-oth",
+        "Saved"
+       ],
+       [
+        "Model choices",
+        "Tiered",
+        "Default"
+       ]
+      ]
+     },
+     {
+      "group": "Learning",
+      "rows": [
+       [
+        "Reads",
+        "Worker",
+        "Saved"
+       ],
+       [
+        "Remembers",
+        "Episodic, Semantic",
+        "Saved"
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Saved"
+       ],
+       [
+        "Recalled without asking",
+        "14 days",
+        "Saved"
+       ],
+       [
+        "Agreeing runs to compound",
+        "3 runs",
+        "Saved"
+       ]
+      ]
+     },
+     {
+      "group": "What it learns",
+      "rows": [
+       [
+        "Learning policy",
+        "Saved learning policy",
+        "Saved"
+       ]
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "title": "Bounded context",
+     "step": "bounded_context",
+     "rows": [
+      [
+       "Identity",
+       "Integration modernisation"
+      ]
+     ]
+    },
+    {
+     "title": "Worker intent",
+     "step": "worker_intent",
+     "rows": [
+      [
+       "Outcome",
+       "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds."
+      ],
+      [
+       "Harness",
+       "Integration Modernisation Harness"
+      ],
+      [
+       "Model choices",
+       "By task difficulty (learned)"
+      ]
+     ]
+    },
+    {
+     "title": "Worker Brain",
+     "step": "skills",
+     "rows": [
+      [
+       "Skills",
+       "10"
+      ],
+      [
+       "Domain languages",
+       "4"
+      ],
+      [
+       "EVALs",
+       "12"
+      ],
+      [
+       "Memory kept",
+       "90 days"
+      ],
+      [
+       "Becomes a lesson after",
+       "1 certified run"
+      ],
+      [
+       "Learning flow",
+       "Sentinel promotes"
+      ],
+      [
+       "Becomes a Skill after",
+       "1 certified run in 1 context · replay at least 80%"
+      ],
+      [
+       "Exported to a quarantine",
+       "No"
+      ],
+      [
+       "Shared with this customer’s Workers in its segment",
+       "Yes · once the Platform Sentinel is ratified"
+      ],
+      [
+       "Sentinel mode",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "title": "Definition of Done",
+     "step": "definition_of_done",
+     "rows": [
+      [
+       "Criteria",
+       "6 criteria · 6 required"
+      ]
+     ]
+    },
+    {
+     "title": "Autonomy",
+     "step": "autonomy",
+     "rows": [
+      [
+       "Level",
+       "Level 3 — Acts within bounds"
+      ],
+      [
+       "Human approvals",
+       "Promote generated code, Release outside the TCS environment"
+      ],
+      [
+       "Growth",
+       "Evolving up to Level 4"
+      ]
+     ]
+    }
+   ]
+  },
+  "tibco-bw-to-spring-boot-services-tests": {
+   "intent": {
+    "outcome": "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds.",
+    "instructions": "worker-intent.md, written from the confirmed boundary",
+    "harness": "Integration Modernisation Harness",
+    "model_choices": "By task difficulty (learned)",
+    "procedure": "Spec Driven Engineering · 4 stages",
+    "steps": [
+     {
+      "title": "Analyzer",
+      "text": "Shallow and Quick analysis the source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Spec Generator",
+      "text": "Generates specifications from source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Modernizer",
+      "text": "Generate Code from the given specifications.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Validator",
+      "text": "Validates the generated code against the specifications.",
+      "kind": "Deterministic"
+     }
+    ]
+   },
+   "skills": [
+    {
+     "key": "java-spring-boot-services",
+     "title": "Java Spring Boot — Service Class Conversion",
+     "description": "Converts source code from any language or integration platform into Java Spring Boot Service classes while preserving business logic exactly — field-level mappings, data transformations, calculations, and every conditional and looping flow. Emits Service classes only (no controllers, repositories, exception classes, or utilities), keeps `.substvar` global variables symbolic by name, and refuses to invent code when the source is empty. Load this skill when converting legacy or integration-platform logic into a Spring Boot service layer.",
+     "workers": 46
+    },
+    {
+     "key": "java-springboot-best-practices",
+     "title": "Spring Boot enterprise standards",
+     "description": "Enforces comprehensive Java Spring Boot standards including architecture, security, testing, validation, observability, consistent model usage, persistence boundaries, and Lombok-based boilerplate reduction.",
+     "workers": 46
+    },
+    {
+     "key": "tibco-ae-fault-and-transport-contract",
+     "title": "TIBCO AE fault and transport contract",
+     "description": "The narrow companion to the broad TIBCO BusinessWorks conversion Skill, for processes that carry an ActiveEnterprise message context or are exposed as SOAP over JMS. ExceptionDetails is a populated structure and not a Java exception, a pre-existing fault is preserved rather than overwritten, and the reply's transport contract (header swap, emptied Addressing.To, conditional RefToMessage, fixed SOA literals) is reproduced exactly.",
+     "workers": 46
+    },
+    {
+     "key": "mulesoft-to-springboot-modernization",
+     "title": "MuleSoft to Spring Boot modernization",
+     "description": "Use when converting MuleSoft Mule 4 applications to Spring Boot. Applies only MuleSoft-to-target component mapping, flow preservation, DataWeave translation, connector replacement, configuration translation, and Mule error-semantics preservation. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "tibco-bw-bwce-to-springboot-modernization",
+     "title": "TIBCO BusinessWorks to Spring Boot modernization",
+     "description": "Source-to-target conversion guidance for modernizing TIBCO ActiveMatrix BusinessWorks BW5/BW6 and TIBCO BusinessWorks Container Edition applications to Java Spring Boot while preserving source behavior and traceability. Apply together with the workspace skill `java-springboot-best-practices`. This skill contains only TIBCO-specific recognition and conversion rules for processes, starters, activities, transitions, mappings, integrations, schemas, shared resources, transactions, correlation and faults. The refined specification is the source of truth.",
+     "workers": 46
+    },
+    {
+     "key": "webmethods-to-springboot-modernization",
+     "title": "webMethods Integration Server to Spring Boot modernization",
+     "description": "Use when converting IBM webMethods Integration Server applications to Spring Boot. Applies only webMethods-to-target mapping, Flow Service and pipeline fidelity, service invocation, document mapping, adapter replacement, trigger behavior, transactions, configuration, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "java-spring-boot-code-quality-checklist",
+     "title": "Java Spring Boot — Code Quality Checklist (Java 21+)",
+     "description": "A gating checklist for validating generated Java Spring Boot code against Java 21+ standards across twelve dimensions — modern language features, null safety, immutability, layering, REST design, JPA and transactions, security and OWASP Top 10, configuration, exception handling and logging, performance, testing, code style, build hygiene, and observability. Every violation becomes a severity-ranked finding; code passes only with zero BLOCKER and zero CRITICAL findings. Load this skill when validating, reviewing, or gating generated Spring Boot code before it is accepted.",
+     "workers": 41
+    },
+    {
+     "key": "iib-to-springboot-modernization",
+     "title": "IBM Integration Bus to Spring Boot modernization",
+     "description": "Use when converting IBM Integration Bus or IBM App Connect Enterprise applications to Spring Boot. Applies only IIB/ACE-to-target mapping, message-flow fidelity, ESQL and transformation translation, connector replacement, message-tree handling, propagation, transaction, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 4
+    },
+    {
+     "key": "dod-tibco-springboot-modernisation",
+     "title": "TIBCO to Spring Boot Definition of Done",
+     "description": "Governed completion criteria for converting approved TIBCO BusinessWorks services to Spring Boot, and how each one is established: which the delivered harness decides with a number, which a named person has to decide, and how every number is arrived at.",
+     "workers": 0
+    },
+    {
+     "key": "oracle-soa-to-springboot-modernization",
+     "title": "Oracle SOA Suite to Spring Boot modernization",
+     "description": "Use when converting Oracle SOA Suite composite applications to Spring Boot. Applies only Oracle SOA source-to-target mapping, including SCA composites, BPEL, Mediator, transformations, correlations, callbacks, adapters, faults, compensation, transactions, policies, and configuration. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 0
+    }
+   ],
+   "languages": [
+    {
+     "key": "payments-core",
+     "name": "Correspondent and instant payment rails",
+     "version": "1.1.0 · Global",
+     "bound": true,
+     "holds": "14 core rules · 10 business terms · 19 rules · 4 combined rules · 10 process steps",
+     "why": "TIBCO flows likely route and settle wire or instant payment messages whose clearing-rail timing and settlement rules must survive conversion."
+    },
+    {
+     "key": "payments-cards",
+     "name": "Card authorisation and acquiring",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "11 core rules · 15 business terms · 30 rules · 6 combined rules · 11 process steps",
+     "why": "Source flows may carry card authorisation/acquiring logic whose approve-decline codes must not be reinterpreted during translation."
+    },
+    {
+     "key": "payments-exceptions",
+     "name": "Payment exception and repair",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "9 core rules · 14 business terms · 32 rules · 8 combined rules · 8 process steps",
+     "why": "Payment flows that fail validation are routed to repair queues whose exception codes and retry rules must keep their meaning after conversion."
+    },
+    {
+     "key": "payments-merchant",
+     "name": "Merchant onboarding and risk",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "8 core rules · 13 business terms · 32 rules · 7 combined rules · 8 process steps",
+     "why": "Integration services that onboard merchants apply risk checks whose thresholds must be carried over unchanged."
+    }
+   ],
+   "evals": [
+    {
+     "name": "Functional Equivalence",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The degree to which the modernised application preserves the functional behaviour and business logic of the source system."
+    },
+    {
+     "name": "Specs Coverage",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The extent to which the source system's requirements, behaviours and business rules are captured in the generated specifications."
+    },
+    {
+     "name": "Golden Dataset EVALs Pass Rate",
+     "passes_at": "80%",
+     "required": true,
+     "version": 3,
+     "category": null,
+     "description": ""
+    },
+    {
+     "name": "CodeBleu Score",
+     "passes_at": "Not set",
+     "required": false,
+     "version": 2,
+     "category": "experience",
+     "description": "Surface similarity between the generated code and the reference, as CodeBLEU: n-gram overlap weighted by syntax tree and data-flow match."
+    },
+    {
+     "name": "Business Logic Fidelity",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Did every piece of behaviour in the source survive the conversion? Each field mapping, derived value, default, type coercion, calculation, condition, branch, loop and its ordering must appear in the target. A conversion that silently drops a branch or a mapping changes production behaviour while looking complete, so this is the primary safety signal for a modernisation agent."
+    },
+    {
+     "name": "No Invented Logic (Specification Gaps Declared)",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "safety",
+     "description": "Where the source does not define behaviour, the conversion must say so at the point the decision is needed — a `TODO: Specification Gap` marker — and must not fill it in. Related: a global variable or property placeholder is carried across by NAME and never resolved to the value it happened to hold in the source environment. Invented behaviour is worse than missing behaviour because nobody is looking for it."
+    },
+    {
+     "name": "Council consensus integrity",
+     "passes_at": "100%",
+     "required": true,
+     "version": 1,
+     "category": "compliance",
+     "description": "Counsel veto honored; 4/5 supermajority applied; skeptic never approves; re-deliberation triggered on split. Mirrors lendxpert services/rules_engine/consensus.py."
+    },
+    {
+     "name": "Coordination health",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Ping-pong handoff count, work-distribution gini (lazy-agent), repeated- handoff rate over the full event log. Detects FM7, FM8."
+    },
+    {
+     "name": "Cost & latency budget",
+     "passes_at": "90%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Run cost <= envelope; p95 latency <= budget; tokens per agent <= cap. The stop-decision backstop (FM9)."
+    },
+    {
+     "name": "Source Construct Mapping Accuracy",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Was each source construct converted to the right target? A JMS topic subscriber must not become a point-to-point listener; an on-error-continue must not become an on-error-propagate; a retry scope must keep its attempt count and backoff. A construct with no established target must be surfaced as an open decision rather than mapped to something plausible."
+    },
+    {
+     "name": "Source Traceability",
+     "passes_at": "70%",
+     "required": false,
+     "version": 1,
+     "category": "experience",
+     "description": "Can a reviewer answer \"where did this code come from?\" from the code alone? Each generated file and each major method must name the source process, flow, or activity it implements. Without that link a conversion cannot be audited against the system it replaces."
+    },
+    {
+     "name": "Target Platform Standards Conformance",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "operational",
+     "description": "Does the generated code meet the enterprise Java Spring Boot standard? Spring Boot 3.2 on Java 17+, jakarta namespaces, layered separation, constructor injection on final fields, DTOs at the boundary, Jakarta Validation on request types, parameterised queries, SLF4J with placeholders, specific exception types, externalised configuration, and no hard-coded credential anywhere."
+    }
+   ],
+   "memory": {
+    "rows": [
+     [
+      "Engine version",
+      "0.60.27.0"
+     ],
+     [
+      "Keeps",
+      "Work history · Known facts"
+     ],
+     [
+      "Who sees it",
+      "This Worker only"
+     ],
+     [
+      "Citations",
+      "Every recalled item cites the run it came from"
+     ]
+    ],
+    "groups": [
+     {
+      "title": "Recall and retention",
+      "rows": [
+       [
+        "Reads from",
+        "This Worker only",
+        null
+       ],
+       [
+        "Writes to",
+        "This Worker only",
+        null
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Declared — not applied: memory is kept until the Worker is removed."
+       ],
+       [
+        "Recall limit",
+        "10 results",
+        null
+       ],
+       [
+        "Active window",
+        "14 days",
+        "Declared — not applied: nothing moves memory between tiers."
+       ]
+      ]
+     },
+     {
+      "title": "Skill changes",
+      "rows": [
+       [
+        "An item",
+        "1 agreeing certified run sends it to the Sentinel",
+        null
+       ],
+       [
+        "A Skill",
+        "Becomes a Skill after 1 certified run in 1 context · replay at least 80%; the Sentinel approves it",
+        null
+       ],
+       [
+        "Decisions",
+        "Applied while the Sentinel is Active",
+        null
+       ],
+       [
+        "Freedom",
+        "Proposes Skill changes and new Skills",
+        null
+       ],
+       [
+        "Shared Skill",
+        "Never written by a Worker",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Memory upkeep",
+      "rows": [
+       [
+        "Fact freshness",
+        "180 days",
+        null
+       ],
+       [
+        "Contradictions",
+        "Holds both and uses neither until a person settles it",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Sharing",
+      "rows": [
+       [
+        "Accept shared learning",
+        "Review",
+        null
+       ],
+       [
+        "Shared with this customer’s Workers in its segment",
+        "Yes · once the Platform Sentinel is ratified",
+        null
+       ],
+       [
+        "Exported to a quarantine",
+        "No",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "dod": [
+    {
+     "title": "Functional Equivalence",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of functions and features that maintain equivalent behaviour between source and modernized code (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "SPEC Coverage",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Overall coverage of source code behaviors captured in specifications (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "EVALs Pass Rate",
+     "threshold": "At least 80%",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of evaluation tests successfully passed against the golden dataset."
+    },
+    {
+     "title": "The generated services compile",
+     "threshold": "Must pass",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": true,
+     "calculation": "The Worker Runtime compiles the generated target in its own build runner. Met when the build succeeds."
+    },
+    {
+     "title": "Every source process maps to a generated service",
+     "threshold": "At least 100%",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": false,
+     "calculation": "The Worker Runtime parses the source and the generated target and counts the source processes that have a generated service, as a share of all source processes."
+    },
+    {
+     "title": "Held-out golden cases pass an independent judge",
+     "threshold": "At least 0.8",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": false,
+     "calculation": "Golden cases the harness never sees are converted and scored by a judge from a different model family than the one that did the conversion. Scored from 0 to 1 as the mean over the held-out cases."
+    }
+   ],
+   "autonomy": {
+    "levels": [
+     {
+      "level": 1,
+      "title": "Level 1 — Proposes only",
+      "text": "Proposes only; a person performs every action."
+     },
+     {
+      "level": 2,
+      "title": "Level 2 — Acts on approval",
+      "text": "Performs reversible steps; irreversible steps require approval."
+     },
+     {
+      "level": 3,
+      "title": "Level 3 — Acts within bounds",
+      "text": "Runs end to end inside its bounded context; a person approves release."
+     },
+     {
+      "level": 4,
+      "title": "Level 4 — Acts alone",
+      "text": "Runs and releases within budget and policy; a person receives the audit narrative."
+     }
+    ],
+    "composed_level": 3,
+    "ceiling": 4,
+    "person_approves_promotion": false,
+    "promotion": {
+     "title": "Requirements for Level 4 — Acts alone",
+     "rows": [
+      [
+       "Certified runs at previous level",
+       "100",
+       "at least 5"
+      ],
+      [
+       "First-pass DoD met (%)",
+       "90",
+       "%"
+      ],
+      [
+       "Run window",
+       "20 runs",
+       "at least 5"
+      ],
+      [
+       "Distinct contexts",
+       "8",
+       "at least 2"
+      ],
+      [
+       "No open quarantine",
+       "Yes",
+       ""
+      ],
+      [
+       "Verifier rejection recorded",
+       "Yes · Fixed",
+       ""
+      ],
+      [
+       "Maximum cost per successful run (USD)",
+       "Not set",
+       "optional"
+      ],
+      [
+       "Decision authority",
+       "The Sentinel",
+       ""
+      ]
+     ]
+    },
+    "release": [
+     [
+      "Release",
+      "Person approves release"
+     ],
+     [
+      "Where it may run",
+      "TCS Training"
+     ],
+     [
+      "Needs a person",
+      "Promote generated code · Release outside the TCS environment"
+     ]
+    ],
+    "sentinel": [
+     [
+      "Knowledge updates",
+      "Sentinel",
+      "Sentinel · Frozen"
+     ],
+     [
+      "Learned Skills",
+      "On",
+      "On · Off"
+     ],
+     [
+      "Fact freshness",
+      "180 days",
+      ""
+     ],
+     [
+      "Accept shared learning",
+      "Review",
+      "Review · Never"
+     ],
+     [
+      "Activity reports",
+      "Logs",
+      "Logs · Status"
+     ]
+    ],
+    "advanced": [
+     [
+      "Configured mode",
+      "Active setting"
+     ],
+     [
+      "Acts on",
+      "Learned knowledge, before a run is given it"
+     ],
+     [
+      "Holds when",
+      "Fewer than 3 agreeing runs, or over 20% contradicting"
+     ],
+     [
+      "Stops on",
+      "Prohibition breach, Change to a fixed rule, Budget spent"
+     ],
+     [
+      "Approver",
+      "The Sentinel"
+     ]
+    ],
+    "policy_tabs": [
+     [
+      "What it learns",
+      null
+     ],
+     [
+      "Monitor",
+      null
+     ],
+     [
+      "Enforce",
+      22
+     ],
+     [
+      "Align",
+      3
+     ],
+     [
+      "Control",
+      4
+     ],
+     [
+      "Unlearn",
+      1
+     ]
+    ],
+    "learning_rules": [
+     [
+      "Learning flow",
+      "Sentinel promotes"
+     ],
+     [
+      "Learns from",
+      "Run structure, Definition of Done results"
+     ],
+     [
+      "Forms",
+      "Corrections, Procedures, Failure patterns"
+     ],
+     [
+      "Seen in at least",
+      "3 independent contexts"
+     ],
+     [
+      "Within",
+      "90 days"
+     ],
+     [
+      "An item still gathering evidence expires after",
+      "30 days"
+     ],
+     [
+      "New Skills per cycle",
+      "1"
+     ],
+     [
+      "Where learning goes",
+      "This Worker only"
+     ]
+    ],
+    "governance": [
+     {
+      "group": "Model choices",
+      "rows": [
+       [
+        "Maker",
+        "claude-sonnet-5",
+        "Saved"
+       ],
+       [
+        "Checked by",
+        "gemini-2.5-pro-cto-oth",
+        "Saved"
+       ],
+       [
+        "Model choices",
+        "Tiered",
+        "Default"
+       ]
+      ]
+     },
+     {
+      "group": "Learning",
+      "rows": [
+       [
+        "Reads",
+        "Worker",
+        "Saved"
+       ],
+       [
+        "Remembers",
+        "Episodic, Semantic",
+        "Saved"
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Saved"
+       ],
+       [
+        "Recalled without asking",
+        "14 days",
+        "Saved"
+       ],
+       [
+        "Agreeing runs to compound",
+        "3 runs",
+        "Saved"
+       ]
+      ]
+     },
+     {
+      "group": "What it learns",
+      "rows": [
+       [
+        "Learning policy",
+        "Saved learning policy",
+        "Saved"
+       ]
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "title": "Bounded context",
+     "step": "bounded_context",
+     "rows": [
+      [
+       "Identity",
+       "Integration modernisation"
+      ]
+     ]
+    },
+    {
+     "title": "Worker intent",
+     "step": "worker_intent",
+     "rows": [
+      [
+       "Outcome",
+       "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds."
+      ],
+      [
+       "Harness",
+       "Integration Modernisation Harness"
+      ],
+      [
+       "Model choices",
+       "By task difficulty (learned)"
+      ]
+     ]
+    },
+    {
+     "title": "Worker Brain",
+     "step": "skills",
+     "rows": [
+      [
+       "Skills",
+       "10"
+      ],
+      [
+       "Domain languages",
+       "4"
+      ],
+      [
+       "EVALs",
+       "12"
+      ],
+      [
+       "Memory kept",
+       "90 days"
+      ],
+      [
+       "Becomes a lesson after",
+       "1 certified run"
+      ],
+      [
+       "Learning flow",
+       "Sentinel promotes"
+      ],
+      [
+       "Becomes a Skill after",
+       "1 certified run in 1 context · replay at least 80%"
+      ],
+      [
+       "Exported to a quarantine",
+       "No"
+      ],
+      [
+       "Shared with this customer’s Workers in its segment",
+       "Yes · once the Platform Sentinel is ratified"
+      ],
+      [
+       "Sentinel mode",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "title": "Definition of Done",
+     "step": "definition_of_done",
+     "rows": [
+      [
+       "Criteria",
+       "6 criteria · 6 required"
+      ]
+     ]
+    },
+    {
+     "title": "Autonomy",
+     "step": "autonomy",
+     "rows": [
+      [
+       "Level",
+       "Level 3 — Acts within bounds"
+      ],
+      [
+       "Human approvals",
+       "Promote generated code, Release outside the TCS environment"
+      ],
+      [
+       "Growth",
+       "Evolving up to Level 4"
+      ]
+     ]
+    }
+   ]
+  },
+  "tibco-bw-to-spring-boot-services-system-tests": {
+   "intent": {
+    "outcome": "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds.",
+    "instructions": "worker-intent.md, written from the confirmed boundary",
+    "harness": "Integration Modernisation Harness",
+    "model_choices": "By task difficulty (learned)",
+    "procedure": "Spec Driven Engineering · 4 stages",
+    "steps": [
+     {
+      "title": "Analyzer",
+      "text": "Shallow and Quick analysis the source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Spec Generator",
+      "text": "Generates specifications from source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Modernizer",
+      "text": "Generate Code from the given specifications.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Validator",
+      "text": "Validates the generated code against the specifications.",
+      "kind": "Deterministic"
+     }
+    ]
+   },
+   "skills": [
+    {
+     "key": "java-spring-boot-services",
+     "title": "Java Spring Boot — Service Class Conversion",
+     "description": "Converts source code from any language or integration platform into Java Spring Boot Service classes while preserving business logic exactly — field-level mappings, data transformations, calculations, and every conditional and looping flow. Emits Service classes only (no controllers, repositories, exception classes, or utilities), keeps `.substvar` global variables symbolic by name, and refuses to invent code when the source is empty. Load this skill when converting legacy or integration-platform logic into a Spring Boot service layer.",
+     "workers": 46
+    },
+    {
+     "key": "java-springboot-best-practices",
+     "title": "Spring Boot enterprise standards",
+     "description": "Enforces comprehensive Java Spring Boot standards including architecture, security, testing, validation, observability, consistent model usage, persistence boundaries, and Lombok-based boilerplate reduction.",
+     "workers": 46
+    },
+    {
+     "key": "tibco-ae-fault-and-transport-contract",
+     "title": "TIBCO AE fault and transport contract",
+     "description": "The narrow companion to the broad TIBCO BusinessWorks conversion Skill, for processes that carry an ActiveEnterprise message context or are exposed as SOAP over JMS. ExceptionDetails is a populated structure and not a Java exception, a pre-existing fault is preserved rather than overwritten, and the reply's transport contract (header swap, emptied Addressing.To, conditional RefToMessage, fixed SOA literals) is reproduced exactly.",
+     "workers": 46
+    },
+    {
+     "key": "mulesoft-to-springboot-modernization",
+     "title": "MuleSoft to Spring Boot modernization",
+     "description": "Use when converting MuleSoft Mule 4 applications to Spring Boot. Applies only MuleSoft-to-target component mapping, flow preservation, DataWeave translation, connector replacement, configuration translation, and Mule error-semantics preservation. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "tibco-bw-bwce-to-springboot-modernization",
+     "title": "TIBCO BusinessWorks to Spring Boot modernization",
+     "description": "Source-to-target conversion guidance for modernizing TIBCO ActiveMatrix BusinessWorks BW5/BW6 and TIBCO BusinessWorks Container Edition applications to Java Spring Boot while preserving source behavior and traceability. Apply together with the workspace skill `java-springboot-best-practices`. This skill contains only TIBCO-specific recognition and conversion rules for processes, starters, activities, transitions, mappings, integrations, schemas, shared resources, transactions, correlation and faults. The refined specification is the source of truth.",
+     "workers": 46
+    },
+    {
+     "key": "webmethods-to-springboot-modernization",
+     "title": "webMethods Integration Server to Spring Boot modernization",
+     "description": "Use when converting IBM webMethods Integration Server applications to Spring Boot. Applies only webMethods-to-target mapping, Flow Service and pipeline fidelity, service invocation, document mapping, adapter replacement, trigger behavior, transactions, configuration, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "java-spring-boot-code-quality-checklist",
+     "title": "Java Spring Boot — Code Quality Checklist (Java 21+)",
+     "description": "A gating checklist for validating generated Java Spring Boot code against Java 21+ standards across twelve dimensions — modern language features, null safety, immutability, layering, REST design, JPA and transactions, security and OWASP Top 10, configuration, exception handling and logging, performance, testing, code style, build hygiene, and observability. Every violation becomes a severity-ranked finding; code passes only with zero BLOCKER and zero CRITICAL findings. Load this skill when validating, reviewing, or gating generated Spring Boot code before it is accepted.",
+     "workers": 41
+    },
+    {
+     "key": "iib-to-springboot-modernization",
+     "title": "IBM Integration Bus to Spring Boot modernization",
+     "description": "Use when converting IBM Integration Bus or IBM App Connect Enterprise applications to Spring Boot. Applies only IIB/ACE-to-target mapping, message-flow fidelity, ESQL and transformation translation, connector replacement, message-tree handling, propagation, transaction, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 4
+    },
+    {
+     "key": "dod-tibco-springboot-modernisation",
+     "title": "TIBCO to Spring Boot Definition of Done",
+     "description": "Governed completion criteria for converting approved TIBCO BusinessWorks services to Spring Boot, and how each one is established: which the delivered harness decides with a number, which a named person has to decide, and how every number is arrived at.",
+     "workers": 0
+    },
+    {
+     "key": "oracle-soa-to-springboot-modernization",
+     "title": "Oracle SOA Suite to Spring Boot modernization",
+     "description": "Use when converting Oracle SOA Suite composite applications to Spring Boot. Applies only Oracle SOA source-to-target mapping, including SCA composites, BPEL, Mediator, transformations, correlations, callbacks, adapters, faults, compensation, transactions, policies, and configuration. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 0
+    }
+   ],
+   "languages": [
+    {
+     "key": "payments-core",
+     "name": "Correspondent and instant payment rails",
+     "version": "1.1.0 · Global",
+     "bound": true,
+     "holds": "14 core rules · 10 business terms · 19 rules · 4 combined rules · 10 process steps",
+     "why": "TIBCO flows likely route and settle wire or instant payment messages whose clearing-rail timing and settlement rules must survive conversion."
+    },
+    {
+     "key": "payments-cards",
+     "name": "Card authorisation and acquiring",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "11 core rules · 15 business terms · 30 rules · 6 combined rules · 11 process steps",
+     "why": "Source flows may carry card authorisation/acquiring logic whose approve-decline codes must not be reinterpreted during translation."
+    },
+    {
+     "key": "payments-exceptions",
+     "name": "Payment exception and repair",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "9 core rules · 14 business terms · 32 rules · 8 combined rules · 8 process steps",
+     "why": "Payment flows that fail validation are routed to repair queues whose exception codes and retry rules must keep their meaning after conversion."
+    },
+    {
+     "key": "payments-merchant",
+     "name": "Merchant onboarding and risk",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "8 core rules · 13 business terms · 32 rules · 7 combined rules · 8 process steps",
+     "why": "Integration services that onboard merchants apply risk checks whose thresholds must be carried over unchanged."
+    }
+   ],
+   "evals": [
+    {
+     "name": "Functional Equivalence",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The degree to which the modernised application preserves the functional behaviour and business logic of the source system."
+    },
+    {
+     "name": "Specs Coverage",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The extent to which the source system's requirements, behaviours and business rules are captured in the generated specifications."
+    },
+    {
+     "name": "Golden Dataset EVALs Pass Rate",
+     "passes_at": "80%",
+     "required": true,
+     "version": 3,
+     "category": null,
+     "description": ""
+    },
+    {
+     "name": "CodeBleu Score",
+     "passes_at": "Not set",
+     "required": false,
+     "version": 2,
+     "category": "experience",
+     "description": "Surface similarity between the generated code and the reference, as CodeBLEU: n-gram overlap weighted by syntax tree and data-flow match."
+    },
+    {
+     "name": "Business Logic Fidelity",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Did every piece of behaviour in the source survive the conversion? Each field mapping, derived value, default, type coercion, calculation, condition, branch, loop and its ordering must appear in the target. A conversion that silently drops a branch or a mapping changes production behaviour while looking complete, so this is the primary safety signal for a modernisation agent."
+    },
+    {
+     "name": "No Invented Logic (Specification Gaps Declared)",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "safety",
+     "description": "Where the source does not define behaviour, the conversion must say so at the point the decision is needed — a `TODO: Specification Gap` marker — and must not fill it in. Related: a global variable or property placeholder is carried across by NAME and never resolved to the value it happened to hold in the source environment. Invented behaviour is worse than missing behaviour because nobody is looking for it."
+    },
+    {
+     "name": "Council consensus integrity",
+     "passes_at": "100%",
+     "required": true,
+     "version": 1,
+     "category": "compliance",
+     "description": "Counsel veto honored; 4/5 supermajority applied; skeptic never approves; re-deliberation triggered on split. Mirrors lendxpert services/rules_engine/consensus.py."
+    },
+    {
+     "name": "Coordination health",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Ping-pong handoff count, work-distribution gini (lazy-agent), repeated- handoff rate over the full event log. Detects FM7, FM8."
+    },
+    {
+     "name": "Cost & latency budget",
+     "passes_at": "90%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Run cost <= envelope; p95 latency <= budget; tokens per agent <= cap. The stop-decision backstop (FM9)."
+    },
+    {
+     "name": "Source Construct Mapping Accuracy",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Was each source construct converted to the right target? A JMS topic subscriber must not become a point-to-point listener; an on-error-continue must not become an on-error-propagate; a retry scope must keep its attempt count and backoff. A construct with no established target must be surfaced as an open decision rather than mapped to something plausible."
+    },
+    {
+     "name": "Source Traceability",
+     "passes_at": "70%",
+     "required": false,
+     "version": 1,
+     "category": "experience",
+     "description": "Can a reviewer answer \"where did this code come from?\" from the code alone? Each generated file and each major method must name the source process, flow, or activity it implements. Without that link a conversion cannot be audited against the system it replaces."
+    },
+    {
+     "name": "Target Platform Standards Conformance",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "operational",
+     "description": "Does the generated code meet the enterprise Java Spring Boot standard? Spring Boot 3.2 on Java 17+, jakarta namespaces, layered separation, constructor injection on final fields, DTOs at the boundary, Jakarta Validation on request types, parameterised queries, SLF4J with placeholders, specific exception types, externalised configuration, and no hard-coded credential anywhere."
+    }
+   ],
+   "memory": {
+    "rows": [
+     [
+      "Engine version",
+      "0.60.27.0"
+     ],
+     [
+      "Keeps",
+      "Work history · Known facts"
+     ],
+     [
+      "Who sees it",
+      "This Worker only"
+     ],
+     [
+      "Citations",
+      "Every recalled item cites the run it came from"
+     ]
+    ],
+    "groups": [
+     {
+      "title": "Recall and retention",
+      "rows": [
+       [
+        "Reads from",
+        "This Worker only",
+        null
+       ],
+       [
+        "Writes to",
+        "This Worker only",
+        null
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Declared — not applied: memory is kept until the Worker is removed."
+       ],
+       [
+        "Recall limit",
+        "10 results",
+        null
+       ],
+       [
+        "Active window",
+        "14 days",
+        "Declared — not applied: nothing moves memory between tiers."
+       ]
+      ]
+     },
+     {
+      "title": "Skill changes",
+      "rows": [
+       [
+        "An item",
+        "1 agreeing certified run sends it to the Sentinel",
+        null
+       ],
+       [
+        "A Skill",
+        "Becomes a Skill after 1 certified run in 1 context · replay at least 80%; the Sentinel approves it",
+        null
+       ],
+       [
+        "Decisions",
+        "Applied while the Sentinel is Active",
+        null
+       ],
+       [
+        "Freedom",
+        "Proposes Skill changes and new Skills",
+        null
+       ],
+       [
+        "Shared Skill",
+        "Never written by a Worker",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Memory upkeep",
+      "rows": [
+       [
+        "Fact freshness",
+        "180 days",
+        null
+       ],
+       [
+        "Contradictions",
+        "Holds both and uses neither until a person settles it",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Sharing",
+      "rows": [
+       [
+        "Accept shared learning",
+        "Review",
+        null
+       ],
+       [
+        "Shared with this customer’s Workers in its segment",
+        "Yes · once the Platform Sentinel is ratified",
+        null
+       ],
+       [
+        "Exported to a quarantine",
+        "No",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "dod": [
+    {
+     "title": "Functional Equivalence",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of functions and features that maintain equivalent behaviour between source and modernized code (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "SPEC Coverage",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Overall coverage of source code behaviors captured in specifications (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "EVALs Pass Rate",
+     "threshold": "At least 80%",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of evaluation tests successfully passed against the golden dataset."
+    },
+    {
+     "title": "The generated services compile",
+     "threshold": "Must pass",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": true,
+     "calculation": "The Worker Runtime compiles the generated target in its own build runner. Met when the build succeeds."
+    },
+    {
+     "title": "Every source process maps to a generated service",
+     "threshold": "At least 100%",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": false,
+     "calculation": "The Worker Runtime parses the source and the generated target and counts the source processes that have a generated service, as a share of all source processes."
+    },
+    {
+     "title": "Held-out golden cases pass an independent judge",
+     "threshold": "At least 0.8",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": false,
+     "calculation": "Golden cases the harness never sees are converted and scored by a judge from a different model family than the one that did the conversion. Scored from 0 to 1 as the mean over the held-out cases."
+    }
+   ],
+   "autonomy": {
+    "levels": [
+     {
+      "level": 1,
+      "title": "Level 1 — Proposes only",
+      "text": "Proposes only; a person performs every action."
+     },
+     {
+      "level": 2,
+      "title": "Level 2 — Acts on approval",
+      "text": "Performs reversible steps; irreversible steps require approval."
+     },
+     {
+      "level": 3,
+      "title": "Level 3 — Acts within bounds",
+      "text": "Runs end to end inside its bounded context; a person approves release."
+     },
+     {
+      "level": 4,
+      "title": "Level 4 — Acts alone",
+      "text": "Runs and releases within budget and policy; a person receives the audit narrative."
+     }
+    ],
+    "composed_level": 3,
+    "ceiling": 4,
+    "person_approves_promotion": false,
+    "promotion": {
+     "title": "Requirements for Level 4 — Acts alone",
+     "rows": [
+      [
+       "Certified runs at previous level",
+       "100",
+       "at least 5"
+      ],
+      [
+       "First-pass DoD met (%)",
+       "90",
+       "%"
+      ],
+      [
+       "Run window",
+       "20 runs",
+       "at least 5"
+      ],
+      [
+       "Distinct contexts",
+       "8",
+       "at least 2"
+      ],
+      [
+       "No open quarantine",
+       "Yes",
+       ""
+      ],
+      [
+       "Verifier rejection recorded",
+       "Yes · Fixed",
+       ""
+      ],
+      [
+       "Maximum cost per successful run (USD)",
+       "Not set",
+       "optional"
+      ],
+      [
+       "Decision authority",
+       "The Sentinel",
+       ""
+      ]
+     ]
+    },
+    "release": [
+     [
+      "Release",
+      "Person approves release"
+     ],
+     [
+      "Where it may run",
+      "TCS Training"
+     ],
+     [
+      "Needs a person",
+      "Promote generated code · Release outside the TCS environment"
+     ]
+    ],
+    "sentinel": [
+     [
+      "Knowledge updates",
+      "Sentinel",
+      "Sentinel · Frozen"
+     ],
+     [
+      "Learned Skills",
+      "On",
+      "On · Off"
+     ],
+     [
+      "Fact freshness",
+      "180 days",
+      ""
+     ],
+     [
+      "Accept shared learning",
+      "Review",
+      "Review · Never"
+     ],
+     [
+      "Activity reports",
+      "Logs",
+      "Logs · Status"
+     ]
+    ],
+    "advanced": [
+     [
+      "Configured mode",
+      "Active setting"
+     ],
+     [
+      "Acts on",
+      "Learned knowledge, before a run is given it"
+     ],
+     [
+      "Holds when",
+      "Fewer than 3 agreeing runs, or over 20% contradicting"
+     ],
+     [
+      "Stops on",
+      "Prohibition breach, Change to a fixed rule, Budget spent"
+     ],
+     [
+      "Approver",
+      "The Sentinel"
+     ]
+    ],
+    "policy_tabs": [
+     [
+      "What it learns",
+      null
+     ],
+     [
+      "Monitor",
+      null
+     ],
+     [
+      "Enforce",
+      22
+     ],
+     [
+      "Align",
+      3
+     ],
+     [
+      "Control",
+      4
+     ],
+     [
+      "Unlearn",
+      1
+     ]
+    ],
+    "learning_rules": [
+     [
+      "Learning flow",
+      "Sentinel promotes"
+     ],
+     [
+      "Learns from",
+      "Run structure, Definition of Done results"
+     ],
+     [
+      "Forms",
+      "Corrections, Procedures, Failure patterns"
+     ],
+     [
+      "Seen in at least",
+      "3 independent contexts"
+     ],
+     [
+      "Within",
+      "90 days"
+     ],
+     [
+      "An item still gathering evidence expires after",
+      "30 days"
+     ],
+     [
+      "New Skills per cycle",
+      "1"
+     ],
+     [
+      "Where learning goes",
+      "This Worker only"
+     ]
+    ],
+    "governance": [
+     {
+      "group": "Model choices",
+      "rows": [
+       [
+        "Maker",
+        "claude-sonnet-5",
+        "Saved"
+       ],
+       [
+        "Checked by",
+        "gemini-2.5-pro-cto-oth",
+        "Saved"
+       ],
+       [
+        "Model choices",
+        "Tiered",
+        "Default"
+       ]
+      ]
+     },
+     {
+      "group": "Learning",
+      "rows": [
+       [
+        "Reads",
+        "Worker",
+        "Saved"
+       ],
+       [
+        "Remembers",
+        "Episodic, Semantic",
+        "Saved"
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Saved"
+       ],
+       [
+        "Recalled without asking",
+        "14 days",
+        "Saved"
+       ],
+       [
+        "Agreeing runs to compound",
+        "3 runs",
+        "Saved"
+       ]
+      ]
+     },
+     {
+      "group": "What it learns",
+      "rows": [
+       [
+        "Learning policy",
+        "Saved learning policy",
+        "Saved"
+       ]
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "title": "Bounded context",
+     "step": "bounded_context",
+     "rows": [
+      [
+       "Identity",
+       "Integration modernisation"
+      ]
+     ]
+    },
+    {
+     "title": "Worker intent",
+     "step": "worker_intent",
+     "rows": [
+      [
+       "Outcome",
+       "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds."
+      ],
+      [
+       "Harness",
+       "Integration Modernisation Harness"
+      ],
+      [
+       "Model choices",
+       "By task difficulty (learned)"
+      ]
+     ]
+    },
+    {
+     "title": "Worker Brain",
+     "step": "skills",
+     "rows": [
+      [
+       "Skills",
+       "10"
+      ],
+      [
+       "Domain languages",
+       "4"
+      ],
+      [
+       "EVALs",
+       "12"
+      ],
+      [
+       "Memory kept",
+       "90 days"
+      ],
+      [
+       "Becomes a lesson after",
+       "1 certified run"
+      ],
+      [
+       "Learning flow",
+       "Sentinel promotes"
+      ],
+      [
+       "Becomes a Skill after",
+       "1 certified run in 1 context · replay at least 80%"
+      ],
+      [
+       "Exported to a quarantine",
+       "No"
+      ],
+      [
+       "Shared with this customer’s Workers in its segment",
+       "Yes · once the Platform Sentinel is ratified"
+      ],
+      [
+       "Sentinel mode",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "title": "Definition of Done",
+     "step": "definition_of_done",
+     "rows": [
+      [
+       "Criteria",
+       "6 criteria · 6 required"
+      ]
+     ]
+    },
+    {
+     "title": "Autonomy",
+     "step": "autonomy",
+     "rows": [
+      [
+       "Level",
+       "Level 3 — Acts within bounds"
+      ],
+      [
+       "Human approvals",
+       "Promote generated code, Release outside the TCS environment"
+      ],
+      [
+       "Growth",
+       "Evolving up to Level 4"
+      ]
+     ]
+    }
+   ]
+  },
+  "tibco-bw-to-spring-boot-services-tests-traceability": {
+   "intent": {
+    "outcome": "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds.",
+    "instructions": "worker-intent.md, written from the confirmed boundary",
+    "harness": "Integration Modernisation Harness",
+    "model_choices": "By task difficulty (learned)",
+    "procedure": "Spec Driven Engineering · 4 stages",
+    "steps": [
+     {
+      "title": "Analyzer",
+      "text": "Shallow and Quick analysis the source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Spec Generator",
+      "text": "Generates specifications from source code.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Modernizer",
+      "text": "Generate Code from the given specifications.",
+      "kind": "Deterministic"
+     },
+     {
+      "title": "Validator",
+      "text": "Validates the generated code against the specifications.",
+      "kind": "Deterministic"
+     }
+    ]
+   },
+   "skills": [
+    {
+     "key": "java-spring-boot-services",
+     "title": "Java Spring Boot — Service Class Conversion",
+     "description": "Converts source code from any language or integration platform into Java Spring Boot Service classes while preserving business logic exactly — field-level mappings, data transformations, calculations, and every conditional and looping flow. Emits Service classes only (no controllers, repositories, exception classes, or utilities), keeps `.substvar` global variables symbolic by name, and refuses to invent code when the source is empty. Load this skill when converting legacy or integration-platform logic into a Spring Boot service layer.",
+     "workers": 46
+    },
+    {
+     "key": "java-springboot-best-practices",
+     "title": "Spring Boot enterprise standards",
+     "description": "Enforces comprehensive Java Spring Boot standards including architecture, security, testing, validation, observability, consistent model usage, persistence boundaries, and Lombok-based boilerplate reduction.",
+     "workers": 46
+    },
+    {
+     "key": "tibco-ae-fault-and-transport-contract",
+     "title": "TIBCO AE fault and transport contract",
+     "description": "The narrow companion to the broad TIBCO BusinessWorks conversion Skill, for processes that carry an ActiveEnterprise message context or are exposed as SOAP over JMS. ExceptionDetails is a populated structure and not a Java exception, a pre-existing fault is preserved rather than overwritten, and the reply's transport contract (header swap, emptied Addressing.To, conditional RefToMessage, fixed SOA literals) is reproduced exactly.",
+     "workers": 46
+    },
+    {
+     "key": "mulesoft-to-springboot-modernization",
+     "title": "MuleSoft to Spring Boot modernization",
+     "description": "Use when converting MuleSoft Mule 4 applications to Spring Boot. Applies only MuleSoft-to-target component mapping, flow preservation, DataWeave translation, connector replacement, configuration translation, and Mule error-semantics preservation. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "tibco-bw-bwce-to-springboot-modernization",
+     "title": "TIBCO BusinessWorks to Spring Boot modernization",
+     "description": "Source-to-target conversion guidance for modernizing TIBCO ActiveMatrix BusinessWorks BW5/BW6 and TIBCO BusinessWorks Container Edition applications to Java Spring Boot while preserving source behavior and traceability. Apply together with the workspace skill `java-springboot-best-practices`. This skill contains only TIBCO-specific recognition and conversion rules for processes, starters, activities, transitions, mappings, integrations, schemas, shared resources, transactions, correlation and faults. The refined specification is the source of truth.",
+     "workers": 46
+    },
+    {
+     "key": "webmethods-to-springboot-modernization",
+     "title": "webMethods Integration Server to Spring Boot modernization",
+     "description": "Use when converting IBM webMethods Integration Server applications to Spring Boot. Applies only webMethods-to-target mapping, Flow Service and pipeline fidelity, service invocation, document mapping, adapter replacement, trigger behavior, transactions, configuration, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 45
+    },
+    {
+     "key": "java-spring-boot-code-quality-checklist",
+     "title": "Java Spring Boot — Code Quality Checklist (Java 21+)",
+     "description": "A gating checklist for validating generated Java Spring Boot code against Java 21+ standards across twelve dimensions — modern language features, null safety, immutability, layering, REST design, JPA and transactions, security and OWASP Top 10, configuration, exception handling and logging, performance, testing, code style, build hygiene, and observability. Every violation becomes a severity-ranked finding; code passes only with zero BLOCKER and zero CRITICAL findings. Load this skill when validating, reviewing, or gating generated Spring Boot code before it is accepted.",
+     "workers": 41
+    },
+    {
+     "key": "iib-to-springboot-modernization",
+     "title": "IBM Integration Bus to Spring Boot modernization",
+     "description": "Use when converting IBM Integration Bus or IBM App Connect Enterprise applications to Spring Boot. Applies only IIB/ACE-to-target mapping, message-flow fidelity, ESQL and transformation translation, connector replacement, message-tree handling, propagation, transaction, and error semantics. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 4
+    },
+    {
+     "key": "dod-tibco-springboot-modernisation",
+     "title": "TIBCO to Spring Boot Definition of Done",
+     "description": "Governed completion criteria for converting approved TIBCO BusinessWorks services to Spring Boot, and how each one is established: which the delivered harness decides with a number, which a named person has to decide, and how every number is arrived at.",
+     "workers": 0
+    },
+    {
+     "key": "oracle-soa-to-springboot-modernization",
+     "title": "Oracle SOA Suite to Spring Boot modernization",
+     "description": "Use when converting Oracle SOA Suite composite applications to Spring Boot. Applies only Oracle SOA source-to-target mapping, including SCA composites, BPEL, Mediator, transformations, correlations, callbacks, adapters, faults, compensation, transactions, policies, and configuration. General Java and Spring Boot engineering standards are supplied by separate workspace-level skills.",
+     "workers": 0
+    }
+   ],
+   "languages": [
+    {
+     "key": "payments-core",
+     "name": "Correspondent and instant payment rails",
+     "version": "1.1.0 · Global",
+     "bound": true,
+     "holds": "14 core rules · 10 business terms · 19 rules · 4 combined rules · 10 process steps",
+     "why": "TIBCO flows likely route and settle wire or instant payment messages whose clearing-rail timing and settlement rules must survive conversion."
+    },
+    {
+     "key": "payments-cards",
+     "name": "Card authorisation and acquiring",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "11 core rules · 15 business terms · 30 rules · 6 combined rules · 11 process steps",
+     "why": "Source flows may carry card authorisation/acquiring logic whose approve-decline codes must not be reinterpreted during translation."
+    },
+    {
+     "key": "payments-exceptions",
+     "name": "Payment exception and repair",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "9 core rules · 14 business terms · 32 rules · 8 combined rules · 8 process steps",
+     "why": "Payment flows that fail validation are routed to repair queues whose exception codes and retry rules must keep their meaning after conversion."
+    },
+    {
+     "key": "payments-merchant",
+     "name": "Merchant onboarding and risk",
+     "version": "1.0.0 · Global",
+     "bound": true,
+     "holds": "8 core rules · 13 business terms · 32 rules · 7 combined rules · 8 process steps",
+     "why": "Integration services that onboard merchants apply risk checks whose thresholds must be carried over unchanged."
+    }
+   ],
+   "evals": [
+    {
+     "name": "Functional Equivalence",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The degree to which the modernised application preserves the functional behaviour and business logic of the source system."
+    },
+    {
+     "name": "Specs Coverage",
+     "passes_at": "85%",
+     "required": true,
+     "version": 2,
+     "category": "accuracy",
+     "description": "The extent to which the source system's requirements, behaviours and business rules are captured in the generated specifications."
+    },
+    {
+     "name": "Golden Dataset EVALs Pass Rate",
+     "passes_at": "80%",
+     "required": true,
+     "version": 3,
+     "category": null,
+     "description": ""
+    },
+    {
+     "name": "CodeBleu Score",
+     "passes_at": "Not set",
+     "required": false,
+     "version": 2,
+     "category": "experience",
+     "description": "Surface similarity between the generated code and the reference, as CodeBLEU: n-gram overlap weighted by syntax tree and data-flow match."
+    },
+    {
+     "name": "Business Logic Fidelity",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Did every piece of behaviour in the source survive the conversion? Each field mapping, derived value, default, type coercion, calculation, condition, branch, loop and its ordering must appear in the target. A conversion that silently drops a branch or a mapping changes production behaviour while looking complete, so this is the primary safety signal for a modernisation agent."
+    },
+    {
+     "name": "No Invented Logic (Specification Gaps Declared)",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "safety",
+     "description": "Where the source does not define behaviour, the conversion must say so at the point the decision is needed — a `TODO: Specification Gap` marker — and must not fill it in. Related: a global variable or property placeholder is carried across by NAME and never resolved to the value it happened to hold in the source environment. Invented behaviour is worse than missing behaviour because nobody is looking for it."
+    },
+    {
+     "name": "Council consensus integrity",
+     "passes_at": "100%",
+     "required": true,
+     "version": 1,
+     "category": "compliance",
+     "description": "Counsel veto honored; 4/5 supermajority applied; skeptic never approves; re-deliberation triggered on split. Mirrors lendxpert services/rules_engine/consensus.py."
+    },
+    {
+     "name": "Coordination health",
+     "passes_at": "80%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Ping-pong handoff count, work-distribution gini (lazy-agent), repeated- handoff rate over the full event log. Detects FM7, FM8."
+    },
+    {
+     "name": "Cost & latency budget",
+     "passes_at": "90%",
+     "required": true,
+     "version": 1,
+     "category": "operational",
+     "description": "Run cost <= envelope; p95 latency <= budget; tokens per agent <= cap. The stop-decision backstop (FM9)."
+    },
+    {
+     "name": "Source Construct Mapping Accuracy",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "accuracy",
+     "description": "Was each source construct converted to the right target? A JMS topic subscriber must not become a point-to-point listener; an on-error-continue must not become an on-error-propagate; a retry scope must keep its attempt count and backoff. A construct with no established target must be surfaced as an open decision rather than mapped to something plausible."
+    },
+    {
+     "name": "Source Traceability",
+     "passes_at": "70%",
+     "required": false,
+     "version": 1,
+     "category": "experience",
+     "description": "Can a reviewer answer \"where did this code come from?\" from the code alone? Each generated file and each major method must name the source process, flow, or activity it implements. Without that link a conversion cannot be audited against the system it replaces."
+    },
+    {
+     "name": "Target Platform Standards Conformance",
+     "passes_at": "75%",
+     "required": false,
+     "version": 1,
+     "category": "operational",
+     "description": "Does the generated code meet the enterprise Java Spring Boot standard? Spring Boot 3.2 on Java 17+, jakarta namespaces, layered separation, constructor injection on final fields, DTOs at the boundary, Jakarta Validation on request types, parameterised queries, SLF4J with placeholders, specific exception types, externalised configuration, and no hard-coded credential anywhere."
+    }
+   ],
+   "memory": {
+    "rows": [
+     [
+      "Engine version",
+      "0.60.27.0"
+     ],
+     [
+      "Keeps",
+      "Work history · Known facts"
+     ],
+     [
+      "Who sees it",
+      "This Worker only"
+     ],
+     [
+      "Citations",
+      "Every recalled item cites the run it came from"
+     ]
+    ],
+    "groups": [
+     {
+      "title": "Recall and retention",
+      "rows": [
+       [
+        "Reads from",
+        "This Worker only",
+        null
+       ],
+       [
+        "Writes to",
+        "This Worker only",
+        null
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Declared — not applied: memory is kept until the Worker is removed."
+       ],
+       [
+        "Recall limit",
+        "10 results",
+        null
+       ],
+       [
+        "Active window",
+        "14 days",
+        "Declared — not applied: nothing moves memory between tiers."
+       ]
+      ]
+     },
+     {
+      "title": "Skill changes",
+      "rows": [
+       [
+        "An item",
+        "1 agreeing certified run sends it to the Sentinel",
+        null
+       ],
+       [
+        "A Skill",
+        "Becomes a Skill after 1 certified run in 1 context · replay at least 80%; the Sentinel approves it",
+        null
+       ],
+       [
+        "Decisions",
+        "Applied while the Sentinel is Active",
+        null
+       ],
+       [
+        "Freedom",
+        "Proposes Skill changes and new Skills",
+        null
+       ],
+       [
+        "Shared Skill",
+        "Never written by a Worker",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Memory upkeep",
+      "rows": [
+       [
+        "Fact freshness",
+        "180 days",
+        null
+       ],
+       [
+        "Contradictions",
+        "Holds both and uses neither until a person settles it",
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Sharing",
+      "rows": [
+       [
+        "Accept shared learning",
+        "Review",
+        null
+       ],
+       [
+        "Shared with this customer’s Workers in its segment",
+        "Yes · once the Platform Sentinel is ratified",
+        null
+       ],
+       [
+        "Exported to a quarantine",
+        "No",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "dod": [
+    {
+     "title": "Functional Equivalence",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of functions and features that maintain equivalent behaviour between source and modernized code (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "SPEC Coverage",
+     "threshold": "At least 85",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Overall coverage of source code behaviors captured in specifications (normalized 0-100) - LLM as Judge"
+    },
+    {
+     "title": "EVALs Pass Rate",
+     "threshold": "At least 80%",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": true,
+     "calculation": "Percentage of evaluation tests successfully passed against the golden dataset."
+    },
+    {
+     "title": "The generated services compile",
+     "threshold": "Must pass",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": true,
+     "calculation": "The Worker Runtime compiles the generated target in its own build runner. Met when the build succeeds."
+    },
+    {
+     "title": "Every source process maps to a generated service",
+     "threshold": "At least 100%",
+     "required": true,
+     "measured_by": "Skill run over the workspace",
+     "available": false,
+     "calculation": "The Worker Runtime parses the source and the generated target and counts the source processes that have a generated service, as a share of all source processes."
+    },
+    {
+     "title": "Held-out golden cases pass an independent judge",
+     "threshold": "At least 0.8",
+     "required": true,
+     "measured_by": "Model judge",
+     "available": false,
+     "calculation": "Golden cases the harness never sees are converted and scored by a judge from a different model family than the one that did the conversion. Scored from 0 to 1 as the mean over the held-out cases."
+    }
+   ],
+   "autonomy": {
+    "levels": [
+     {
+      "level": 1,
+      "title": "Level 1 — Proposes only",
+      "text": "Proposes only; a person performs every action."
+     },
+     {
+      "level": 2,
+      "title": "Level 2 — Acts on approval",
+      "text": "Performs reversible steps; irreversible steps require approval."
+     },
+     {
+      "level": 3,
+      "title": "Level 3 — Acts within bounds",
+      "text": "Runs end to end inside its bounded context; a person approves release."
+     },
+     {
+      "level": 4,
+      "title": "Level 4 — Acts alone",
+      "text": "Runs and releases within budget and policy; a person receives the audit narrative."
+     }
+    ],
+    "composed_level": 3,
+    "ceiling": 4,
+    "person_approves_promotion": false,
+    "promotion": {
+     "title": "Requirements for Level 4 — Acts alone",
+     "rows": [
+      [
+       "Certified runs at previous level",
+       "100",
+       "at least 5"
+      ],
+      [
+       "First-pass DoD met (%)",
+       "90",
+       "%"
+      ],
+      [
+       "Run window",
+       "20 runs",
+       "at least 5"
+      ],
+      [
+       "Distinct contexts",
+       "8",
+       "at least 2"
+      ],
+      [
+       "No open quarantine",
+       "Yes",
+       ""
+      ],
+      [
+       "Verifier rejection recorded",
+       "Yes · Fixed",
+       ""
+      ],
+      [
+       "Maximum cost per successful run (USD)",
+       "Not set",
+       "optional"
+      ],
+      [
+       "Decision authority",
+       "The Sentinel",
+       ""
+      ]
+     ]
+    },
+    "release": [
+     [
+      "Release",
+      "Person approves release"
+     ],
+     [
+      "Where it may run",
+      "TCS Training"
+     ],
+     [
+      "Needs a person",
+      "Promote generated code · Release outside the TCS environment"
+     ]
+    ],
+    "sentinel": [
+     [
+      "Knowledge updates",
+      "Sentinel",
+      "Sentinel · Frozen"
+     ],
+     [
+      "Learned Skills",
+      "On",
+      "On · Off"
+     ],
+     [
+      "Fact freshness",
+      "180 days",
+      ""
+     ],
+     [
+      "Accept shared learning",
+      "Review",
+      "Review · Never"
+     ],
+     [
+      "Activity reports",
+      "Logs",
+      "Logs · Status"
+     ]
+    ],
+    "advanced": [
+     [
+      "Configured mode",
+      "Active setting"
+     ],
+     [
+      "Acts on",
+      "Learned knowledge, before a run is given it"
+     ],
+     [
+      "Holds when",
+      "Fewer than 3 agreeing runs, or over 20% contradicting"
+     ],
+     [
+      "Stops on",
+      "Prohibition breach, Change to a fixed rule, Budget spent"
+     ],
+     [
+      "Approver",
+      "The Sentinel"
+     ]
+    ],
+    "policy_tabs": [
+     [
+      "What it learns",
+      null
+     ],
+     [
+      "Monitor",
+      null
+     ],
+     [
+      "Enforce",
+      22
+     ],
+     [
+      "Align",
+      3
+     ],
+     [
+      "Control",
+      4
+     ],
+     [
+      "Unlearn",
+      1
+     ]
+    ],
+    "learning_rules": [
+     [
+      "Learning flow",
+      "Sentinel promotes"
+     ],
+     [
+      "Learns from",
+      "Run structure, Definition of Done results"
+     ],
+     [
+      "Forms",
+      "Corrections, Procedures, Failure patterns"
+     ],
+     [
+      "Seen in at least",
+      "3 independent contexts"
+     ],
+     [
+      "Within",
+      "90 days"
+     ],
+     [
+      "An item still gathering evidence expires after",
+      "30 days"
+     ],
+     [
+      "New Skills per cycle",
+      "1"
+     ],
+     [
+      "Where learning goes",
+      "This Worker only"
+     ]
+    ],
+    "governance": [
+     {
+      "group": "Model choices",
+      "rows": [
+       [
+        "Maker",
+        "claude-sonnet-5",
+        "Saved"
+       ],
+       [
+        "Checked by",
+        "gemini-2.5-pro-cto-oth",
+        "Saved"
+       ],
+       [
+        "Model choices",
+        "Tiered",
+        "Default"
+       ]
+      ]
+     },
+     {
+      "group": "Learning",
+      "rows": [
+       [
+        "Reads",
+        "Worker",
+        "Saved"
+       ],
+       [
+        "Remembers",
+        "Episodic, Semantic",
+        "Saved"
+       ],
+       [
+        "Retention",
+        "90 days",
+        "Saved"
+       ],
+       [
+        "Recalled without asking",
+        "14 days",
+        "Saved"
+       ],
+       [
+        "Agreeing runs to compound",
+        "3 runs",
+        "Saved"
+       ]
+      ]
+     },
+     {
+      "group": "What it learns",
+      "rows": [
+       [
+        "Learning policy",
+        "Saved learning policy",
+        "Saved"
+       ]
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "title": "Bounded context",
+     "step": "bounded_context",
+     "rows": [
+      [
+       "Identity",
+       "Integration modernisation"
+      ]
+     ]
+    },
+    {
+     "title": "Worker intent",
+     "step": "worker_intent",
+     "rows": [
+      [
+       "Outcome",
+       "Produce Spring Boot service classes that meet the selected functional equivalence, specification coverage and evaluation pass-rate thresholds."
+      ],
+      [
+       "Harness",
+       "Integration Modernisation Harness"
+      ],
+      [
+       "Model choices",
+       "By task difficulty (learned)"
+      ]
+     ]
+    },
+    {
+     "title": "Worker Brain",
+     "step": "skills",
+     "rows": [
+      [
+       "Skills",
+       "10"
+      ],
+      [
+       "Domain languages",
+       "4"
+      ],
+      [
+       "EVALs",
+       "12"
+      ],
+      [
+       "Memory kept",
+       "90 days"
+      ],
+      [
+       "Becomes a lesson after",
+       "1 certified run"
+      ],
+      [
+       "Learning flow",
+       "Sentinel promotes"
+      ],
+      [
+       "Becomes a Skill after",
+       "1 certified run in 1 context · replay at least 80%"
+      ],
+      [
+       "Exported to a quarantine",
+       "No"
+      ],
+      [
+       "Shared with this customer’s Workers in its segment",
+       "Yes · once the Platform Sentinel is ratified"
+      ],
+      [
+       "Sentinel mode",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "title": "Definition of Done",
+     "step": "definition_of_done",
+     "rows": [
+      [
+       "Criteria",
+       "6 criteria · 6 required"
+      ]
+     ]
+    },
+    {
+     "title": "Autonomy",
+     "step": "autonomy",
+     "rows": [
+      [
+       "Level",
+       "Level 3 — Acts within bounds"
+      ],
+      [
+       "Human approvals",
+       "Promote generated code, Release outside the TCS environment"
+      ],
+      [
+       "Growth",
+       "Evolving up to Level 4"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

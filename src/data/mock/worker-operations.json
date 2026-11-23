@@ -1,0 +1,557 @@
+{
+ "schema_version": "worker-operations-v1",
+ "generated_at": "2026-11-22T07:48:00Z",
+ "workers": {
+  "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e": {
+   "composition_id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
+   "kpis": {
+    "completed_runs": 14,
+    "dod_met": 0,
+    "learning_items": 0,
+    "approved": 0,
+    "packaged_versions": 1
+   },
+   "spending_limit": {
+    "per_month_usd": 200,
+    "spent_this_month_usd_at_least": 90.6,
+    "per_run_cap_usd": 109.4,
+    "set_by": "foundry-e2e-1110",
+    "since": "2026-11-19T06:30:00.000000Z",
+    "source": "Set at deployment",
+    "applies": "Applies from the next run",
+    "learning_this_month_usd": 0,
+    "unattributed_learning_usd": 6.8,
+    "unattributed_note": "skill drafting, before learning was attributed"
+   },
+   "serving": {
+    "observed_at": "2026-11-20T10:46:00.000000Z"
+   },
+   "runtimes": {
+    "6f798c93-67c3-5961-b8b8-b581780ac174": {
+     "provider": "TCS · Azure",
+     "agents": 13,
+     "model": "GPT 5 Mini",
+     "package_revision": 12,
+     "links": [
+      "Open in Foundry",
+      "Open Container App",
+      "Open logs"
+     ]
+    },
+    "ca1bad4d-263c-5254-8c50-7b84bcf796a1": {
+     "provider": "TCS · AWS",
+     "agents": null,
+     "model": null,
+     "package_revision": 12,
+     "links": []
+    },
+    "a82365a1-c295-5fe3-a845-03d816a56525": {
+     "provider": "TCS · Azure",
+     "agents": 13,
+     "model": "Azure model-router",
+     "package_revision": 12,
+     "links": [
+      "Open in Foundry"
+     ]
+    },
+    "63bff51b-0d0d-513e-b405-cccd368fee94": {
+     "provider": "TCS · Azure",
+     "agents": 13,
+     "model": "Azure model-router",
+     "package_revision": 12,
+     "links": [
+      "Open in Foundry"
+     ]
+    },
+    "1855e721-235e-5668-bbff-3822a9b17045": {
+     "provider": "TCS · Azure",
+     "agents": 13,
+     "model": "Azure model-router",
+     "package_revision": 12,
+     "links": [
+      "Open in Foundry"
+     ]
+    }
+   },
+   "deployment": {
+    "runtime_id": "eb4fa4d6-ca99-4d86-a849-45610efb00b1",
+    "record_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "restarts": 0,
+    "stopped_reason": null,
+    "stages": [
+     {
+      "stage": "Analyzer",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-analyzer",
+      "version": 8,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Rule extractor",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-rule-extractor",
+      "version": 2,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Spec generator",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-spec-generator",
+      "version": 10,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Modernizer",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-modernizer",
+      "version": 10,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Validator",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-validator",
+      "version": 2,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Evaluator",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-evaluator",
+      "version": 8,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Code remediator",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-code-remediator",
+      "version": 3,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Patcher",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-patcher",
+      "version": 2,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Fix advisor",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-fix-advisor",
+      "version": 2,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Final validation",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-final-validation",
+      "version": 2,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Rules refiner",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-rules-refiner",
+      "version": 2,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "System tester",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-system-tester",
+      "version": 2,
+      "model": "GPT 5 Mini"
+     },
+     {
+      "stage": "Golden eval",
+      "agent": "aiw-integration-modernisation-eb4fa4d6-golden-eval",
+      "version": 6,
+      "model": "GPT 5 Mini"
+     }
+    ]
+   },
+   "samples": [
+    {
+     "key": "credit-check",
+     "title": "Credit check service",
+     "conversion": "TIBCO BusinessWorks → Java Spring Boot",
+     "size_kb": 35,
+     "summary": "One credit-check process exposed as a SOAP service bound to a JMS queue, with its abstract WSDL, two XSD schemas, three substitution-variable sets, a deployment archive and a ZUnit test project."
+    },
+    {
+     "key": "payments-settlement",
+     "title": "Payments file and settlement run",
+     "conversion": "TIBCO BusinessWorks → Java Spring Boot",
+     "size_kb": 25,
+     "summary": "A larger sample: five BusinessWorks processes for a payments batch. A file poller that claims a file by renaming it and parses fixed-width lines, a JDBC batch insert in one transaction with a Java Code activity that checks IBAN digits, a nightly settlement sweep that commits every hundred rows, a retry queue with back-off, and an error publisher. A default and two environment override sets of substitution variables, and a ZUnit test for the settlement sweep."
+    }
+   ],
+   "run_economics": {
+    "cost_per_run_usd": 8.91,
+    "tokens_per_run": 2762980,
+    "per_dod_met_run_usd": null,
+    "priced_runs": 10,
+    "completed_runs": 14,
+    "records": 18
+   },
+   "memory": {
+    "engine": null,
+    "status": "No connected Worker Runtime",
+    "note": "No Worker Runtime of this Worker is running, so what its memory holds is not read.",
+    "storage": "The Worker could not be asked, so how its memory is stored is unknown.",
+    "unknown": [
+     "Engine version",
+     "Storage backend",
+     "Last snapshot",
+     "Retention applied"
+    ],
+    "kinds": {
+     "episodic": 18,
+     "semantic": 0,
+     "procedural": null
+    },
+    "missed_bar": 14,
+    "awaiting_evidence": 4,
+    "items": [
+     {
+      "id": "636b8fdd-a8f3-5e69-90e5-cd5b3395b3b2",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Held-out golden cases pass an independent judge.",
+      "kind": "episodic",
+      "run_ref": "r-20261117t071700-4ebc4799",
+      "run_at": "2026-11-17T07:17:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-17T00:00:00Z",
+      "criteria": [
+       {
+        "label": "Functional Equivalence",
+        "gating": true,
+        "measured": "0.57",
+        "target": "85%"
+       },
+       {
+        "label": "Specs Coverage",
+        "gating": true,
+        "measured": "0.94",
+        "target": "85%"
+       },
+       {
+        "label": "EVALs Pass Rate",
+        "gating": true,
+        "measured": "0.82",
+        "target": "80%"
+       },
+       {
+        "label": "The generated services compile",
+        "gating": true,
+        "measured": "100",
+        "target": "true"
+       },
+       {
+        "label": "Every source process maps to a generated service",
+        "gating": true,
+        "measured": "1",
+        "target": "100%"
+       },
+       {
+        "label": "Held-out golden cases pass an independent judge",
+        "gating": true,
+        "measured": "0.68",
+        "target": ">= 0.8"
+       }
+      ],
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "b9c08475-6d37-5ab3-b40f-2238d3af6276",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261117t070800-af440265",
+      "run_at": "2026-11-17T07:08:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-17T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "d48df8ee-ad72-5059-bdd0-768f7b95b42f",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261117t063700-c4cb9d1d",
+      "run_at": "2026-11-17T06:37:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-17T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "4c923c5a-f705-5f22-a50e-e19145789c38",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261116t225800-a2eb3158",
+      "run_at": "2026-11-16T22:58:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-17T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "b183ae59-b8d7-5deb-bb4c-d572d950ea41",
+      "text": "A run converting TIBCO to Java Spring Boot could not be judged against its Definition of Done.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t034200-93aed380",
+      "run_at": "2026-11-15T03:42:00.000000Z",
+      "verdict": "AWAITING",
+      "kept_at": "2026-11-16T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "6f4ed9ed-a81b-5951-8697-29f8b7f33246",
+      "text": "A run converting TIBCO to Java Spring Boot could not be judged against its Definition of Done.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t035500-7c8470c4",
+      "run_at": "2026-11-15T03:55:00.000000Z",
+      "verdict": "AWAITING",
+      "kept_at": "2026-11-16T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "a6c2be59-12b4-526a-881d-11a62739b3e2",
+      "text": "A run converting TIBCO to Java Spring Boot could not be judged against its Definition of Done.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t042800-86a1a0cb",
+      "run_at": "2026-11-15T04:28:00.000000Z",
+      "verdict": "AWAITING",
+      "kept_at": "2026-11-16T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "9c072bda-d0c4-50a9-8b48-2062c2ea79d9",
+      "text": "A run converting TIBCO to Java Spring Boot could not be judged against its Definition of Done.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t051000-b773477d",
+      "run_at": "2026-11-15T05:10:00.000000Z",
+      "verdict": "AWAITING",
+      "kept_at": "2026-11-16T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "e96f8e49-91bb-5510-ac49-d34e5e1f1cbf",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t074300-245ed454",
+      "run_at": "2026-11-15T07:43:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-15T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "b7eb2250-d132-5b8b-8683-643b37e19df0",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Held-out golden cases pass an independent judge.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t043200-eed81e4d",
+      "run_at": "2026-11-15T04:32:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-15T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "146821c9-d21f-571d-a8cb-3ee828ac0469",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Held-out golden cases pass an independent judge.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t035900-77eddb0b",
+      "run_at": "2026-11-15T03:59:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-15T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "0a7273ea-a609-56ec-a145-c888d7545b3a",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, EVALs Pass Rate and 1 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t034300-b6efff3b",
+      "run_at": "2026-11-15T03:43:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-15T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "ea935b91-a5c6-50bd-b9f3-14a573c9372a",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 2 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261115t033400-96647127",
+      "run_at": "2026-11-15T03:34:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-15T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "fa7e6403-831c-5c5d-aa1e-004cf42cebde",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261111t031100-e2f45dc4",
+      "run_at": "2026-11-11T03:11:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-11T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "dec6f90a-e7e5-5f30-8ee1-cb93941e893c",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261111t030800-9bcd0860",
+      "run_at": "2026-11-11T03:08:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-11T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "d81c49c5-0f7c-5cce-9196-ac701559009e",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261111t022600-01a61b7d",
+      "run_at": "2026-11-11T02:26:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-11T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "caef0bf1-ed33-5e55-b953-789b13fa4fd7",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261111t020800-522675c9",
+      "run_at": "2026-11-11T02:08:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-11T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     },
+     {
+      "id": "e28fd95b-356a-5e2b-9d40-9bbee6dea66e",
+      "text": "A run converting an unrecorded pathway did not meet its Definition of Done: Functional Equivalence, Specs Coverage and 4 more.",
+      "kind": "episodic",
+      "run_ref": "r-20261111t020600-1c923c6c",
+      "run_at": "2026-11-11T02:06:00.000000Z",
+      "verdict": "MISSED",
+      "kept_at": "2026-11-11T00:00:00Z",
+      "criteria": null,
+      "recall_weight": 0.5,
+      "scope": "This Worker only",
+      "contradiction": false
+     }
+    ]
+   },
+   "learning": {
+    "learned": 0,
+    "approved": 0,
+    "gathering": 0,
+    "waiting": 0
+   },
+   "sentinel": {
+    "mode_in_force": null,
+    "mode_note": "Its Runtime has not reported one, and no decision is recorded",
+    "decisions_this_week": 0,
+    "waiting_for_person": 0,
+    "last_decision": null,
+    "policy_revision": 12,
+    "autonomy": {
+     "last_synced": "2026-11-17T19:49:00.000000Z",
+     "state": "recorded_not_applied",
+     "note": "Nothing moves until the maintainer ratifies promotion. Current: Conversion · Level 3",
+     "ladder": [
+      {
+       "ladder": "Bounded context",
+       "start": "Conversion",
+       "now": "Conversion",
+       "ceiling": "System testing",
+       "next": "Unit testing needs 10 certified runs · met its checks first time in 80% of 20 runs · 3 contexts · a verifier that has said no · nothing in quarantine"
+      },
+      {
+       "ladder": "Autonomy level",
+       "start": "Level 3 — Acts within bounds",
+       "now": "Level 3 — Acts within bounds",
+       "ceiling": "Level 4 — Acts alone",
+       "next": "Level 4 needs 100 certified runs · met its checks first time in 90% of 20 runs · 8 contexts · a verifier that has said no · nothing in quarantine"
+      }
+     ],
+     "decisions": [],
+     "promotions": []
+    },
+    "oversight": {
+     "runtime": "TCS · Azure · created Nov 15, 2026",
+     "sentinel_runs": false,
+     "note": "No Sentinel runs for this Worker: it has no Worker Runtime. The settings it was composed with are not applied.",
+     "model_choices": "Model choices are defined by this Worker's Package."
+    },
+    "composed": {
+     "source": "From Package · Revision 12 · Configured",
+     "detectors": [
+      "the rules it was given — a banned action, work outside its scope, a fixed claim being rewritten",
+      "prompt injection",
+      "data leakage"
+     ],
+     "notifies": [
+      "Ravi Prakash"
+     ],
+     "contradiction_does": "Holds both and uses neither until a person settles it",
+     "contradiction_holds": "30 days, then a person is asked after 5 unresolved",
+     "never_changes": [
+      "bounded context",
+      "definition of done",
+      "policy floor",
+      "domain language",
+      "identity",
+      "autonomy level"
+     ],
+     "prohibited": [
+      "Work outside what it was composed to do",
+      "Act further than its autonomy allows",
+      "Revise anything it may never change",
+      "Turn customer material into standing knowledge"
+     ]
+    }
+   },
+   "delivery": {
+    "source_publication": "Not published"
+   },
+   "meetings": [],
+   "pod": {
+    "unread": 3
+   }
+  }
+ }
+}

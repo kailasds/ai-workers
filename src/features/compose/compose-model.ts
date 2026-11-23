@@ -33,6 +33,9 @@ export interface ContextOption {
   /** For laddered contexts: the shared base of the work, and what each step adds on top of it. */
   stages?: { base: string; additions: string[] }
   availability: 'available' | 'in_build'
+  /** What the context takes on, one line each, and the procedure it runs. */
+  includesList?: string[]
+  procedure?: string
 }
 
 export const IDENTITIES: IdentityOption[] = [
@@ -52,6 +55,13 @@ const MOD_EXCLUDES = [
 ]
 const MOD_OUTCOME =
   'Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.'
+
+const MOD_INCLUDES = [
+  'Accept TIBCO BusinessWorks, MuleSoft, IBM Integration Bus or webMethods projects',
+  'Convert integration services into Spring Boot service classes',
+  'Preserve business logic, field mappings, transformations and conditional flows',
+  'Keep source-platform configuration references symbolic rather than resolving them',
+]
 
 export const CONTEXTS: ContextOption[] = [
   {
@@ -81,6 +91,8 @@ export const CONTEXTS: ContextOption[] = [
     adds: null,
     stages: { base: 'Analysis, SPEC generation and code generation', additions: [] },
     availability: 'available',
+    includesList: MOD_INCLUDES,
+    procedure: 'Spec Driven Engineering · 4 stages',
   },
   {
     key: 'tibco-bw-to-spring-boot-services-tests',
@@ -95,6 +107,24 @@ export const CONTEXTS: ContextOption[] = [
     adds: 'Unit tests for the generated services',
     stages: { base: 'Analysis, SPEC generation and code generation', additions: ['Unit testing'] },
     availability: 'available',
+    includesList: [...MOD_INCLUDES, 'Build the generated services and run their unit tests'],
+    procedure: 'Spec Driven Engineering · 5 stages',
+  },
+  {
+    key: 'tibco-bw-to-spring-boot-services-system-tests',
+    identity: 'integration-modernization',
+    label: 'Converts Integration Service to System Tested Target Code in a sandbox environment',
+    scope: 'Code + unit and system tests',
+    outcome: MOD_OUTCOME,
+    harness: 'Integration Modernisation Harness',
+    includes: 'Service orchestration modernisation, with unit tests and system tests in a sandbox',
+    excludes: MOD_EXCLUDES,
+    step: 3,
+    adds: 'System tests against the whole running service in a sandbox',
+    stages: { base: 'Analysis, SPEC generation and code generation', additions: ['Unit testing', 'System testing in a sandbox environment'] },
+    availability: 'available',
+    includesList: [...MOD_INCLUDES, 'Build the generated services and run their unit tests', 'Run system tests against the whole service in a sandbox, offline'],
+    procedure: 'Spec Driven Engineering · 6 stages',
   },
   {
     key: 'tibco-bw-to-spring-boot-services-tests-traceability',
@@ -105,18 +135,30 @@ export const CONTEXTS: ContextOption[] = [
     harness: 'Integration Modernisation Harness',
     includes: 'Service orchestration modernisation, with unit tests and traceability',
     excludes: ['Integration tests against live endpoints', ...MOD_EXCLUDES],
-    step: 3,
+    step: 4,
     adds: 'A source-to-target traceability report',
     stages: { base: 'Analysis, SPEC generation and code generation', additions: ['Unit testing', 'Traceability'] },
     availability: 'available',
   },
 ]
 
-export const BUSINESS_DOMAINS = [
-  { key: 'insurance', label: 'Insurance', dslPrefix: 'Insurance' },
-  { key: 'insurance-claims', label: 'Insurance claims', dslPrefix: 'Insurance > Claims' },
-  { key: 'payments', label: 'Payments', dslPrefix: 'Payments' },
-  { key: 'commercial-lending', label: 'Commercial lending', dslPrefix: 'Lending' },
+export interface BusinessDomain {
+  key: string
+  label: string
+  dslPrefix: string
+  summary?: string
+  skills?: number
+  languages?: number
+}
+
+/** Business domains in the order Compose lists them, with what the library holds for each. */
+export const BUSINESS_DOMAINS: BusinessDomain[] = [
+  { key: 'payments', label: 'Payments', dslPrefix: 'Payments', summary: 'Payment initiation, clearing, settlement and the message estate around them.', skills: 30, languages: 4 },
+  { key: 'cards-merchant', label: 'Cards and merchant services', dslPrefix: 'Payments > Merchant Payments', summary: 'Card authorisation, merchant onboarding, disputes and interchange.', skills: 34, languages: 2 },
+  { key: 'core-banking-deposits', label: 'Core banking deposits', dslPrefix: 'Banking > Deposits', summary: 'Account mastering, posting, interest accrual and statements.', skills: 3, languages: 0 },
+  { key: 'insurance', label: 'Insurance', dslPrefix: 'Insurance', summary: 'Policies, underwriting and servicing across lines of business.' },
+  { key: 'insurance-claims', label: 'Insurance claims', dslPrefix: 'Insurance > Claims', summary: 'First notice of loss through settlement.' },
+  { key: 'commercial-lending', label: 'Commercial lending', dslPrefix: 'Lending', summary: 'Facilities, covenants and credit decisions for businesses.' },
 ]
 
 export const domainOf = (key: string | null) => BUSINESS_DOMAINS.find((d) => d.key === key) ?? null
@@ -176,7 +218,7 @@ export const STEPS: { key: StationKey; label: string; sub: string }[] = [
   { key: 'brain', label: 'Worker Brain', sub: 'Skills · DSL · EVALs' },
   { key: 'definition_of_done', label: 'Definition of Done', sub: 'Release gates' },
   { key: 'autonomy', label: 'Autonomy', sub: 'Approval levels' },
-  { key: 'package_deploy', label: 'Worker summary', sub: 'Review · build' },
+  { key: 'package_deploy', label: 'Worker composed', sub: 'Ready to package' },
 ]
 
 export const checkpointsOf = (station: StationKey) => CHECKPOINTS.filter((c) => c.station === station)

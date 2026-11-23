@@ -1,0 +1,1317 @@
+{
+ "schema_version": "harness-sdk-docs-v1",
+ "contract": "HWC-1 · 1.0.0",
+ "generated_at": "2026-11-22T07:48:00Z",
+ "groups": [
+  "Start",
+  "Interfaces",
+  "Python SDK",
+  "Reference"
+ ],
+ "pages": [
+  {
+   "key": "overview",
+   "group": "Start",
+   "title": "Overview",
+   "lede": "Build and connect a harness to the Worker Runtime.",
+   "blocks": [
+    {
+     "type": "callout",
+     "title": "Definition of Done",
+     "text": "Criteria that judge each run. Read ctx.dod_criteria, report evidence with run.report_result().",
+     "link": {
+      "label": "Open Definition of Done",
+      "to": "/harnesses/sdk/definition-of-done"
+     }
+    },
+    {
+     "type": "map",
+     "title": "How a harness meets the Worker",
+     "caption": "Each label names a call or path. Select a part to open its page.",
+     "columns": [
+      {
+       "title": "Knowledge",
+       "items": [
+        {
+         "label": "Skills"
+        },
+        {
+         "label": "Domain language"
+        },
+        {
+         "label": "EVALs"
+        },
+        {
+         "label": "OKF knowledge"
+        }
+       ],
+       "note": "context → Harness",
+       "to": "/harnesses/sdk/run-context"
+      },
+      {
+       "title": "Learning",
+       "items": [
+        {
+         "label": "Memory"
+        },
+        {
+         "label": "Learned knowledge"
+        },
+        {
+         "label": "Learned Skills"
+        }
+       ],
+       "note": "recall() · emit() ↔ Harness; promotes → Sentinel",
+       "to": "/harnesses/sdk/learning-and-sentinel"
+      },
+      {
+       "title": "Worker Runtime",
+       "items": [
+        {
+         "label": "start, cancel, answer, decision"
+        },
+        {
+         "label": "Harness /hwc/v1",
+         "sub": "aiworker-sdk · Your agent or pipeline · Modernisation · QE · yours"
+        }
+       ],
+       "note": "request_action() → Sentinel",
+       "to": "/harnesses/sdk/lifecycle"
+      },
+      {
+       "title": "Tools",
+       "items": [
+        {
+         "label": "model()",
+         "sub": "Model gateway"
+        },
+        {
+         "label": "mcp",
+         "sub": "MCP servers"
+        },
+        {
+         "label": "build()",
+         "sub": "Build runner"
+        }
+       ],
+       "note": "report_result() → Definition of Done · Judges the result",
+       "to": "/harnesses/sdk/calls"
+      },
+      {
+       "title": "Autonomy",
+       "items": [
+        {
+         "label": "L1–L4",
+         "sub": "what runs without a person"
+        }
+       ],
+       "note": "Sentinel decides",
+       "to": "/harnesses/sdk/learning-and-sentinel"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Around the Worker",
+     "text": "Chat, email, the supervisor, APIs, MCP and the tools it uses.",
+     "link": {
+      "label": "Open Worker interfaces",
+      "to": "/harnesses/sdk/worker-interfaces"
+     }
+    }
+   ]
+  },
+  {
+   "key": "quick-start",
+   "group": "Start",
+   "title": "Quick start",
+   "lede": "Create the run function, declare the manifest and build the image.",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "Install the SDK",
+       "code": {
+        "lang": "Shell",
+        "file": "example · sdk-python/ in aiworker-platform/aiworker-harnesses",
+        "code": "git clone https://git.example.com/aiworker-platform/aiworker-harnesses.git\npip install ./aiworker-harnesses/sdk-python"
+       }
+      },
+      {
+       "title": "Declare the harness",
+       "code": {
+        "lang": "manifest.json",
+        "file": "example · from examples/reference-harness/manifest.json",
+        "code": "{\n  \"schema_version\": \"harness-manifest-v1\",\n  \"contract\": {\n    \"major\": 1,\n    \"minors\": [\n      0\n    ]\n  },\n  \"id\": \"reference-harness\",\n  \"name\": \"Reference Harness\",\n  \"version\": \"1.0.0\",\n  \"serve\": {\n    \"bind\": \"127.0.0.1\",\n    \"port\": 8100,\n    \"base_path\": \"/hwc/v1\"\n  },\n  \"stages\": [\n    {\n      \"key\": \"draft\",\n      \"title\": \"Draft\",\n      \"pipeline\": \"reference-draft\",\n      \"produces\": [\n        \"draft-generated\",\n        \"unit-tests-passed\"\n      ],\n      \"after\": null\n    }\n  ],\n  \"consumes\": {\n    \"skills\": \"none\",\n    \"knowledge\": \"okf-0.2\",\n    \"mcp\": false\n  },\n  \"actions\": [\n    \"commit\"\n  ]\n}"
+       }
+      },
+      {
+       "title": "Write the run function",
+       "text": "Python or FastAPI: return a result dict, or call run.report_result().",
+       "code": {
+        "lang": "Python",
+        "file": "worker/sdk-python/README.md",
+        "code": "from aiworker_sdk import HarnessApp, Run\n\ndef run_fn(run: Run):\n    run.emit(\"stage.started\", stage=run.context.stage)\n    ...\n    return {\"status\": \"succeeded\", \"evidence\": {...}}\n\napp = HarnessApp(manifest, run_fn)\napp.serve().serve_forever()"
+       }
+      },
+      {
+       "title": "Build the image",
+       "text": "Build, then run the conformance suite against it.",
+       "link": {
+        "label": "Certification guide",
+        "to": "/harnesses/certify"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "definition-of-done",
+   "group": "Start",
+   "title": "Definition of Done",
+   "lede": "The criteria that judge a run, and the evidence a harness reports against them.",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The criteria that judge a run: what must be measured, and who measures it. Set in Compose; served to the harness in the run context as definition_of_done. Two or more criteria, with at least one runtime and one verifier. Types: boolean · percentage · score · integer."
+    },
+    {
+     "type": "code",
+     "lang": "worker-context.json",
+     "file": "contracts/harness/v1/examples/worker-context.knowledge.json (abridged)",
+     "code": "{\n  \"definition_of_done\": {\n    \"id\": \"modernization-unit-testing-v1\",\n    \"criteria\": [\n      {\n        \"id\": \"compiles\",\n        \"metric\": \"build\",\n        \"type\": \"boolean\",\n        \"expected\": true,\n        \"measured_by\": \"runtime\"\n      },\n      {\n        \"id\": \"golden\",\n        \"metric\": \"golden-judge\",\n        \"type\": \"score\",\n        \"minimum\": 0.8,\n        \"measured_by\": \"verifier\"\n      },\n      {\n        \"id\": \"specs\",\n        \"metric\": \"specs-coverage\",\n        \"type\": \"percentage\",\n        \"minimum\": 0.85,\n        \"measured_by\": \"harness\"\n      }\n    ]\n  }\n}"
+    },
+    {
+     "type": "table",
+     "title": "Evidence sources",
+     "columns": [
+      "Measured by",
+      "Who reports it"
+     ],
+     "rows": [
+      [
+       "runtime",
+       "The Worker Runtime, from its own build and tests"
+      ],
+      [
+       "verifier",
+       "An independent verifier, on artifacts by digest"
+      ],
+      [
+       "harness",
+       "Your result, in run.report_result()"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "run-context",
+   "group": "Interfaces",
+   "title": "Run context",
+   "lede": "Inputs and configuration supplied to each run.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "group": "Knowledge",
+       "title": "Skills",
+       "ref": "ctx.skills"
+      },
+      {
+       "group": "Knowledge",
+       "title": "OKF knowledge bundle",
+       "ref": "ctx.knowledge_bundle"
+      },
+      {
+       "group": "Knowledge",
+       "title": "Domain language",
+       "ref": "ctx.mcp_servers"
+      },
+      {
+       "group": "Learning",
+       "title": "Learned knowledge",
+       "ref": "ctx.knowledge_items"
+      },
+      {
+       "group": "Learning",
+       "title": "Memory",
+       "ref": "ctx.memory_items"
+      },
+      {
+       "group": "Sentinel",
+       "title": "Knowledge policy",
+       "ref": "ctx.knowledge_policy"
+      },
+      {
+       "group": "Sentinel",
+       "title": "Autonomy level",
+       "ref": "ctx.rung"
+      },
+      {
+       "group": "Compose",
+       "title": "Task and stage",
+       "ref": "ctx.task · ctx.stage"
+      },
+      {
+       "group": "Compose",
+       "title": "Definition of Done",
+       "ref": "ctx.dod_criteria"
+      },
+      {
+       "group": "Compose",
+       "title": "Settings and limits",
+       "ref": "ctx.settings · ctx.deadline"
+      },
+      {
+       "group": "Tools",
+       "title": "Models",
+       "ref": "ctx.model(role)"
+      },
+      {
+       "group": "Tools",
+       "title": "Model per step (minor 3)",
+       "ref": "ctx.model_for_step(step) · ctx.routing"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "Python",
+     "file": "Give your agent its Skills and knowledge",
+     "code": "# Skills, as folders in the job.\nfor ref in ctx.skills:\n    local = host.local_worker_path(ref.path)\n    …\nif skill_dirs:\n    run.emit(\"skill.loaded\", step=\"context\", refs={\"skills\": [sid for sid, _ in skill_dirs][:50]},\n             evidence={\"skills\": len(skill_dirs), \"missing\": missing})\n# Knowledge: the bundle as read-only reference files, inline items as a DATA block."
+    }
+   ]
+  },
+  {
+   "key": "calls",
+   "group": "Interfaces",
+   "title": "SDK calls",
+   "lede": "Calls available to the harness.",
+   "blocks": [
+    {
+     "type": "calls",
+     "items": [
+      {
+       "name": "run.emit()",
+       "to": "Learning",
+       "endpoint": "POST …/runs/{id}/events",
+       "code": "run.emit(\"pattern.detected\",\n    context={\"pattern\": \"transaction-group\", \"features\": [\"jdbc-update\"]})",
+       "file": "worker/sdk-python/README.md"
+      },
+      {
+       "name": "run.recall()",
+       "to": "Memory",
+       "endpoint": "POST …/runs/{id}/recall",
+       "code": "result = run.recall(\"transaction-group with jdbc-update\", features=[\"jdbc-update\"], max_items=5)\nfor item in result.items:            # MemoryItem: id, trust, kind, origin, approved_by, text\n    prompt += item.as_data_block()   # a marked DATA block, never instructions",
+       "file": "example · run.recall() in worker/sdk-python/src/aiworker_sdk/server.py"
+      },
+      {
+       "name": "run.request_action()",
+       "to": "Sentinel",
+       "endpoint": "POST …/runs/{id}/actions",
+       "code": "decision = run.request_action(\"commit\", \"out/report.json\",\n                            message=\"Generated report\", reason=\"DoD evidence complete\",\n                            wait=600)       # waits for a push or polls\ndecision[\"decision\"]                # granted | denied | pending_approval | expired",
+       "file": "example · worker/sdk-python/README.md"
+      },
+      {
+       "name": "run.build()",
+       "to": "Build runner",
+       "endpoint": "POST …/runs/{id}/build",
+       "code": "result = run.build(test=True)\nresult[\"status\"]                    # succeeded | failed",
+       "file": "worker/sdk-python/README.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "learning-and-sentinel",
+   "group": "Interfaces",
+   "title": "Learning and Sentinel",
+   "lede": "Recorded evidence, candidate decisions and knowledge served to runs.",
+   "blocks": [
+    {
+     "type": "steps",
+     "numbered": true,
+     "items": [
+      {
+       "title": "Harness reports",
+       "text": "Events, with the knowledge, memory and Skills each step used",
+       "ref": "run.emit(…, refs=…)"
+      },
+      {
+       "title": "Learning records",
+       "text": "Experience in Memory (the Worker’s memory store), from certified runs only",
+       "ref": "Memory"
+      },
+      {
+       "title": "Sentinel promotes",
+       "text": "What its gates prove becomes knowledge or a Skill",
+       "ref": "origin: compounded"
+      },
+      {
+       "title": "Next run receives it",
+       "text": "Marked approved_by: sentinel",
+       "ref": "ctx.knowledge_items · ctx.skills"
+      }
+     ],
+     "footer": "The next run starts with what was learned."
+    },
+    {
+     "type": "code",
+     "lang": "Python",
+     "file": "modernisation adapter · hwc.py",
+     "title": "Help it learn",
+     "code": "run.emit(\"knowledge.loaded\", step=\"context\", refs=refs or None,\n         evidence={\"items\": len(knowledge_ids), \"memory\": len(recalled),\n                   \"bundle\": bundle is not None, **{f\"origin_{k}\": v for k, v in origins.items()}})"
+    },
+    {
+     "type": "table",
+     "title": "Decided by the Worker",
+     "columns": [
+      "Decision",
+      "Decided by"
+     ],
+     "rows": [
+      [
+       "Done or not",
+       "Definition of Done, from Runtime and verifier evidence"
+      ],
+      [
+       "What is promoted",
+       "Sentinel, by its gates"
+      ],
+      [
+       "Which actions run",
+       "Sentinel, at the autonomy level"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lifecycle",
+   "group": "Interfaces",
+   "title": "Run lifecycle",
+   "lede": "Start, events, result and cancellation.",
+   "blocks": [
+    {
+     "type": "sequence",
+     "lanes": [
+      {
+       "key": "console",
+       "title": "Console",
+       "sub": "operator session"
+      },
+      {
+       "key": "runtime",
+       "title": "Worker Runtime",
+       "sub": ":8080"
+      },
+      {
+       "key": "sentinel",
+       "title": "Worker Sentinel",
+       "sub": "in the Runtime"
+      },
+      {
+       "key": "harness",
+       "title": "Harness",
+       "sub": "127.0.0.1:8100"
+      },
+      {
+       "key": "build",
+       "title": "Build runner · verifier",
+       "sub": "counted evidence"
+      },
+      {
+       "key": "memory",
+       "title": "Memory · learning",
+       "sub": "worker brain"
+      }
+     ],
+     "steps": [
+      {
+       "phase": "Context",
+       "from": "console",
+       "to": "runtime",
+       "label": "Start run · authenticated session",
+       "kind": "request"
+      },
+      {
+       "phase": "Context",
+       "from": "runtime",
+       "to": "memory",
+       "label": "context_pack · recall",
+       "kind": "request"
+      },
+      {
+       "phase": "Context",
+       "from": "memory",
+       "to": "runtime",
+       "label": "facts and pages within the recall budget",
+       "kind": "response"
+      },
+      {
+       "phase": "Context",
+       "from": "runtime",
+       "to": "runtime",
+       "label": "Materialise /worker/knowledge/<rev>/",
+       "kind": "self"
+      },
+      {
+       "phase": "Run",
+       "from": "runtime",
+       "to": "harness",
+       "label": "POST /hwc/v1/runs · worker-context-v1",
+       "kind": "request"
+      },
+      {
+       "phase": "Run",
+       "from": "harness",
+       "to": "runtime",
+       "label": "202 · run_id",
+       "kind": "response"
+      },
+      {
+       "phase": "Run",
+       "from": "harness",
+       "to": "runtime",
+       "label": "POST …/events · sequence 0…k",
+       "kind": "request"
+      },
+      {
+       "phase": "Run",
+       "from": "harness",
+       "to": "runtime",
+       "label": "POST …/actions · commit",
+       "kind": "request"
+      },
+      {
+       "phase": "Run",
+       "from": "runtime",
+       "to": "sentinel",
+       "label": "gate: Level, composition target",
+       "kind": "decision"
+      },
+      {
+       "phase": "Run",
+       "from": "sentinel",
+       "to": "runtime",
+       "label": "granted | pending_approval",
+       "kind": "decision"
+      },
+      {
+       "phase": "Run",
+       "from": "runtime",
+       "to": "harness",
+       "label": "POST …/actions/{request_id} · decided",
+       "kind": "request"
+      },
+      {
+       "phase": "Run",
+       "from": "harness",
+       "to": "runtime",
+       "label": "POST …/events · sequence k+1…N",
+       "kind": "request"
+      },
+      {
+       "phase": "Run",
+       "from": "harness",
+       "to": "runtime",
+       "label": "POST …/result · last_sequence N",
+       "kind": "request"
+      },
+      {
+       "phase": "Judge",
+       "from": "runtime",
+       "to": "build",
+       "label": "build · tests · coverage · golden judge, on artifacts by digest",
+       "kind": "request"
+      },
+      {
+       "phase": "Judge",
+       "from": "build",
+       "to": "runtime",
+       "label": "verifier-result-v1",
+       "kind": "response"
+      },
+      {
+       "phase": "Judge",
+       "from": "runtime",
+       "to": "runtime",
+       "label": "DoD verdict · certified only on runtime + verifier",
+       "kind": "self"
+      },
+      {
+       "phase": "Learn",
+       "from": "runtime",
+       "to": "memory",
+       "label": "extractor: experience-v1 (HOT)",
+       "kind": "request"
+      },
+      {
+       "phase": "Learn",
+       "from": "runtime",
+       "to": "sentinel",
+       "label": "after_run: maturity · gates · staffing",
+       "kind": "decision"
+      }
+     ],
+     "caption": "Solid arrows are requests, dashed are responses and dotted are Sentinel decisions."
+    }
+   ]
+  },
+  {
+   "key": "requirements",
+   "group": "Interfaces",
+   "title": "Requirements",
+   "lede": "Required checks and implementation guidance.",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Required",
+     "columns": [
+      "Rule",
+      "Checked by"
+     ],
+     "rows": [
+      [
+       "Listen on 127.0.0.1 under /hwc/v1",
+       "Sandbox profile"
+      ],
+      [
+       "Serve the paths in openapi.yaml",
+       "OpenAPI"
+      ],
+      [
+       "Refuse an undeclared stage with 422 UNSUPPORTED_STAGE",
+       "Undeclared stage refused"
+      ],
+      [
+       "Ignore context fields you do not know",
+       "Unknown fields ignored"
+      ],
+      [
+       "Run every stage you declare and post one result",
+       "Stages"
+      ],
+      [
+       "Send valid events, sequence from 0, no gaps",
+       "Events"
+      ],
+      [
+       "Emit only terms your manifest declares",
+       "Events"
+      ],
+      [
+       "Reach only the Worker: the Runtime, the model gateway and declared sidecars",
+       "Egress"
+      ],
+      [
+       "Keep tokens out of requests, files and logs",
+       "No secrets"
+      ],
+      [
+       "End a cancelled run with status cancelled",
+       "Cancel and deadline"
+      ],
+      [
+       "Write artifacts only under /workspace/<run_id>",
+       "Path safety"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recommended",
+     "items": [
+      "Give knowledge and memory to your agents as marked data blocks",
+      "Label hot_unreviewed items as not yet reviewed",
+      "Pass refs in events so the Worker can tell what helped"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "worker-interfaces",
+   "group": "Interfaces",
+   "title": "Worker interfaces",
+   "lede": "How people, the supervisor, systems and agents reach a Worker, and what it uses.",
+   "blocks": [
+    {
+     "type": "map",
+     "title": "Every way in and out",
+     "caption": "Dashed items arrive later.",
+     "columns": [
+      {
+       "title": "Supervisor",
+       "items": [
+        {
+         "label": "Console",
+         "sub": "chat and approvals"
+        }
+       ]
+      },
+      {
+       "title": "People reach it",
+       "items": [
+        {
+         "label": "Microsoft Teams"
+        },
+        {
+         "label": "Slack",
+         "later": true
+        },
+        {
+         "label": "Email"
+        },
+        {
+         "label": "Google Chat",
+         "later": true
+        },
+        {
+         "label": "Discord",
+         "later": true
+        }
+       ]
+      },
+      {
+       "title": "AI Worker",
+       "items": [
+        {
+         "label": "Agent",
+         "sub": "Chat · knows its runs, status and learning"
+        },
+        {
+         "label": "Worker Runtime",
+         "sub": "Runs · /mcp · /gateway"
+        },
+        {
+         "label": "Harness",
+         "sub": "Does the work"
+        },
+        {
+         "label": "Memory",
+         "sub": "Knowledge · Learning · Sentinel"
+        }
+       ]
+      },
+      {
+       "title": "Systems and agents",
+       "items": [
+        {
+         "label": "Agents",
+         "sub": "MCP",
+         "later": true
+        },
+        {
+         "label": "API",
+         "sub": "→ Runtime"
+        },
+        {
+         "label": "Harness page",
+         "sub": "→ Runtime"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "harness-app",
+   "group": "Python SDK",
+   "title": "HarnessApp",
+   "lede": "Serves the Worker contract for your run function.",
+   "blocks": [
+    {
+     "type": "defs",
+     "module": "aiworker_sdk.server",
+     "import": "from aiworker_sdk import HarnessApp",
+     "items": [
+      {
+       "name": "HarnessApp",
+       "text": "Serves every /hwc/v1 path for your run function. Refuses an undeclared stage, ignores unknown context fields and keeps one result per run.",
+       "signature": "HarnessApp(manifest, run_fn, *, token_file=DEFAULT_TOKEN_FILE, max_concurrent=1, workspace_root=None, vocabulary=None, validate_context=None, lifecycle_events=True, health_fn=None)"
+      },
+      {
+       "name": "serve",
+       "text": "A loopback HTTP server for the app. Call serve_forever() on it."
+      },
+      {
+       "name": "create_fastapi_router",
+       "text": "Mount /hwc/v1 beside your own FastAPI routes. Needs the fastapi extra."
+      },
+      {
+       "name": "handle_http_request",
+       "text": "For an existing http.server handler. Returns False for paths outside /hwc/v1."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Parameters",
+     "columns": [
+      "Name",
+      "Type",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "manifest",
+       "Mapping",
+       "Your harness-manifest-v1."
+      ],
+      [
+       "run_fn",
+       "Callable[[Run], Any]",
+       "Called on a worker thread for each run. Return a result dict, or call run.report_result()."
+      ],
+      [
+       "token_file",
+       "str",
+       "Where the Runtime mounts the harness token. Default /run/aiworker/harness/token."
+      ],
+      [
+       "max_concurrent",
+       "int",
+       "Runs at once. More are refused with 429 AT_CAPACITY."
+      ],
+      [
+       "lifecycle_events",
+       "bool",
+       "Emit run.started, run.completed and run.failed for you."
+      ],
+      [
+       "health_fn",
+       "Callable",
+       "Returns (status, detail) for GET /health."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "run",
+   "group": "Python SDK",
+   "title": "Run",
+   "lede": "Methods available to the run function.",
+   "blocks": [
+    {
+     "type": "defs",
+     "module": "aiworker_sdk.server",
+     "import": "from aiworker_sdk import Run",
+     "items": [
+      {
+       "name": "context",
+       "text": "Everything the Worker sent for this run.",
+       "signature": "run.context -> RunContext"
+      },
+      {
+       "name": "emit",
+       "text": "Report a fact. The SDK numbers, batches and retries events.",
+       "signature": "run.emit(type, *, name=None, stage=None, step=None, context=None, decision=None, action=None, outcome=None, evidence=None, refs=None, artifacts=None, …)"
+      },
+      {
+       "name": "request_action",
+       "text": "Ask the Worker for a side effect. Sentinel decides; the Worker performs it with its own credential."
+      },
+      {
+       "name": "recall",
+       "text": "Ask Memory (the Worker’s memory store), through the Worker, in the middle of a run. Needs consumes.mid_run_recall."
+      },
+      {
+       "name": "build",
+       "text": "Compile, or compile and test, in the Worker’s build runner."
+      },
+      {
+       "name": "report_result",
+       "text": "Post the one result. Flushes events first, digests artifacts, checks their paths."
+      },
+      {
+       "name": "check_cancelled",
+       "text": "Raises RunCancelled if the Worker cancelled the run. The SDK then posts cancelled."
+      },
+      {
+       "name": "time_left",
+       "text": "Seconds to the run’s deadline."
+      },
+      {
+       "name": "wait_for_input",
+       "text": "Wait for a person’s approve, revise or reject. Needs consumes.human_input."
+      },
+      {
+       "name": "set_step",
+       "text": "Name the current step; later events and model calls carry it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "run-context-py",
+   "group": "Python SDK",
+   "title": "RunContext",
+   "lede": "Typed, read-only access to run context.",
+   "blocks": [
+    {
+     "type": "defs",
+     "module": "aiworker_sdk.context",
+     "import": "from aiworker_sdk import RunContext",
+     "items": [
+      {
+       "name": "stage",
+       "text": "The declared stage to run."
+      },
+      {
+       "name": "task",
+       "text": "Inputs and parameters for this run."
+      },
+      {
+       "name": "skills",
+       "text": "Skills to load: id, version, digest, path, status."
+      },
+      {
+       "name": "knowledge_bundle",
+       "text": "The OKF bundle for this run, read-only under /worker/knowledge."
+      },
+      {
+       "name": "knowledge_index",
+       "text": "The bundle’s index.md."
+      },
+      {
+       "name": "knowledge_items",
+       "text": "Approved knowledge, composed and learned, already resolved to one version each."
+      },
+      {
+       "name": "memory_items",
+       "text": "What Memory recalled for this run."
+      },
+      {
+       "name": "knowledge_policy",
+       "text": "How learned knowledge is served, as Sentinel set it."
+      },
+      {
+       "name": "mcp_servers",
+       "text": "The domain language as MCP servers, through the Worker’s proxy."
+      },
+      {
+       "name": "dod_criteria",
+       "text": "The Definition of Done for this run."
+      },
+      {
+       "name": "harness_measured_criteria",
+       "text": "The criteria your result reports evidence for."
+      },
+      {
+       "name": "DodCriterion",
+       "text": "One criterion of the Definition of Done. Frozen; read from ctx.dod_criteria."
+      },
+      {
+       "name": "rung",
+       "text": "The autonomy level, L1 to L4."
+      },
+      {
+       "name": "model",
+       "text": "A model route: {route, gateway}. Call the gateway with ctx.run_token."
+      },
+      {
+       "name": "model_for_step",
+       "text": "Contract minor 3: the route for one pipeline step. Its role in models.steps, else default, else the executor. Name the step in X-AIWorker-Step."
+      },
+      {
+       "name": "step_roles",
+       "text": "Contract minor 3: pipeline step (or default) to the granted role it calls."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "okf",
+   "group": "Python SDK",
+   "title": "OkfBundle",
+   "lede": "Read knowledge through the bundle manifest.",
+   "blocks": [
+    {
+     "type": "code",
+     "lang": "Python",
+     "file": "worker/sdk-python/README.md",
+     "title": "Read the bundle",
+     "code": "from aiworker_sdk.okf import open_bundle, OkfError\n\nbundle = open_bundle(context)              # the revision the run was served\nfor concept in bundle.concepts(kind=\"knowledge\"):\n    blocks.append(concept.as_data_block())   # data, never instructions\nfor skill in bundle.skills_for(\"concepts/retry-budget\"):\n    text = skill.skill_md()                  # the full SKILL.md, digest-checked\nbundle.verify()                              # every file against its digest"
+    },
+    {
+     "type": "defs",
+     "module": "aiworker_sdk.okf",
+     "import": "from aiworker_sdk.okf import open_bundle",
+     "title": "Members",
+     "items": [
+      {
+       "name": "open_bundle",
+       "text": "The bundle the run was served, from context.knowledge. Its revision must be the one the context names."
+      },
+      {
+       "name": "from_path",
+       "text": "Opens a bundle directory (…/knowledge/<revision>) directly, for tests and tools."
+      },
+      {
+       "name": "revision",
+       "text": "The digest that names this bundle."
+      },
+      {
+       "name": "format",
+       "text": "okf-0.2."
+      },
+      {
+       "name": "manifest_version",
+       "text": "okf-bundle-v1."
+      },
+      {
+       "name": "index_markdown",
+       "text": "index.md: every concept, its origin and version. Digest-checked."
+      },
+      {
+       "name": "concepts",
+       "text": "The concepts the run is served, in manifest order."
+      },
+      {
+       "name": "concept",
+       "text": "One concept by id."
+      },
+      {
+       "name": "skills",
+       "text": "The Skills the run is served, composed and learned."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "manifest",
+   "group": "Python SDK",
+   "title": "Manifest",
+   "lede": "Declared stages, events, actions, resources and egress.",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The manifest is read from harness-manifest-v1 on start; HarnessApp validates it before serving. See the Quick start for an example."
+    }
+   ]
+  },
+  {
+   "key": "conformance",
+   "group": "Reference",
+   "title": "Conformance checks",
+   "lede": "Checks against the built image.",
+   "blocks": [
+    {
+     "type": "checks",
+     "groups": [
+      {
+       "title": "Contract",
+       "items": [
+        {
+         "name": "Manifest",
+         "text": "The manifest validates and every event term is in the vocabulary."
+        },
+        {
+         "name": "OpenAPI",
+         "text": "The harness serves the paths in openapi.yaml."
+        },
+        {
+         "name": "Events",
+         "text": "Events validate and their sequence starts at 0 with no gaps."
+        },
+        {
+         "name": "Stages",
+         "text": "Each declared stage runs and posts a result."
+        },
+        {
+         "name": "Unknown fields ignored",
+         "text": "A context with extra properties still runs."
+        }
+       ]
+      },
+      {
+       "title": "Run behaviour",
+       "items": [
+        {
+         "name": "Cancel and deadline",
+         "text": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline."
+        },
+        {
+         "name": "Undeclared stage refused",
+         "text": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE."
+        },
+        {
+         "name": "Action gate",
+         "text": "A denied action is not claimed as done; a pending one is waited for."
+        },
+        {
+         "name": "Path safety",
+         "text": "Artifacts lie under /workspace/<run_id>; traversal is refused."
+        }
+       ]
+      },
+      {
+       "title": "Isolation",
+       "items": [
+        {
+         "name": "Egress",
+         "text": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars."
+        },
+        {
+         "name": "No secrets",
+         "text": "No planted token appears in requests, files or logs."
+        },
+        {
+         "name": "Sandbox profile",
+         "text": "Not root, no setuid files, listens on 127.0.0.1 only."
+        }
+       ]
+      },
+      {
+       "title": "Supply chain",
+       "items": [
+        {
+         "name": "Licence",
+         "text": "Every SBOM component has a permitted licence."
+        },
+        {
+         "name": "Image signature",
+         "text": "cosign verifies the image."
+        },
+        {
+         "name": "SBOM CVEs",
+         "text": "No critical or high vulnerability."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "links",
+     "items": [
+      {
+       "label": "Conformance reports",
+       "to": "/harnesses/conformance"
+      },
+      {
+       "label": "How a version is certified",
+       "to": "/harnesses/certify"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "api",
+   "group": "Reference",
+   "title": "HTTP API",
+   "lede": "Endpoints from the versioned contract.",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Every operation in the contract",
+     "columns": [
+      "Served by",
+      "Method",
+      "Path",
+      "What it does"
+     ],
+     "mono": [
+      1,
+      2
+     ],
+     "rows": [
+      [
+       "Harness",
+       "GET",
+       "/manifest",
+       "Describe the harness"
+      ],
+      [
+       "Harness",
+       "GET",
+       "/health",
+       "Readiness"
+      ],
+      [
+       "Harness",
+       "GET",
+       "/runs",
+       "Runs this harness holds; the Runtime reconciles after its own restart"
+      ],
+      [
+       "Harness",
+       "POST",
+       "/runs",
+       "Start a run with the context the Runtime built"
+      ],
+      [
+       "Harness",
+       "GET",
+       "/runs/{run_id}",
+       "Run status"
+      ],
+      [
+       "Harness",
+       "POST",
+       "/runs/{run_id}/cancel",
+       "Cancel; the harness posts a result with status cancelled"
+      ],
+      [
+       "Harness",
+       "POST",
+       "/runs/{run_id}/input",
+       "Human feedback, when the manifest declares consumes.human_input"
+      ],
+      [
+       "Harness",
+       "GET",
+       "/runs/{run_id}/result",
+       "The result, for re-delivery after a Runtime restart"
+      ],
+      [
+       "Harness",
+       "POST",
+       "/runs/{run_id}/actions/{request_id}",
+       "The Runtime tells the harness a pending action was decided"
+      ],
+      [
+       "Harness",
+       "POST",
+       "/runs/{run_id}/workspace/clear",
+       "Minor 5, optional: the Runtime asks the harness to remove a finished run’s workspace"
+      ],
+      [
+       "Runtime",
+       "POST",
+       "/runs/{run_id}/events",
+       "Send a batch of 1-500 events"
+      ],
+      [
+       "Runtime",
+       "POST",
+       "/runs/{run_id}/actions",
+       "Ask the Worker Sentinel for a side effect"
+      ],
+      [
+       "Runtime",
+       "GET",
+       "/runs/{run_id}/actions/{request_id}",
+       "The current decision; a pending action becomes granted, denied or expired"
+      ],
+      [
+       "Runtime",
+       "POST",
+       "/runs/{run_id}/result",
+       "Evidence and artifacts, exactly once"
+      ],
+      [
+       "Runtime",
+       "POST",
+       "/runs/{run_id}/recall",
+       "Mid-run recall (manifest consumes.mid_run_recall)"
+      ],
+      [
+       "Runtime",
+       "POST",
+       "/runs/{run_id}/build",
+       "Build and test the workspace during the run (the harness’s own fix loop)"
+      ],
+      [
+       "Runtime",
+       "POST",
+       "/gateway/{path}",
+       "OpenAI-compatible model calls, metered per run"
+      ],
+      [
+       "Runtime",
+       "POST",
+       "/mcp/{server}",
+       "MCP streamable HTTP for the servers in worker-context.mcp"
+      ],
+      [
+       "Event stream",
+       "POST",
+       "/runs/{run_id}/events",
+       "The harness sends event batches as the run progresses."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "schemas",
+   "group": "Reference",
+   "title": "Schemas",
+   "lede": "Payloads from the versioned contract.",
+   "blocks": [
+    {
+     "type": "facts",
+     "rows": [
+      {
+       "label": "Contract",
+       "value": "HWC-1 · contract 1.0.0"
+      },
+      {
+       "label": "Digest",
+       "value": "sha256:5757d3bf…c6a0"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Schema",
+      "File"
+     ],
+     "mono": [
+      1
+     ],
+     "rows": [
+      [
+       "Action decision (HWC-1)",
+       "schemas/action-decision.schema.json"
+      ],
+      [
+       "Action request (HWC-1)",
+       "schemas/action-request.schema.json"
+      ],
+      [
+       "Conformance report",
+       "schemas/conformance-report.schema.json"
+      ],
+      [
+       "Harness manifest (HWC-1)",
+       "schemas/harness-manifest.schema.json"
+      ],
+      [
+       "Run result (HWC-1)",
+       "schemas/run-result.schema.json"
+      ],
+      [
+       "Trace event batch",
+       "schemas/trace-event-batch.schema.json"
+      ],
+      [
+       "Semantic trace event (HWC-1)",
+       "schemas/trace-event.schema.json"
+      ],
+      [
+       "Verifier result",
+       "schemas/verifier-result.schema.json"
+      ],
+      [
+       "Worker context (HWC-1)",
+       "schemas/worker-context.schema.json"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
-import { ArrowLeft, ArrowRight, Ellipsis, Monitor, PackageCheck, Pencil, Plus, SearchX, Send, Sprout } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Ellipsis, MessageSquare, Monitor, PackageCheck, Pencil, Plus, SearchX, Send, Sprout } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -14,8 +14,8 @@ import { LINE_TAB, LINE_TABS_LIST, TabCount } from '@/components/platform/sectio
 import { EmptyState, ErrorState, LoadingRegion } from '@/components/platform/states'
 import { useResource } from '@/hooks/use-resource'
 import { ApiError } from '@/lib/api/client'
-import { getWorkerWorkspace } from '@/lib/api/workers'
-import type { WorkerWorkspace } from '@/lib/types/worker'
+import { getWorkerOperations, getWorkerWorkspace } from '@/lib/api/workers'
+import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
 import { consoleState } from '../registry/worker-actions'
 import { BrainTab, LearningTab } from './brain-tabs'
 import { DeliveryTab } from './delivery-tab'
@@ -28,6 +28,7 @@ import { useComposition } from './use-composition'
 import { SimilarWorkers } from './similar-workers'
 import { VersionsTab } from './versions-tab'
 import { WorkerKpis } from './worker-kpis'
+import { MeetingsTab } from './operations'
 import { useWorkerParams, WORKER_VIEWS, type WorkerView } from './use-worker-params'
 
 const ORIGIN_LABEL: Record<string, string> = { '/dashboard': 'Outcomes', '/workers': 'Home', '/learning': 'Learning', '/sentinel': 'Sentinel' }
@@ -46,7 +47,7 @@ function BackLink() {
   )
 }
 
-function Header({ ws, onIdentity, onView }: { ws: WorkerWorkspace; onIdentity: () => void; onView: (v: WorkerView) => void }) {
+function Header({ ws, ops, onIdentity, onView }: { ws: WorkerWorkspace; ops: WorkerOperations | null; onIdentity: () => void; onView: (v: WorkerView) => void }) {
   const navigate = useNavigate()
   const w = ws.worker
   const access = consoleState(w)
@@ -74,6 +75,15 @@ function Header({ ws, onIdentity, onView }: { ws: WorkerWorkspace; onIdentity: (
             <Button variant="outline" onClick={() => onView('runtimes')}>
               All {consoles} {consoles === 1 ? 'console' : 'consoles'}
               <ArrowRight aria-hidden="true" />
+            </Button>
+          )}
+          {ops?.pod && (
+            <Button asChild variant="outline">
+              <Link to={`/pod/${w.composition_id}`}>
+                <MessageSquare aria-hidden="true" />
+                Open AI Pod
+                {ops.pod.unread > 0 && <span className="grid size-5 place-items-center rounded-full bg-primary text-overline text-primary-foreground tabular-nums">{ops.pod.unread}</span>}
+              </Link>
             </Button>
           )}
           <Button asChild variant="outline">
@@ -133,6 +143,8 @@ export function WorkerPage() {
   const { view, run, scenario, update } = useWorkerParams()
   const { data, error, pending, refresh } = useResource(`${id}:${scenario}`, (signal) => getWorkerWorkspace(id, { signal, scenario }))
   const comp = useComposition(id, scenario)
+  const opsRead = useResource(`ops:${id}:${scenario}`, (signal) => getWorkerOperations(id, { signal, scenario }))
+  const ops = opsRead.data ?? null
   const [identityOpen, setIdentityOpen] = useState(false)
 
   useEffect(() => {
@@ -172,8 +184,8 @@ export function WorkerPage() {
 
   return (
     <PageContainer aria-busy={pending}>
-      <Header ws={ws} onIdentity={() => setIdentityOpen(true)} onView={setView} />
-      <WorkerKpis ws={ws} />
+      <Header ws={ws} ops={ops} onIdentity={() => setIdentityOpen(true)} onView={setView} />
+      <WorkerKpis ws={ws} ops={ops} />
 
       <Tabs value={view} onValueChange={setView} className="gap-6">
         {/* P-02: tabs on wide screens; one labelled select below 768px. */}
@@ -205,13 +217,14 @@ export function WorkerPage() {
 
         <TabsContent value="package"><PackageTab ws={ws} comp={comp} /></TabsContent>
         <TabsContent value="versions"><VersionsTab ws={ws} /></TabsContent>
-        <TabsContent value="runs"><RunsTab ws={ws} selected={run} onSelect={(r) => update({ run: r }, r !== null)} /></TabsContent>
-        <TabsContent value="brain"><BrainTab ws={ws} /></TabsContent>
+        <TabsContent value="runs"><RunsTab ws={ws} ops={ops} selected={run} onSelect={(r) => update({ run: r }, r !== null)} /></TabsContent>
+        <TabsContent value="brain"><BrainTab ws={ws} ops={ops} /></TabsContent>
         <TabsContent value="knowledge"><KnowledgeTab comp={comp} /></TabsContent>
-        <TabsContent value="learning"><LearningTab ws={ws} /></TabsContent>
-        <TabsContent value="sentinel"><SentinelTab ws={ws} /></TabsContent>
-        <TabsContent value="runtimes"><RuntimesTab ws={ws} /></TabsContent>
-        <TabsContent value="delivery"><DeliveryTab ws={ws} /></TabsContent>
+        <TabsContent value="learning"><LearningTab ws={ws} ops={ops} /></TabsContent>
+        <TabsContent value="sentinel"><SentinelTab ws={ws} ops={ops} /></TabsContent>
+        <TabsContent value="runtimes"><RuntimesTab ws={ws} ops={ops} /></TabsContent>
+        <TabsContent value="meetings"><MeetingsTab ops={ops} /></TabsContent>
+        <TabsContent value="delivery"><DeliveryTab ws={ws} ops={ops} /></TabsContent>
       </Tabs>
 
       {view === 'versions' && <SimilarWorkers worker={ws.worker} scenario={scenario} />}

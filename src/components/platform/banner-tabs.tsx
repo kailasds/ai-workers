@@ -17,7 +17,8 @@ export interface BannerTab {
 export function BannerTabs({ items, value, label }: { items: BannerTab[]; value: string; label: string }) {
   return (
     <nav aria-label={label}>
-      <ul className={cn('grid grid-cols-2 gap-2 sm:grid-cols-3', items.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4')}>
+      {/* Every area on one row from lg up, however many there are. */}
+      <ul className={cn('grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr', items.length < 4 && 'lg:grid-cols-4 lg:grid-flow-row')}>
         {items.map((v) => {
           const on = v.value === value
           return (
@@ -26,7 +27,7 @@ export function BannerTabs({ items, value, label }: { items: BannerTab[]; value:
                 to={v.to}
                 aria-current={on ? 'page' : undefined}
                 className={cn(
-                  'flex h-full items-center gap-3 rounded-xl border px-3.5 py-3 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50',
+                  'flex h-full items-center gap-2.5 rounded-xl border px-3 py-3 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50',
                   on ? 'border-primary bg-card shadow-[inset_0_0_0_1px_var(--primary)]' : 'border-transparent bg-card/70 hover:bg-card',
                 )}
               >

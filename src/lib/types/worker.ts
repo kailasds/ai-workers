@@ -46,7 +46,7 @@ export interface RuntimeRecord {
   composition_id: string
   package_id: string
   name: string
-  target: 'ECS' | 'LOCAL'
+  target: 'ECS' | 'AZURE' | 'LOCAL'
   state: RuntimeState
   health: RuntimeHealth
   runtime_name: string
@@ -188,4 +188,93 @@ export interface WorkerWorkspace {
   versions: WorkerVersion[]
   /** null when the brain read is not available for this Worker. */
   brain: WorkerBrain | null
+}
+
+/** One memory record a run left behind, with the criteria it was judged on when the source sends them. */
+export interface MemoryItem {
+  id: string
+  text: string
+  kind: 'episodic' | 'semantic' | 'procedural'
+  run_ref: string
+  run_at: string
+  verdict: 'MET' | 'MISSED' | 'AWAITING'
+  kept_at: string
+  criteria: { label: string; gating: boolean; measured: string; target: string }[] | null
+  recall_weight: number
+  scope: string
+  contradiction: boolean
+}
+
+/**
+ * What a Worker's runtimes, memory and Sentinel report about it (`worker-operations-v1`): the
+ * spending limit, the deployed agents, run samples, memory records and the autonomy ladder.
+ * Fields a runtime has not reported are null, never zero.
+ */
+export interface WorkerOperations {
+  composition_id: string
+  kpis: { completed_runs: number; dod_met: number; learning_items: number; approved: number; packaged_versions: number }
+  spending_limit: {
+    per_month_usd: number
+    spent_this_month_usd_at_least: number
+    per_run_cap_usd: number
+    set_by: string
+    since: string
+    source: string
+    applies: string
+    learning_this_month_usd: number
+    unattributed_learning_usd: number
+    unattributed_note: string
+  } | null
+  serving: { observed_at: string } | null
+  runtimes: Record<string, { provider: string; agents: number | null; model: string | null; package_revision: number; links: string[] }>
+  deployment: {
+    runtime_id: string
+    record_id: string
+    restarts: number
+    stopped_reason: string | null
+    stages: { stage: string; agent: string; version: number; model: string }[]
+  } | null
+  samples: { key: string; title: string; conversion: string; size_kb: number; summary: string }[]
+  run_economics: { cost_per_run_usd: number | null; tokens_per_run: number | null; per_dod_met_run_usd: number | null; priced_runs: number; completed_runs: number; records: number }
+  memory: {
+    engine: string | null
+    status: string
+    note: string
+    storage: string
+    unknown: string[]
+    kinds: { episodic: number; semantic: number; procedural: number | null }
+    missed_bar: number
+    awaiting_evidence: number
+    items: MemoryItem[]
+  }
+  learning: { learned: number; approved: number; gathering: number; waiting: number }
+  sentinel: {
+    mode_in_force: string | null
+    mode_note: string
+    decisions_this_week: number
+    waiting_for_person: number
+    last_decision: string | null
+    policy_revision: number
+    autonomy: {
+      last_synced: string
+      state: 'applied' | 'recorded_not_applied'
+      note: string
+      ladder: { ladder: string; start: string; now: string; ceiling: string; next: string }[]
+      decisions: { at: string; summary: string }[]
+      promotions: { at: string; summary: string }[]
+    }
+    oversight: { runtime: string; sentinel_runs: boolean; note: string; model_choices: string }
+    composed: {
+      source: string
+      detectors: string[]
+      notifies: string[]
+      contradiction_does: string
+      contradiction_holds: string
+      never_changes: string[]
+      prohibited: string[]
+    }
+  }
+  delivery: { source_publication: string }
+  meetings: { id: string; title: string; at: string; channel: string }[]
+  pod: { unread: number } | null
 }

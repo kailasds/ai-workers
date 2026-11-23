@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-It runs with no backend. Every screen reads the **offline capture of 2026-10-06** (`src/data/mock/*.json`) through a typed data layer in `src/lib/api`. The sidebar says so on every page.
+It runs with no backend. Every screen reads the **console snapshot of 2026-11-22** (`src/data/mock/*.json`) through a typed data layer in `src/lib/api`.
 
-Set `VITE_API_MODE=live` to call the real console API at `/api` instead. Each read keeps the wire format from `data-contracts.md`, so only the transport changes.
+Set `VITE_API_MODE=live` to call the real console API at `/api` instead. Each read keeps the backend's wire format, so only the transport changes. **To connect the backend, read [`docs/backend-integration.md`](docs/backend-integration.md).** Before adding any screen or feature, follow `CLAUDE.md` › "Before you build anything".
 
 ### Reviewing non-happy states
 

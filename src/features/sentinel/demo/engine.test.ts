@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import * as engine from './engine'
 import { verifyChain } from './integrity'
-import { buildSeed } from './seed'
+import { buildScenarioSeed as buildSeed } from './seed-scenarios'
 import { attention, findings, operational, sharingCounts, stageOf, summary } from './selectors'
 import type { DemoState } from './types'
 

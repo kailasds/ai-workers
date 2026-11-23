@@ -20,6 +20,8 @@ export interface KnowledgeSkill {
   worker_count: number
   group: 'engineering' | 'security' | 'compliance' | 'domain' | string
   grouped: boolean
+  /** The Skill's files, when the library sends them. */
+  package?: { path: string; role: string; format: string; content: string }[]
 }
 
 export interface SkillGroup {
@@ -36,6 +38,8 @@ export interface SkillLibrary {
   categories: string[]
   groups: SkillGroup[]
   skills: KnowledgeSkill[]
+  /** Library totals when the source sends them; the list may hold only part of the library. */
+  totals?: { skills: number; carried_by_workers: number; not_loadable: number; categories: number; unpublished: number; third_party: number; groups: Record<string, number> }
 }
 
 export interface DslDomain {
@@ -92,6 +96,11 @@ export interface WorkerType {
   availability: 'available' | 'in_build' | 'withdrawn'
   availability_detail: string
   bounded_context_count: number
+  /** Catalogue totals for the type, drafts included. Optional in the wire format. */
+  identity_count?: number
+  worker_count?: number
+  serving?: number
+  runs?: number
 }
 
 export interface Geography {
@@ -220,4 +229,62 @@ export interface SourcePublication {
   project: string | null
   project_url: string | null
   detail: string
+}
+
+/** One conformance run against a harness image (`conformance-reports-v1`). */
+export interface ConformanceReport {
+  report_id: string
+  harness_key: string
+  harness: string
+  version: string
+  checked_at: string
+  certified_at: string | null
+  certified_by: string | null
+  state: 'certified' | 'passed' | 'failed'
+  passed: number
+  failed: number
+  not_applicable: number
+  checks: { group: string; name: string; description: string; result: 'passed' | 'failed' | 'not_applicable' }[]
+}
+
+export type SdkBlock =
+  | { type: 'text'; text: string }
+  | { type: 'code'; lang: string; file: string; code: string; title?: string }
+  | { type: 'callout'; title: string; text: string; link?: { label: string; to: string } }
+  | { type: 'map'; title: string; caption: string; columns: { title: string; items: { label: string; sub?: string; later?: boolean }[]; note?: string; to?: string }[] }
+  | { type: 'steps'; numbered?: boolean; footer?: string; items: { title: string; text?: string; ref?: string; code?: { lang: string; file: string; code: string }; link?: { label: string; to: string } }[] }
+  | { type: 'cards'; items: { group: string; title: string; ref: string }[] }
+  | { type: 'calls'; items: { name: string; to: string; endpoint: string; code: string; file: string }[] }
+  | { type: 'table'; title?: string; columns: string[]; rows: string[][]; mono?: number[] }
+  | { type: 'list'; title: string; items: string[] }
+  | { type: 'defs'; module: string; import: string; title?: string; items: { name: string; text: string; signature?: string }[] }
+  | { type: 'sequence'; caption: string; lanes: { key: string; title: string; sub: string }[]; steps: { phase: string; from: string; to: string; label: string; kind: 'request' | 'response' | 'decision' | 'self' }[] }
+  | { type: 'checks'; groups: { title: string; items: { name: string; text: string }[] }[] }
+  | { type: 'links'; items: { label: string; to: string }[] }
+  | { type: 'facts'; rows: { label: string; value: string }[] }
+
+/** The Harness SDK reference, rendered from the versioned Harness–Worker Contract. */
+export interface SdkDocs {
+  schema_version: 'harness-sdk-docs-v1'
+  contract: string
+  groups: string[]
+  pages: { key: string; group: string; title: string; lede: string; blocks: SdkBlock[] }[]
+}
+
+/** Small language models and public model benchmarks (`model-catalog-v1`). Scores are null when not published. */
+export interface ModelCatalog {
+  schema_version: 'model-catalog-v1'
+  slm: {
+    models: number
+    fine_tuned_count: number
+    business_domains: number
+    base_models: number
+    fine_tuned: { key: string; name: string; summary: string; domain: string; size: string; memory: string; source: string; base_model: string }[]
+  }
+  benchmarks: {
+    updated: Record<string, string>
+    total_models: number
+    categories: { key: 'coding' | 'analysis' | 'general' | 'software_engg'; label: string; scale: string }[]
+    models: { name: string; provider: string; gateway: 'available' | 'not_checked' | 'unavailable'; coding: number | null; analysis: number | null; general: number | null; software_engg: number | null; tcs_coding: number | null }[]
+  }
 }

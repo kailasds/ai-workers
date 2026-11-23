@@ -2,7 +2,7 @@ import { Brain, Building2, Check, ChevronRight, ClipboardCheck, FileText, Finger
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Progress } from '@/components/ui/progress'
 import { Spinner } from '@/components/ui/spinner'
-import type { Draft } from '@/lib/api/compose'
+import type { ComposeAssembly, Draft } from '@/lib/api/compose'
 import { cn } from '@/lib/utils'
 import { CHECKPOINTS, checkpointsOf, contextOf, domainOf, identityOf, type CheckpointKey, type StationKey } from './compose-model'
 import type { Proposal } from './proposal'
@@ -82,7 +82,15 @@ const PARTS: { station: StationKey; label: string; icon: LucideIcon }[] = [
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
-function summaryOf(station: StationKey, p: Proposal) {
+function summaryOf(station: StationKey, p: Proposal, a: ComposeAssembly | null) {
+  if (a) {
+    // As the platform assembled it.
+    if (station === 'role_identity') return p.context?.label ?? 'Scope set'
+    if (station === 'worker_intent') return a.intent.harness
+    if (station === 'brain') return `${plural(a.skills.length, 'Skill')} · ${a.languages.length} DSL · ${plural(a.evals.length, 'EVAL')}`
+    if (station === 'definition_of_done') return `${plural(a.dod.length, 'criterion', 'criteria')}, ${a.dod.every((d) => d.required) ? 'all required' : `${a.dod.filter((d) => d.required).length} required`}`
+    if (station === 'autonomy') return 'Sentinel · Active'
+  }
   switch (station) {
     case 'role_identity':
       return p.context?.includes ?? 'Scope set'
@@ -125,9 +133,10 @@ function StateMark({ state }: { state: PartState }) {
 }
 
 /** Steps 1–6 once the draft exists: what the Worker is made of so far. */
-export function ComposingPanel({ draft, proposal, current, settled, onGo }: {
+export function ComposingPanel({ draft, proposal, assembly = null, current, settled, onGo }: {
   draft: Draft
   proposal: Proposal | null
+  assembly?: ComposeAssembly | null
   current: CheckpointKey | 'summary'
   settled: boolean
   onGo: (k: CheckpointKey | 'summary') => void
@@ -145,7 +154,7 @@ export function ComposingPanel({ draft, proposal, current, settled, onGo }: {
       : here && !settled ? 'assembling'
       : here || accepted > 0 ? 'proposed'
       : 'waiting'
-    const content = proposal ? summaryOf(part.station, proposal) : 'Reading the catalogue…'
+    const content = proposal ? summaryOf(part.station, proposal, assembly) : 'Reading the catalogue…'
     // Unconfirmed parts show what is proposed; the open ring (not a check) says it is not in the Worker yet.
     const detail =
       state === 'done' ? content
@@ -164,7 +173,7 @@ export function ComposingPanel({ draft, proposal, current, settled, onGo }: {
   return (
     <section aria-labelledby="worker-panel-title" className="overflow-hidden rounded-panel bg-card">
       <div className="-m-px">
-        <PanelHead pill={`Revision ${draft.revision}`} title={identityOf(draft.identity_key)?.label ?? draft.name} subtitle={ctx?.label} />
+        <PanelHead pill={`Revision ${draft.revision}`} title={draft.name} subtitle={ctx?.label} />
       </div>
       <div className="px-6 pb-2">
         <Collapsible className="border-b">

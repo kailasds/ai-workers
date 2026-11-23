@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 // link still lands in the right tab.
 
 /** A figure on a white inset card: label, one stat, an optional caption of figures. Unknown is never 0. */
-export function Kpi({ label, icon: Icon, hue, value, unit, caption, to, children, loading, failed }: { label: string; icon: LucideIcon; hue: Hue; value: number | null | undefined; unit?: string; caption?: React.ReactNode; to?: string; children?: React.ReactNode; loading: boolean; failed: boolean }) {
+export function Kpi({ label, icon: Icon, hue, value, unit, caption, to, children, loading, failed }: { label: React.ReactNode; icon: LucideIcon; hue: Hue; /** A count (formatted) or a short text value such as a name or 'Not reported'. */ value: number | React.ReactNode | null | undefined; unit?: React.ReactNode; caption?: React.ReactNode; to?: string; children?: React.ReactNode; loading: boolean; failed: boolean }) {
   const body = (
     <>
       <p className="flex items-center gap-2.5 text-meta font-medium text-muted-foreground">
@@ -28,7 +28,7 @@ export function Kpi({ label, icon: Icon, hue, value, unit, caption, to, children
           <span className="text-body text-muted-foreground">Not available</span>
         ) : (
           <>
-            <span className="text-stat tabular-nums">{formatCount(value)}</span>
+            {typeof value === 'number' ? <span className="text-stat tabular-nums">{formatCount(value)}</span> : typeof value === 'string' && value.length <= 12 ? <span className="text-stat tabular-nums">{value}</span> : <span className="min-w-0 truncate text-section">{value}</span>}
             {unit && <span className="text-meta text-muted-foreground">{unit}</span>}
           </>
         )}

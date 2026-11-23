@@ -1,6 +1,6 @@
 import { apiGet, ApiError, USE_MOCK } from './client'
 import { workerVersions } from '@/lib/worker-versions'
-import { mockAcknowledge, mockAddDelivery, mockBrains, mockCompositions, mockCustomerPackages, mockIdentityChange, mockPortfolio, mockRuntimeRecords, mockWorkspace } from './mock/workers'
+import { mockAcknowledge, mockAddDelivery, mockBrains, mockCompositions, mockCustomerPackages, mockIdentityChange, mockOperations, mockPortfolio, mockRuntimeRecords, mockWorkspace } from './mock/workers'
 import type { ExecutiveDashboard } from '@/lib/types/dashboard'
 import type {
   BrainRead,
@@ -9,6 +9,7 @@ import type {
   PackageableComposition,
   RuntimeRecord,
   WorkerBrain,
+  WorkerOperations,
   WorkerPortfolio,
   WorkerWorkspace,
 } from '@/lib/types/worker'
@@ -106,4 +107,16 @@ export async function getCompositions({ signal, scenario }: Options = {}): Promi
   if (USE_MOCK) return mockCompositions(scenario ?? null, signal)
   const body = await apiGet<{ compositions: PackageableComposition[] }>('/compositions/packageable', signal)
   return body.compositions
+}
+
+/**
+ * Runtime, memory and Sentinel reports for one Worker. `null` when the console holds none for it
+ * (a 404 from the endpoint), so the Worker page falls back to what the portfolio says.
+ */
+export async function getWorkerOperations(id: string, { signal, scenario }: Options = {}): Promise<WorkerOperations | null> {
+  if (USE_MOCK) return mockOperations(id, scenario ?? null, signal)
+  return apiGet<WorkerOperations>(`/compositions/${id}/operations`, signal).catch((e: unknown) => {
+    if (e instanceof ApiError && e.status === 404) return null
+    throw e
+  })
 }

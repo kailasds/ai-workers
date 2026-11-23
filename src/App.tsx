@@ -17,12 +17,14 @@ const JourneyPage = named(() => import('@/features/compose/journey-page'), 'Jour
 const DraftsPage = named(() => import('@/features/compose/drafts-page'), 'DraftsPage')
 const KnowledgePage = named(() => import('@/features/knowledge/knowledge-page'), 'KnowledgePage')
 const GovernancePage = named(() => import('@/features/knowledge/governance-page'), 'GovernancePage')
+const KnowledgeItemPage = named(() => import('@/features/knowledge/knowledge-item-page'), 'KnowledgeItemPage')
 const SkillWizard = named(() => import('@/features/knowledge/skill-wizard'), 'SkillWizard')
 const SentinelSharingPage = named(() => import('@/features/sentinel/sharing-page'), 'SentinelSharingPage')
 const LearningPage = named(() => import('@/features/learning/learning-page'), 'LearningPage')
 const LearningCategoryPage = named(() => import('@/features/learning/category-page'), 'CategoryPage')
 const LearningItemPage = named(() => import('@/features/learning/item-page'), 'LearningItemPage')
 const WorkerLearningPage = named(() => import('@/features/learning/worker-learning-page'), 'WorkerLearningPage')
+const SkillChangesPage = named(() => import('@/features/learning/worker-detail'), 'SkillChangesPage')
 const SentinelOverviewPage = named(() => import('@/features/sentinel/overview-page'), 'SentinelOverviewPage')
 const SentinelDecisionsPage = named(() => import('@/features/sentinel/decisions-page'), 'SentinelDecisionsPage')
 const SentinelDecisionPage = named(() => import('@/features/sentinel/decisions-page'), 'SentinelDecisionPage')
@@ -45,6 +47,9 @@ const ForgotPage = named(() => import('@/features/auth/auth-pages'), 'ForgotPage
 const InvitePage = lazy(() => import('@/features/auth/auth-pages').then((m) => ({ default: () => <m.SetPasswordPage mode="invite" /> })))
 const ResetPage = lazy(() => import('@/features/auth/auth-pages').then((m) => ({ default: () => <m.SetPasswordPage mode="reset" /> })))
 const ConfigurationPage = named(() => import('@/features/worker/configuration-page'), 'ConfigurationPage')
+const PodListPage = named(() => import('@/features/pod/pod-pages'), 'PodListPage')
+const PodPage = named(() => import('@/features/pod/pod-pages'), 'PodPage')
+const PresetsPage = named(() => import('@/features/presets/presets-page'), 'PresetsPage')
 const NotFoundPage = named(() => import('@/pages/not-found-page'), 'NotFoundPage')
 
 /** Old links keep working: redirect while keeping the query string. */
@@ -58,7 +63,7 @@ function Redirect({ to }: { to: (params: Record<string, string | undefined>) => 
 function KnowledgeRouter() {
   const { view = '' } = useParams()
   if (['coverage', 'inbox', 'packs'].includes(view)) return <GovernancePage />
-  if (['skills', 'languages', 'evals', 'dod', 'models'].includes(view)) return <KnowledgePage />
+  if (['skills', 'languages', 'evals', 'dod', 'models', 'benchmarks'].includes(view)) return <KnowledgePage />
   return <Navigate to="/learning" replace />
 }
 
@@ -114,10 +119,12 @@ function App() {
             <Route path="knowledge" element={<Navigate to="/knowledge/skills" replace />} />
             <Route path="knowledge/brains" element={<Navigate to="/learning" replace />} />
             <Route path="knowledge/capture" element={<SkillWizard />} />
+            <Route path="knowledge/:view/:itemId" element={<KnowledgeItemPage />} />
             {/* Learning drill-downs stand alone, each with a breadcrumb back. */}
             <Route path="learning/categories/:category" element={<LearningCategoryPage />} />
             <Route path="learning/items/:itemId" element={<LearningItemPage />} />
             <Route path="learning/workers/:id" element={<WorkerLearningPage />} />
+            <Route path="learning/workers/:id/skill-changes" element={<SkillChangesPage />} />
             <Route path="learning/workers/:id/:category" element={<LearningCategoryPage />} />
             <Route path="learning/*" element={<Navigate to="/learning" replace />} />
             <Route path="sentinel/decisions/:decisionId" element={<SentinelDecisionPage />} />
@@ -130,6 +137,9 @@ function App() {
             <Route path="harnesses/sdk" element={<Navigate to="/harnesses/sdk/overview" replace />} />
             <Route path="harnesses/reference/*" element={<Navigate to="/harnesses/sdk/overview" replace />} />
             <Route path="harnesses/:key" element={<HarnessPage />} />
+            <Route path="pod" element={<PodListPage />} />
+            <Route path="pod/:id" element={<PodPage />} />
+            <Route path="presets" element={<PresetsPage />} />
             <Route path="admin" element={<Navigate to="/admin/people" replace />} />
             <Route path="admin/people" element={<PeoplePage />} />
             <Route path="admin/people/:personId" element={<PersonPage />} />

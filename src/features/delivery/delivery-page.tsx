@@ -25,7 +25,7 @@ import { CustomerPackageStateBadge } from '../registry/customer-packages'
 
 // Ranking by what a Worker has learned: an ordering, not a Learning score.
 const rank = (d: Draft) => (d.maturity ? d.maturity.skill_changes * 1000 + d.maturity.claims * 100 + d.maturity.memories : 0)
-const GRID = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4'
+const GRID = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
 const kb = (bytes: number | null) => (bytes === null ? 'Not reported' : `${(bytes / 1024).toFixed(0)} KB`)
 
 function PreparedDetail({ pkg, onChanged }: { pkg: CustomerPackage; onChanged: (p: CustomerPackage) => void }) {

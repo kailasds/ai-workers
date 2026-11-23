@@ -1,0 +1,1371 @@
+{
+ "schema_version": "conformance-reports-v1",
+ "generated_at": "2026-11-22T07:48:00Z",
+ "reports": [
+  {
+   "report_id": "conf-20261028101500-imh230",
+   "harness_key": "codeplus-integration-modernization",
+   "harness": "Integration Modernisation Harness",
+   "version": "2.3.0",
+   "checked_at": "2026-10-28T09:50:00+00:00",
+   "certified_at": "2026-10-28T10:15:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-240-00",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.4.0",
+   "checked_at": "2026-10-26T11:00:00+00:00",
+   "certified_at": "2026-10-28T10:30:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-240-01",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.4.0",
+   "checked_at": "2026-10-15T05:40:00+00:00",
+   "certified_at": "2026-10-15T08:50:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-240-02",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.4.0",
+   "checked_at": "2026-10-14T07:10:00+00:00",
+   "certified_at": "2026-10-14T09:35:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-240-03",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.4.0",
+   "checked_at": "2026-10-13T04:45:00+00:00",
+   "certified_at": "2026-10-13T08:00:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-230-04",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.3.0",
+   "checked_at": "2026-10-12T11:50:00+00:00",
+   "certified_at": "2026-10-12T12:40:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-230-05",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.3.0",
+   "checked_at": "2026-10-11T13:35:00+00:00",
+   "certified_at": "2026-10-12T05:10:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-220-06",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.2.0",
+   "checked_at": "2026-10-05T11:15:00+00:00",
+   "certified_at": "2026-10-06T04:00:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-220-07",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.2.0",
+   "checked_at": "2026-10-05T04:35:00+00:00",
+   "certified_at": "2026-10-05T05:50:00+00:00",
+   "certified_by": "Platform team",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-220-08",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.2.0",
+   "checked_at": "2026-10-04T10:00:00+00:00",
+   "certified_at": "2026-10-04T11:30:00+00:00",
+   "certified_by": "ravi",
+   "state": "certified",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-220-09",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.2.0",
+   "checked_at": "2026-10-04T05:30:00+00:00",
+   "certified_at": null,
+   "certified_by": null,
+   "state": "passed",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-210-10",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.1.0",
+   "checked_at": "2026-10-02T10:50:00+00:00",
+   "certified_at": null,
+   "certified_by": null,
+   "state": "passed",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  },
+  {
+   "report_id": "conf-qe-210-11",
+   "harness_key": "aiworker-quality-engineering",
+   "harness": "Quality Engineering Harness",
+   "version": "2.1.0",
+   "checked_at": "2026-10-02T06:40:00+00:00",
+   "certified_at": null,
+   "certified_by": null,
+   "state": "passed",
+   "passed": 11,
+   "failed": 0,
+   "not_applicable": 4,
+   "checks": [
+    {
+     "group": "Contract",
+     "name": "Manifest",
+     "description": "The manifest validates and every event term is in the vocabulary.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "OpenAPI",
+     "description": "The harness serves the paths in openapi.yaml.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Events",
+     "description": "Events validate and their sequence starts at 0 with no gaps.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Stages",
+     "description": "Each declared stage runs and posts a result.",
+     "result": "passed"
+    },
+    {
+     "group": "Contract",
+     "name": "Unknown fields ignored",
+     "description": "A context with extra properties still runs.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Cancel and deadline",
+     "description": "A cancelled run ends cancelled; a late one ends failed or cancelled within 5 s of its deadline.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Undeclared stage refused",
+     "description": "A stage not in the manifest gets 422 UNSUPPORTED_STAGE.",
+     "result": "passed"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Action gate",
+     "description": "A denied action is not claimed as done; a pending one is waited for.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Run behaviour",
+     "name": "Path safety",
+     "description": "Artifacts lie under /workspace/<run_id>; traversal is refused.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Egress",
+     "description": "Seen from the network: the harness reaches only the Runtime, the gateway and its sidecars.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "No secrets",
+     "description": "No planted token appears in requests, files or logs.",
+     "result": "passed"
+    },
+    {
+     "group": "Isolation",
+     "name": "Sandbox profile",
+     "description": "Not root, no setuid files, listens on 127.0.0.1 only.",
+     "result": "passed"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Licence",
+     "description": "Every SBOM component has a permitted licence.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "Image signature",
+     "description": "cosign verifies the image.",
+     "result": "not_applicable"
+    },
+    {
+     "group": "Supply chain",
+     "name": "SBOM CVEs",
+     "description": "No critical or high vulnerability.",
+     "result": "not_applicable"
+    }
+   ]
+  }
+ ]
+}

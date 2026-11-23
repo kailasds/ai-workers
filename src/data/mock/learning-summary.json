@@ -1,0 +1,1241 @@
+{
+ "schema_version": "learning-summary-v1",
+ "generated_at": "2026-11-22T07:55:00Z",
+ "as_of": "2026-10-28T12:30:00Z",
+ "fleet": {
+  "skill_changes": 14,
+  "approved": 75,
+  "gathering": 104,
+  "waiting": 2,
+  "learned": 181,
+  "learned_knowledge": 84,
+  "workers": 35,
+  "removed_hidden": 14
+ },
+ "skill_change_groups": [
+  {
+   "worker_id": "fc9e6504-c542-5823-b4c7-b78e461668b7",
+   "worker_name": "Claims Regression Test Engineer",
+   "changes": 7
+  },
+  {
+   "worker_id": "a9cb82d0-4508-4a8b-bd56-fbdbb856018b",
+   "worker_name": "Test Script Generation and Execution · Insurance",
+   "changes": 7
+  }
+ ],
+ "workers": {
+  "fc9e6504-c542-5823-b4c7-b78e461668b7": {
+   "new": 14,
+   "learned": 32,
+   "sentinel": 0,
+   "stopped_as_of": "2026-10-28T04:30:00Z"
+  },
+  "90b57f2e-ea6e-5614-a5af-e61f5237d08c": {
+   "new": 11,
+   "learned": 25,
+   "sentinel": 0,
+   "stopped_as_of": "2026-10-28T04:30:00Z"
+  },
+  "a9cb82d0-4508-4a8b-bd56-fbdbb856018b": {
+   "new": 0,
+   "learned": 22,
+   "sentinel": 2,
+   "stopped_as_of": "2026-10-17T04:30:00Z"
+  },
+  "9eed292d-918d-52d4-81f0-b8c5062da253": {
+   "new": 0,
+   "learned": 18,
+   "sentinel": 0,
+   "stopped_as_of": "2026-10-16T04:30:00Z"
+  },
+  "549f50f0-4c3a-5c4d-bc46-4126cdd3b5f6": {
+   "new": 0,
+   "learned": 7,
+   "sentinel": 0,
+   "stopped_as_of": "2026-10-13T04:30:00Z"
+  },
+  "cdd3a8d4-543b-5dad-8192-a9252bb88e6e": {
+   "new": 0,
+   "learned": 7,
+   "sentinel": 0,
+   "stopped_as_of": "2026-10-17T04:30:00Z"
+  },
+  "d8d217a6-da63-5587-9b29-0ffe33443cb7": {
+   "new": 0,
+   "learned": 7,
+   "sentinel": 0,
+   "stopped_as_of": "2026-10-14T04:30:00Z"
+  },
+  "191f2b91-ebce-5b3e-9e7b-6a0cfae15c52": {
+   "new": 0,
+   "learned": 6,
+   "sentinel": 0,
+   "stopped_as_of": "2026-10-13T04:30:00Z"
+  }
+ },
+ "details": {
+  "fc9e6504-c542-5823-b4c7-b78e461668b7": {
+   "knows": [
+    {
+     "key": "enterprise",
+     "label": "Enterprise context",
+     "summary": "344 rules and 137 terms from 37 documents.",
+     "version": 7,
+     "in_use_since": "2026-10-21T04:30:00Z",
+     "leads_with": [],
+     "versions": [
+      {
+       "version": 7,
+       "in_use_since": "2026-10-21T04:30:00Z",
+       "replaced_at": null
+      },
+      {
+       "version": 5,
+       "in_use_since": "2026-10-18T06:30:00Z",
+       "replaced_at": "2026-10-21T04:30:00Z"
+      },
+      {
+       "version": 4,
+       "in_use_since": "2026-10-18T05:30:00Z",
+       "replaced_at": "2026-10-18T06:30:00Z"
+      },
+      {
+       "version": 3,
+       "in_use_since": "2026-10-18T05:00:00Z",
+       "replaced_at": "2026-10-18T05:30:00Z"
+      },
+      {
+       "version": 2,
+       "in_use_since": "2026-10-18T04:30:00Z",
+       "replaced_at": "2026-10-18T05:00:00Z"
+      },
+      {
+       "version": 1,
+       "in_use_since": "2026-10-17T10:30:00Z",
+       "replaced_at": "2026-10-18T04:30:00Z"
+      }
+     ]
+    },
+    {
+     "key": "application",
+     "label": "Application context",
+     "summary": "46 rules and 21 terms from 9 documents.",
+     "version": 7,
+     "in_use_since": "2026-10-22T04:30:00Z",
+     "leads_with": [
+      "Synthetic customers and policies only; no real customer data",
+      "policyNumber requirement",
+      "Release window rule"
+     ],
+     "versions": [
+      {
+       "version": 7,
+       "in_use_since": "2026-10-22T04:30:00Z",
+       "replaced_at": null
+      },
+      {
+       "version": 6,
+       "in_use_since": "2026-10-21T10:30:00Z",
+       "replaced_at": "2026-10-22T04:30:00Z"
+      }
+     ]
+    }
+   ],
+   "learned": {
+    "facts": 24,
+    "facts_approved": 4,
+    "facts_gathering": 20,
+    "fact_kinds": {
+     "Fact": 22,
+     "Pattern": 1,
+     "Technique": 1
+    },
+    "lessons_open": 18,
+    "lessons_resolved": 6,
+    "lessons_dismissed": 0,
+    "skills_in_use": 0,
+    "model_choices": 5,
+    "model_choices_approved": 4,
+    "model_choices_gathering": 1
+   },
+   "graph": {
+    "learned": 32,
+    "approved": 11,
+    "gathering": 21,
+    "waiting": 0,
+    "source_runs": 30,
+    "kinds": {
+     "Facts": 22,
+     "Model choices": 5,
+     "Techniques": 1,
+     "Application context": 2,
+     "Enterprise context": 1,
+     "Patterns": 1
+    }
+   },
+   "sentinel": [
+    {
+     "label": "Runtime mode",
+     "value": null,
+     "note": "Rebuild the Worker’s package once to switch the mode live."
+    },
+    {
+     "label": "Skill approval",
+     "value": null,
+     "note": "Rebuild the Worker’s package once to switch it live."
+    },
+    {
+     "label": "Model choice approval",
+     "value": null,
+     "note": "Rebuild the Worker’s package once to switch it live."
+    }
+   ],
+   "lessons": [
+    {
+     "id": "c1274f29-c99d-5ea7-824a-b140d1dc9ed9",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-28T05:06:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "1127b70a-b3c7-5e23-aef6-da80c914be84",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-28T05:02:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "ae20aecb-ca39-58bc-9f82-a8bc225d0688",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-27T05:04:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "38eccdb9-7db9-53f8-947d-151fa5bcf694",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-27T05:01:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "642a4146-5ea1-5ed0-adb2-04cc51b29618",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-26T05:09:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "a4412a0b-c06d-5f82-a3d5-aaa190b3f583",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-26T05:02:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "5fe8b394-fd6b-5d45-8ab2-bd0d86602909",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-25T05:09:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "be0daf45-ec1e-574a-9141-dba2c7a53bc5",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-25T05:01:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "5fe45336-fb3c-5978-bc7e-5aa065be8732",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-24T05:08:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "c9816083-33ca-53a8-844f-def1af1c8379",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-24T05:03:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "ebd0b803-bdef-5f1e-bf6f-1ac88fe62b77",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-23T05:07:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "fd06170d-6023-5580-a85e-40a15655f22e",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-23T05:00:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "c42e94db-e85d-5abf-b336-bcfe7e4b51f0",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-22T05:11:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "edc418fa-e6d8-5196-8078-dc78153f17bb",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-22T05:05:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "48262816-2d0b-547f-853f-faadd611e678",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-21T05:10:00Z",
+     "criteria_met": 5,
+     "criteria_total": 5,
+     "state": "resolved"
+    },
+    {
+     "id": "eb3fce61-624f-588d-960f-7ff7a114de99",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-21T05:04:00Z",
+     "criteria_met": 5,
+     "criteria_total": 5,
+     "state": "resolved"
+    },
+    {
+     "id": "6b5f6720-09fc-5bb1-9ff6-06f7cb9e7c30",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-20T05:09:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "1345cc3c-5002-573f-a169-f02c6e208f84",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-20T05:02:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "6f7c6e5a-7934-5d82-b961-8b193677b54b",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-19T05:08:00Z",
+     "criteria_met": 5,
+     "criteria_total": 5,
+     "state": "resolved"
+    },
+    {
+     "id": "a2620183-65e6-5106-a9f2-2bf08250cc78",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-19T05:01:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    },
+    {
+     "id": "aad2ab92-637a-5a20-824e-33e8271bc0eb",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-18T13:19:00Z",
+     "criteria_met": 5,
+     "criteria_total": 5,
+     "state": "resolved"
+    },
+    {
+     "id": "823a1836-0c8e-519e-bd5f-227184f21806",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-18T05:10:00Z",
+     "criteria_met": 5,
+     "criteria_total": 5,
+     "state": "resolved"
+    },
+    {
+     "id": "83378603-7ef3-5b96-8c33-f952980497ea",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-17T12:50:00Z",
+     "criteria_met": 3,
+     "criteria_total": 5,
+     "state": "resolved"
+    },
+    {
+     "id": "0e41d169-e4d8-5744-973d-78e1bb5cafe5",
+     "title": "Generation failed at the Scripts executed step",
+     "will_do": "A Skill draft did not pass its checks; it is drafted again after the next certified run whose tests all pass.",
+     "step": "Scripts executed",
+     "learned_at": "2026-10-17T10:10:00Z",
+     "criteria_met": 0,
+     "criteria_total": 5,
+     "state": "open"
+    }
+   ],
+   "skill_changes": {
+    "source": "Platform copy",
+    "received_at": "2026-10-28T10:59:00Z",
+    "observations_needed": 3,
+    "rows": [
+     {
+      "skill": "Page Object and Step Definition Standards",
+      "section": "Examples",
+      "change": "Creates section",
+      "runs": 3,
+      "recorded_at": "2026-10-17T04:30:00Z",
+      "id": "1e058b21-843e-5954-a671-2fb1a22f43ea"
+     },
+     {
+      "skill": "Page Object and Step Definition Standards",
+      "section": "Examples",
+      "change": "Creates section",
+      "runs": 3,
+      "recorded_at": "2026-10-17T04:30:00Z",
+      "id": "a38e77b9-0c1d-5e46-a2de-3f053f096856"
+     },
+     {
+      "skill": "Page Object and Step Definition Standards",
+      "section": "Examples",
+      "change": "Creates section",
+      "runs": 3,
+      "recorded_at": "2026-10-17T04:30:00Z",
+      "id": "24a9dcd8-2873-5869-838c-031015874e6e"
+     },
+     {
+      "skill": "Page Object and Step Definition Standards",
+      "section": "Examples",
+      "change": "Creates section",
+      "runs": 3,
+      "recorded_at": "2026-10-17T04:30:00Z",
+      "id": "67d5f28a-262e-5afb-a828-9275d3ec70d8"
+     },
+     {
+      "skill": "Page Object and Step Definition Standards",
+      "section": "checks",
+      "change": "Creates section",
+      "runs": 3,
+      "recorded_at": "2026-10-17T08:38:00Z",
+      "id": "f3396eaf-5fe7-567b-b286-c2558b54cff6"
+     },
+     {
+      "skill": "Page Object and Step Definition Standards",
+      "section": "checks",
+      "change": "Creates section",
+      "runs": 3,
+      "recorded_at": "2026-10-17T08:38:00Z",
+      "id": "b158eded-2fd2-5e33-a674-bfd6acf8529c"
+     },
+     {
+      "skill": "Page Object and Step Definition Standards",
+      "section": "checks",
+      "change": "Creates section",
+      "runs": 3,
+      "recorded_at": "2026-10-17T08:38:00Z",
+      "id": "52f54f91-25d1-5ce9-8e02-6d33ac8733a6"
+     }
+    ]
+   },
+   "model_choices": [
+    {
+     "id": "routing:routing/qe/discover-learn-sonnet-5",
+     "title": "Quality engineering · Discover and learn → Claude Sonnet 5, complex tier",
+     "state": "approved",
+     "source": "Memory · from 14 runs · latest Oct 21, 10:36 AM",
+     "runs": 14,
+     "changed": "On the complex tier (Claude Sonnet 5), the Worker met its checks in 5 of 14 runs, median $1.15 a run (the whole run).",
+     "next": "Nothing: it is approved and in use. Recorded from runs that met their checks. Runs follow the composed routing until this route is adopted."
+    },
+    {
+     "id": "routing:routing/qe/discover-learn-gemini-flash",
+     "title": "Quality engineering · Discover and learn → Gemini 3.6 Flash, mid tier",
+     "state": "approved",
+     "source": "Memory · from 16 runs",
+     "runs": 16,
+     "changed": "Mid-tier runs on Gemini 3.6 Flash for discovery steps.",
+     "next": "Nothing: it is approved and in use."
+    }
+   ],
+   "items": [
+    {
+     "id": "fact:fact/70",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-28T05:06:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 28, 10:36 AM",
+     "runs": [
+      {
+       "at": "2026-10-28T05:06:00Z",
+       "verdict": "Not met",
+       "minutes": 2
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/71",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-28T05:02:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 28, 10:32 AM",
+     "runs": [
+      {
+       "at": "2026-10-28T05:02:00Z",
+       "verdict": "Not met",
+       "minutes": 3
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/72",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-27T05:04:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 27, 10:34 AM",
+     "runs": [
+      {
+       "at": "2026-10-27T05:04:00Z",
+       "verdict": "Not met",
+       "minutes": 4
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/73",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-27T05:01:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 27, 10:31 AM",
+     "runs": [
+      {
+       "at": "2026-10-27T05:01:00Z",
+       "verdict": "Not met",
+       "minutes": 5
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/74",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-26T05:09:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 26, 10:39 AM",
+     "runs": [
+      {
+       "at": "2026-10-26T05:09:00Z",
+       "verdict": "Not met",
+       "minutes": 6
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/86",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-26T05:02:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 26, 10:32 AM",
+     "runs": [
+      {
+       "at": "2026-10-26T05:02:00Z",
+       "verdict": "Not met",
+       "minutes": 2
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/76",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-25T05:09:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 25, 10:39 AM",
+     "runs": [
+      {
+       "at": "2026-10-25T05:09:00Z",
+       "verdict": "Not met",
+       "minutes": 3
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/77",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-25T05:01:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 25, 10:31 AM",
+     "runs": [
+      {
+       "at": "2026-10-25T05:01:00Z",
+       "verdict": "Not met",
+       "minutes": 4
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/78",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-24T05:08:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 24, 10:38 AM",
+     "runs": [
+      {
+       "at": "2026-10-24T05:08:00Z",
+       "verdict": "Not met",
+       "minutes": 5
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/79",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-24T05:03:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 24, 10:33 AM",
+     "runs": [
+      {
+       "at": "2026-10-24T05:03:00Z",
+       "verdict": "Not met",
+       "minutes": 6
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/80",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-23T05:07:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 23, 10:37 AM",
+     "runs": [
+      {
+       "at": "2026-10-23T05:07:00Z",
+       "verdict": "Not met",
+       "minutes": 2
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/81",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-23T05:00:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 23, 10:30 AM",
+     "runs": [
+      {
+       "at": "2026-10-23T05:00:00Z",
+       "verdict": "Not met",
+       "minutes": 3
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/82",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-22T05:11:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 22, 10:41 AM",
+     "runs": [
+      {
+       "at": "2026-10-22T05:11:00Z",
+       "verdict": "Not met",
+       "minutes": 4
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/83",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-22T05:05:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 22, 10:35 AM",
+     "runs": [
+      {
+       "at": "2026-10-22T05:05:00Z",
+       "verdict": "Not met",
+       "minutes": 5
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/84",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-21T05:10:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 21, 10:40 AM",
+     "runs": [
+      {
+       "at": "2026-10-21T05:10:00Z",
+       "verdict": "Not met",
+       "minutes": 6
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/85",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Generation failed at the Scripts executed step",
+     "source_runs": 1,
+     "latest": "2026-10-21T05:04:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A lesson from a run that missed its checks at the Scripts executed step.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 21, 10:34 AM",
+     "runs": [
+      {
+       "at": "2026-10-21T05:04:00Z",
+       "verdict": "Not met",
+       "minutes": 2
+      }
+     ],
+     "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/77",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Scripts drift from the cases' intended steps",
+     "source_runs": 1,
+     "latest": "2026-10-20T05:09:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "Generated scripts took steps the test cases did not ask for.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 20, 10:39 AM",
+     "runs": [
+      {
+       "at": "2026-10-20T05:09:00Z",
+       "verdict": "Not met",
+       "minutes": 4
+      }
+     ],
+     "changed": "Scripts added navigation steps the supplied cases did not contain, so “Scripts do what their test cases say” fell short.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/78",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Scripts miss some supplied test cases",
+     "source_runs": 1,
+     "latest": "2026-10-19T05:08:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "Some supplied test cases had no generated script.",
+     "where": "Memory · from 1 run at the Scripts executed step · latest Oct 19, 10:38 AM",
+     "runs": [
+      {
+       "at": "2026-10-19T05:08:00Z",
+       "verdict": "Not met",
+       "minutes": 3
+      }
+     ],
+     "changed": "Test Script to Test Case Traceability measured below 100% because cases were left without a script.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/79",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Test Script to Test Case Traceability fell short",
+     "source_runs": 1,
+     "latest": "2026-10-19T05:01:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A run whose scripts did not trace back to every test case.",
+     "where": "Memory · from 1 run · latest Oct 19, 10:31 AM",
+     "runs": [
+      {
+       "at": "2026-10-19T05:01:00Z",
+       "verdict": "Not met",
+       "minutes": 3
+      }
+     ],
+     "changed": "Traceability measured below its 100% bar.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/80",
+     "kind": "fact",
+     "state": "gathering",
+     "title": "Test Script to Test Case Traceability fell short",
+     "source_runs": 1,
+     "latest": "2026-10-18T13:19:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Memory · 1 run",
+     "what": "A run whose scripts did not trace back to every test case.",
+     "where": "Memory · from 1 run · latest Oct 18, 6:49 PM",
+     "runs": [
+      {
+       "at": "2026-10-18T13:19:00Z",
+       "verdict": "Not met",
+       "minutes": 3
+      }
+     ],
+     "changed": "Traceability measured below its 100% bar.",
+     "next": "A later certified run at this step, over the same inputs.",
+     "applied": "Not applied until a later run confirms it."
+    },
+    {
+     "id": "fact:fact/81",
+     "kind": "fact",
+     "state": "approved",
+     "title": "Gherkin Conformance to Standards fell short on scenario tags",
+     "source_runs": 3,
+     "latest": "2026-10-18T05:10:00Z",
+     "evidence": "3 runs agreed",
+     "source_label": "Memory · 3 runs",
+     "what": "Feature files missed the house tagging rule in three runs.",
+     "where": "Memory · from 3 runs · latest Oct 18, 10:40 AM",
+     "runs": [
+      {
+       "at": "2026-10-18T05:10:00Z",
+       "verdict": "Met · certified",
+       "minutes": 5
+      }
+     ],
+     "changed": "Scenarios now carry exactly one @Smoke tag before the suite runs.",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Approved by the Sentinel."
+    },
+    {
+     "id": "fact:fact/82",
+     "kind": "fact",
+     "state": "approved",
+     "title": "Scripts drift from the cases' intended steps",
+     "source_runs": 2,
+     "latest": "2026-10-17T12:50:00Z",
+     "evidence": "2 runs agreed",
+     "source_label": "Memory · 2 runs",
+     "what": "Two runs agreed that drifted steps cost the traceability check.",
+     "where": "Memory · from 2 runs · latest Oct 17, 6:20 PM",
+     "runs": [
+      {
+       "at": "2026-10-17T12:50:00Z",
+       "verdict": "Met · certified",
+       "minutes": 4
+      }
+     ],
+     "changed": "The script generator keeps to the steps each case states.",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Approved by the Sentinel."
+    },
+    {
+     "id": "technique:technique/83",
+     "kind": "technique",
+     "state": "approved",
+     "title": "Regenerate the script instead of generating the script from the survey",
+     "source_runs": 1,
+     "latest": "2026-10-21T05:06:00Z",
+     "evidence": "Runtime · 1 run",
+     "source_label": "Runtime · 1 run",
+     "what": "Domain knowledge the Worker draws on.",
+     "where": "Runtime · from 1 run · latest Oct 21, 10:36 AM",
+     "runs": [
+      {
+       "at": "2026-10-21T05:06:00Z",
+       "verdict": "Met · certified",
+       "minutes": 3
+      }
+     ],
+     "changed": "When a survey-generated script fails, the Worker regenerates it rather than patching it.",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Approved by the Sentinel."
+    },
+    {
+     "id": "pattern:pattern/84",
+     "kind": "pattern",
+     "state": "approved",
+     "title": "The complex tier (Claude Sonnet 5) instead of the mid tier for discovery",
+     "source_runs": 2,
+     "latest": "2026-10-21T05:06:00Z",
+     "evidence": "Memory · 2 runs",
+     "source_label": "Memory · 2 runs",
+     "what": "A way of working that kept succeeding.",
+     "where": "Memory · from 2 runs · latest Oct 21, 10:36 AM",
+     "runs": [
+      {
+       "at": "2026-10-21T05:06:00Z",
+       "verdict": "Met · certified",
+       "minutes": 3
+      },
+      {
+       "at": "2026-10-19T05:08:00Z",
+       "verdict": "Met · certified",
+       "minutes": 6
+      }
+     ],
+     "changed": "Discovery steps that failed on the mid tier met their checks on the complex tier.",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Approved by the Sentinel."
+    },
+    {
+     "id": "routing:routing/qe/q…et-5",
+     "kind": "model_choice",
+     "state": "approved",
+     "title": "Quality engineering · Discover and learn → Claude Sonnet 5, complex tier",
+     "source_runs": 5,
+     "latest": "2026-10-21T05:06:00Z",
+     "evidence": "Runtime · 14 runs",
+     "source_label": "Runtime · 14 runs",
+     "what": "Which model tier the Worker uses for one class of work, learned from how its runs went.",
+     "where": "Memory · from 14 runs · latest Oct 21, 10:36 AM",
+     "runs": [
+      {
+       "at": "2026-10-21T05:06:00Z",
+       "verdict": "Met · certified",
+       "minutes": 3
+      },
+      {
+       "at": "2026-10-19T05:08:00Z",
+       "verdict": "Met · certified",
+       "minutes": 6
+      },
+      {
+       "at": "2026-10-18T13:19:00Z",
+       "verdict": "Met · certified",
+       "minutes": 4
+      }
+     ],
+     "runs_total": 14,
+     "changed": "On the complex tier (Claude Sonnet 5), the Worker met its checks in 5 of 14 runs, median $1.15 a run (the whole run).",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Recorded from runs that met their checks. Runs follow the composed routing until this route is adopted."
+    },
+    {
+     "id": "routing:routing/qe/86",
+     "kind": "model_choice",
+     "state": "approved",
+     "title": "Quality engineering · Discover and learn → Gemini 3.6 Flash, mid tier",
+     "source_runs": 16,
+     "latest": "2026-10-20T05:02:00Z",
+     "evidence": "Runtime · 16 runs",
+     "source_label": "Runtime · 16 runs",
+     "what": "Which model tier the Worker uses for one class of work, learned from how its runs went.",
+     "where": "Memory · from 16 runs · latest Oct 20, 10:32 AM",
+     "runs": [
+      {
+       "at": "2026-10-20T05:02:00Z",
+       "verdict": "Not met",
+       "minutes": 2
+      }
+     ],
+     "runs_total": 16,
+     "changed": "Discovery on the mid tier (Gemini 3.6 Flash) is cheaper and met its checks on simpler suites.",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Runs follow the composed routing until this route is adopted."
+    },
+    {
+     "id": "routing:routing/qe/87",
+     "kind": "model_choice",
+     "state": "approved",
+     "title": "Quality engineering · Scripts executed → Claude Sonnet 5",
+     "source_runs": 1,
+     "latest": "2026-10-19T05:01:00Z",
+     "evidence": "Runtime · 1 run",
+     "source_label": "Runtime · 1 run",
+     "what": "Which model tier the Worker uses for one class of work, learned from how its runs went.",
+     "where": "Memory · from 1 run · latest Oct 19, 10:31 AM",
+     "runs": [
+      {
+       "at": "2026-10-19T05:01:00Z",
+       "verdict": "Met · certified",
+       "minutes": 3
+      }
+     ],
+     "changed": "Scripts executed on Claude Sonnet 5 met their checks.",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Runs follow the composed routing until this route is adopted."
+    },
+    {
+     "id": "routing:routing/qe/88",
+     "kind": "model_choice",
+     "state": "approved",
+     "title": "Quality engineering · Scripts executed → Claude Sonnet 5",
+     "source_runs": 1,
+     "latest": "2026-10-18T05:10:00Z",
+     "evidence": "Runtime · 1 run",
+     "source_label": "Runtime · 1 run",
+     "what": "Which model tier the Worker uses for one class of work, learned from how its runs went.",
+     "where": "Memory · from 1 run · latest Oct 18, 10:40 AM",
+     "runs": [
+      {
+       "at": "2026-10-18T05:10:00Z",
+       "verdict": "Met · certified",
+       "minutes": 3
+      }
+     ],
+     "changed": "Scripts executed on Claude Sonnet 5 met their checks.",
+     "next": "Nothing: it is approved and in use.",
+     "applied": "Runs follow the composed routing until this route is adopted."
+    },
+    {
+     "id": "routing:routing/qe/89",
+     "kind": "model_choice",
+     "state": "gathering",
+     "title": "Quality engineering · Scripts executed → Claude Sonnet 5",
+     "source_runs": 1,
+     "latest": "2026-10-17T10:10:00Z",
+     "evidence": "1 run, not yet confirmed",
+     "source_label": "Runtime · 1 run",
+     "what": "Which model tier the Worker uses for one class of work, learned from how its runs went.",
+     "where": "Memory · from 1 run · latest Oct 17, 3:40 PM",
+     "runs": [
+      {
+       "at": "2026-10-17T10:10:00Z",
+       "verdict": "Not met",
+       "minutes": 3
+      }
+     ],
+     "changed": "Scripts executed on Claude Sonnet 5 met their checks.",
+     "next": "A later certified run at this step.",
+     "applied": "Runs follow the composed routing until this route is adopted."
+    },
+    {
+     "id": "context:enterprise/90",
+     "kind": "enterprise_context",
+     "state": "approved",
+     "title": "Enterprise context, version 7",
+     "source_runs": null,
+     "latest": "2026-10-21T04:30:00Z",
+     "evidence": "Supplied · 37 documents",
+     "source_label": "Supplied",
+     "what": "What the company supplied about itself: its rules, terms and processes.",
+     "where": "Supplied · 37 documents · in use since Oct 21, 2026",
+     "runs": [],
+     "changed": "344 rules and 137 terms from 37 documents.",
+     "next": "Nothing: it is in use.",
+     "applied": "In use."
+    },
+    {
+     "id": "context:application/91",
+     "kind": "application_context",
+     "state": "approved",
+     "title": "Claims portal application context, version 7",
+     "source_runs": null,
+     "latest": "2026-10-22T04:30:00Z",
+     "evidence": "Supplied · 9 documents",
+     "source_label": "Supplied",
+     "what": "What was supplied about one application, built on the Enterprise context.",
+     "where": "Supplied · 9 documents · in use since Oct 22, 2026",
+     "runs": [],
+     "changed": "46 rules and 21 terms from 9 documents.",
+     "next": "Nothing: it is in use.",
+     "applied": "In use."
+    },
+    {
+     "id": "context:application/92",
+     "kind": "application_context",
+     "state": "approved",
+     "title": "Parametric insurance application context, version 2",
+     "source_runs": null,
+     "latest": "2026-10-20T04:30:00Z",
+     "evidence": "Supplied · 4 documents",
+     "source_label": "Supplied",
+     "what": "What was supplied about one application, built on the Enterprise context.",
+     "where": "Supplied · 4 documents",
+     "runs": [],
+     "changed": "Rules for parametric product, policy and payout.",
+     "next": "Nothing: it is in use.",
+     "applied": "In use."
+    }
+   ],
+   "rules": [
+    {
+     "title": "Synthetic customers and policies only; no real customer data",
+     "source": "Application context, version 7"
+    },
+    {
+     "title": "policyNumber requirement",
+     "source": "Application context, version 7"
+    },
+    {
+     "title": "Release window rule",
+     "source": "Application context, version 7"
+    }
+   ],
+   "skills_in_use": []
+  }
+ }
+}

@@ -1,6 +1,6 @@
 {
  "schema_version": "knowledge-skills-v1",
- "generated_at": "2026-10-06T08:45:33.936054Z",
+ "generated_at": "2026-11-22T07:54:00Z",
  "partial": false,
  "categories": [
   "architecture",
@@ -36,7 +36,7 @@
    "key": "engineering",
    "label": "Engineering",
    "summary": "How the work itself is done, whatever business it serves.",
-   "total": 36,
+   "total": 37,
    "ungrouped": 0
   },
   {
@@ -50,14 +50,14 @@
    "key": "compliance",
    "label": "Compliance",
    "summary": "Obligations, which are met or not rather than done well.",
-   "total": 10,
+   "total": 17,
    "ungrouped": 0
   },
   {
    "key": "domain",
    "label": "Domain",
    "summary": "What a business needs known — its products, its rules, its correspondence.",
-   "total": 57,
+   "total": 452,
    "ungrouped": 5
   }
  ],
@@ -92,7 +92,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 29,
+   "worker_count": 17,
    "group": "engineering",
    "grouped": true
   },
@@ -126,7 +126,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 29,
+   "worker_count": 17,
    "group": "engineering",
    "grouped": true
   },
@@ -161,7 +161,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 29,
+   "worker_count": 17,
    "group": "engineering",
    "grouped": true
   },
@@ -196,7 +196,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 29,
+   "worker_count": 17,
    "group": "engineering",
    "grouped": true
   },
@@ -231,7 +231,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 29,
+   "worker_count": 17,
    "group": "engineering",
    "grouped": true
   },
@@ -243,12 +243,12 @@
    "status": "live",
    "version": "1.0.0",
    "tags": [
-    "java",
-    "spring-boot",
-    "conversion",
-    "modernisation",
-    "service-layer",
-    "business-logic"
+    "JAVA",
+    "Spring boot",
+    "Conversion",
+    "Modernisation",
+    "Service layer",
+    "Business logic"
    ],
    "assigned_agent_keys": [
     "mulesoft-to-java-spring-boot-ms",
@@ -256,7 +256,7 @@
     "tibco-to-java-spring-boot-ms"
    ],
    "provenance": "internal",
-   "license": null,
+   "license": "Internal, no external licence",
    "source_url": "/skill-fabric/java-spring-boot-services",
    "skill_type": "capability",
    "pattern": null,
@@ -265,9 +265,17 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 19,
+   "worker_count": 46,
    "group": "engineering",
-   "grouped": true
+   "grouped": true,
+   "package": [
+    {
+     "path": "SKILL.md",
+     "role": "Worker instruction",
+     "format": "Markdown",
+     "content": "# Java Spring Boot Service Conversion\n\n## When to use\n\nUse this skill whenever:\n\n- Converting code from another language to Java Spring Boot\n- Translating legacy or external system logic into Spring Boot services\n- Extracting business logic into the Spring Boot Service layer\n\n## Instructions\n\n### 1. Output constraints\n\n- ONLY generate **Service classes**\n- DO NOT generate:\n  - Controllers\n  - Repositories\n  - Exception classes\n  - Logging utilities\n  - Health indicator classes\n  - Any class without business logic\n\n### 2. Business logic preservation\n\n- Preserve the **entire business logic exactly**\n- Include field-level mappings, data transformations, and calculation logic"
+    }
+   ]
   },
   {
    "name": "mulesoft-to-springboot-modernization",
@@ -301,7 +309,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 19,
+   "worker_count": 45,
    "group": "engineering",
    "grouped": true
   },
@@ -333,7 +341,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 19,
+   "worker_count": 46,
    "group": "engineering",
    "grouped": true
   },
@@ -370,7 +378,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 19,
+   "worker_count": 46,
    "group": "engineering",
    "grouped": true
   },
@@ -405,7 +413,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 19,
+   "worker_count": 45,
    "group": "engineering",
    "grouped": true
   },
@@ -439,7 +447,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 17,
+   "worker_count": 41,
    "group": "engineering",
    "grouped": true
   },
@@ -507,7 +515,7 @@
    "content_digest": null,
    "recommended_evaluation_ids": [],
    "dod_criteria": [],
-   "worker_count": 7,
+   "worker_count": 46,
    "group": "engineering",
    "grouped": true
   },
@@ -3971,5 +3979,19 @@
    "group": "engineering",
    "grouped": true
   }
- ]
+ ],
+ "totals": {
+  "skills": 514,
+  "carried_by_workers": 19,
+  "not_loadable": 37,
+  "categories": 31,
+  "unpublished": 1,
+  "third_party": 12,
+  "groups": {
+   "engineering": 37,
+   "security": 8,
+   "compliance": 17,
+   "domain": 452
+  }
+ }
 }

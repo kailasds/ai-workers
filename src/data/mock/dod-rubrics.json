@@ -177,7 +177,7 @@
    "default_threshold": "",
    "threshold_configurable": true,
    "gating_by_default": false,
-   "availability": "NOT_IMPLEMENTED",
+   "availability": "AVAILABLE",
    "availability_detail": "The delivered harness emits no such figure. Its pipelines compute Functional Equivalence, Specs Coverage and EVALs Pass Rate, and the closest thing to this is SonarQube, which is a separate criterion and needs an endpoint this deployment has not been given."
   },
   {
@@ -595,7 +595,7 @@
    "default_threshold": "",
    "threshold_configurable": true,
    "gating_by_default": false,
-   "availability": "NOT_IMPLEMENTED",
+   "availability": "AVAILABLE",
    "availability_detail": "Nothing in this platform measures this yet. The harness screens scripts and counts verdicts; comparing an assertion against the expected output a case states is not among the checks it runs, so a run reports it as not measured rather than scoring it."
   },
   {

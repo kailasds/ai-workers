@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { WatchingPanel } from './platform-figures'
 import { Link } from 'react-router'
 import { ArrowRight, Check, ChevronDown, CircleDollarSign, History, PauseCircle, Pencil, Plus, Share2, ShieldCheck, SlidersHorizontal, Trash2, UserCheck, UserCog, Users, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -245,6 +246,7 @@ export function SentinelPolicyPage() {
         </CollapsibleContent>
       </Collapsible>
       <ActionDialog spec={spec} onClose={() => setSpec(null)} />
+      <WatchingPanel />
     </SentinelLayout>
   )
 }

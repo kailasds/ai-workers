@@ -1,0 +1,77 @@
+{
+ "schema_version": "ai-pod-v1",
+ "generated_at": "2026-11-22T07:48:00Z",
+ "notifications": 3,
+ "pods": [
+  {
+   "id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
+   "kind": "my_workers",
+   "worker_id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
+   "worker_name": "Integration modernisation · Payments",
+   "worker_state": "RUNNING",
+   "owner": "AI Worker Administrator",
+   "unread": 3,
+   "decisions_open": 0,
+   "my_role": "Platform administrator",
+   "members": [
+    {
+     "name": "AI Worker Administrator",
+     "role": "Platform administrator",
+     "kind": "person"
+    },
+    {
+     "name": "Integration modernisation · Payments",
+     "role": "Running",
+     "kind": "worker"
+    }
+   ],
+   "channels": [
+    {
+     "name": "Console",
+     "state": "on"
+    },
+    {
+     "name": "Teams",
+     "state": "not_reported"
+    }
+   ],
+   "chat_channel": "off",
+   "message_limit": 4000,
+   "input_limit": null,
+   "conversation": "One thread",
+   "started_at": null,
+   "posting": "Available",
+   "decisions_mode": "Can answer",
+   "messages": [
+    {
+     "id": "m1",
+     "author": "Integration modernisation · Payments",
+     "author_kind": "worker",
+     "channel": "Console",
+     "at": "2026-11-17T19:50:00Z",
+     "unread": true,
+     "text": "I'm Integration modernisation · Payments, a modernisation Worker, set up and ready.\nI can: lib to springboot modernization, Java spring boot code quality checklist, Java spring boot services, Java springboot best practices, Mulesoft to springboot modernization.\nI report to 16e6d63e-b62e-46cd-8191-e5eb31eca918. To give me work, message me here with what you need; I'll say what I'll run and its cost limit before I start."
+    },
+    {
+     "id": "m2",
+     "author": "Integration modernisation · Payments",
+     "author_kind": "worker",
+     "channel": "Console",
+     "at": "2026-11-19T04:38:00Z",
+     "unread": true,
+     "text": "I haven't run anything yet, and nothing is running now.\nI could:\n1. take on a task you give me here\n2. answer questions about my Enterprise context and Application context"
+    },
+    {
+     "id": "m3",
+     "author": "Integration modernisation · Payments",
+     "author_kind": "worker",
+     "channel": "Console",
+     "at": "2026-11-19T17:30:00Z",
+     "unread": true,
+     "text": "Today I ran nothing.\nI learned nothing new today.\nNext: nothing is scheduled; tell me what to pick up."
+    }
+   ],
+   "decisions": []
+  }
+ ]
+}

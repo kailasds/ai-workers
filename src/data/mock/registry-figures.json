@@ -1,0 +1,14 @@
+{
+ "schema_version": "registry-figures-v1",
+ "generated_at": "2026-11-22T07:48:00Z",
+ "window": "30d",
+ "met_dod": { "value": 0, "previous": 11 },
+ "runs": { "value": 28, "previous": 148 },
+ "packaged": { "value": 50, "of": 63 },
+ "cost_per_run": { "at_least_usd": 12.13, "tokens_per_run": 4850000, "per_dod_met_run_usd": null },
+ "lab": { "workers": 50, "serving": 1, "stopped": 34, "no_live_runtime": 15, "drafts": 13 },
+ "certified_runs": { "value": 58, "window": "all" },
+ "learned": { "value": 181, "approved": 75, "waiting": 2, "gathering": 104 },
+ "ready_to_promote": { "value": 0 },
+ "readiness_rule": "A Worker is ready for a customer environment when its runs met the Definition of Done first time in the window its autonomy level asks for, a verifier has said no at least once, and nothing of it is in quarantine."
+}

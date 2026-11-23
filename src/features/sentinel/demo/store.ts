@@ -6,7 +6,7 @@ import type { DemoState, Override, OverrideField, Policy } from './types'
 // One shared demo state for every Sentinel screen (and the Registry / Worker badges that show a
 // stop). Saved in this browser; if storage is unavailable it lives in memory for the session.
 
-const KEY = 'aiw.sentinel-demo.v1'
+const KEY = 'aiw.sentinel-demo.v2'
 export const YOU = { kind: 'administrator' as const, name: 'You (administrator, demo)' }
 
 function readSaved(): DemoState | null {

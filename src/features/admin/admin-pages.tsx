@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import { ChevronRight, Info, Plus, Search, SearchX, Trash2, UserPlus, Users } from 'lucide-react'
+import { Building, ChevronRight, MailPlus, Plus, UserCheck, UserX, Search, SearchX, Trash2, UserPlus, Users } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { KpiCard } from '@/components/platform/kpi-card'
+import { ListPager, useListPage } from '@/components/platform/list-pager'
+import { ROW_PAGE } from '@/lib/list-sizes'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -24,15 +27,12 @@ import { useResource } from '@/hooks/use-resource'
 import { deleteGroup, effectiveFeatures, FEATURES, getPerson, inheritedFeatures, listGroups, listPeople, ROLES, saveGroup, savePerson, setPersonEnabled, type Group, type Person } from '@/lib/api/admin'
 import { formatRelative } from '@/lib/format'
 
-const FIXTURE_NOTE = 'Showing sample people. The real list couldn’t be loaded.'
-
 function AdminLayout({ view, children, actions }: { view: 'people' | 'groups'; children: React.ReactNode; actions?: React.ReactNode }) {
   const navigate = useNavigate()
   return (
     <PageContainer>
       <PageHeader title="People and access" actions={actions} />
       <SectionNav value={view} onChange={(v) => navigate(`/admin/${v}`)} items={[{ value: 'people', label: 'People' }, { value: 'groups', label: 'Groups' }]} />
-      <Alert><Info aria-hidden="true" /><AlertDescription>{FIXTURE_NOTE}</AlertDescription></Alert>
       {children}
     </PageContainer>
   )
@@ -50,17 +50,19 @@ export function PeoplePage() {
   const [q, setQ] = useState('')
   const [state, setState] = useState('all')
   const list = (data ?? []).filter((p) => (state === 'all' || p.status === state) && (!q.trim() || `${p.displayName} ${p.email} ${p.role} ${p.groups.map((g) => groups.data?.find((x) => x.id === g)?.name).join(' ')}`.toLowerCase().includes(q.trim().toLowerCase())))
+  const pg = useListPage(list, ROW_PAGE)
   const count = (s: Person['status']) => (data ?? []).filter((p) => p.status === s).length
 
   return (
     <AdminLayout view="people" actions={<Button asChild><Link to="/admin/people/new"><UserPlus aria-hidden="true" />Invite someone</Link></Button>}>
       {!data ? <LoadingRegion label="Reading people…"><Skeleton className="h-48" /></LoadingRegion> : (
         <>
-          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[['Active', count('active'), 'Have set a password'], ['Awaiting setup', count('invited'), 'Invited, no password yet'], ['Disabled', count('disabled'), 'Cannot sign in'], ['Office network only', data.filter((p) => !p.internetAccess).length, 'Cannot sign in over the internet']].map(([l, n, c]) => (
-              <div key={l as string}><dt className="text-meta text-muted-foreground">{l}</dt><dd className="text-xl font-semibold tabular-nums">{n}</dd><dd className="text-meta text-muted-foreground">{c}</dd></div>
-            ))}
-          </dl>
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <KpiCard icon={UserCheck} hue="teal" label="Active" value={count('active')} />
+            <KpiCard icon={MailPlus} hue="blue" label="Awaiting setup" value={count('invited')} />
+            <KpiCard icon={UserX} hue="rose" label="Disabled" value={count('disabled')} />
+            <KpiCard icon={Building} hue="amber" label="Office network only" value={data.filter((p) => !p.internetAccess).length} />
+          </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <InputGroup className="sm:max-w-sm"><InputGroupAddon><Search aria-hidden="true" /></InputGroupAddon><InputGroupInput type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, address, role or group" aria-label="Search people" /></InputGroup>
             <Select value={state} onValueChange={setState}>
@@ -73,7 +75,7 @@ export function PeoplePage() {
           ) : (
             <Card className="gap-0 py-0">
               <ul className="divide-y">
-                {list.map((p) => (
+                {pg.visible.map((p) => (
                   <li key={p.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center">
                     <Link to={`/admin/people/${p.id}`} className="min-w-0 flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
                       <span className="block truncate text-item hover:underline">{p.displayName}</span>
@@ -87,6 +89,7 @@ export function PeoplePage() {
                   </li>
                 ))}
               </ul>
+              <ListPager p={pg} label="people" />
             </Card>
           )}
         </>

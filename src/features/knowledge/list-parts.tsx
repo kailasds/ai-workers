@@ -1,3 +1,4 @@
+import { ROW_PAGE } from '@/lib/list-sizes'
 import { ChevronRight, Info, Search, SlidersHorizontal, type LucideIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -9,7 +10,7 @@ import { IconTile } from '@/components/platform/panel'
 import type { Hue } from '@/components/platform/hue'
 
 /** Rows per page in a library list. */
-export const LIBRARY_PAGE = 5
+export const LIBRARY_PAGE = ROW_PAGE
 export const ALL = '__all'
 export const human = (key: string) => key.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
 

@@ -11,9 +11,11 @@ import { EmptyState } from '@/components/platform/states'
 import { VerdictBadge } from '@/components/platform/status-badge'
 import { Timestamp } from '@/components/platform/timestamp'
 import { formatCount, formatDuration, formatDurationShort, formatRunName, formatTokens, formatUsd } from '@/lib/format'
-import type { WorkerRun, WorkerWorkspace } from '@/lib/types/worker'
+import type { WorkerOperations, WorkerRun, WorkerWorkspace } from '@/lib/types/worker'
+import { RunEconomics } from './operations'
+import { ROW_PAGE } from '@/lib/list-sizes'
 
-const PAGE_SIZE = 20
+const PAGE_SIZE = ROW_PAGE
 
 const cost = (r: WorkerRun) => (r.model_cost_usd.state === 'OBSERVED' ? formatUsd(Number(r.model_cost_usd.value)) : null)
 const tokens = (r: WorkerRun) => (r.total_tokens.state === 'OBSERVED' ? formatTokens(r.total_tokens.value ?? 0) : null)
@@ -42,7 +44,7 @@ function RunDetail({ run, ws }: { run: WorkerRun; ws: WorkerWorkspace }) {
   )
 }
 
-export function RunsTab({ ws, selected, onSelect }: { ws: WorkerWorkspace; selected: string | null; onSelect: (runRef: string | null) => void }) {
+export function RunsTab({ ws, ops = null, selected, onSelect }: { ws: WorkerWorkspace; ops?: WorkerOperations | null; selected: string | null; onSelect: (runRef: string | null) => void }) {
   const [page, setPage] = useState(1)
   const runs = useMemo(() => [...ws.runs].sort((a, b) => b.completed_at.localeCompare(a.completed_at)), [ws.runs])
   const open = runs.find((r) => r.run_ref === selected) ?? null
@@ -50,9 +52,11 @@ export function RunsTab({ ws, selected, onSelect }: { ws: WorkerWorkspace; selec
   const met = runs.filter((r) => r.verdict === 'MET').length
 
   return (
+    <div className="flex flex-col gap-5">
+    {ops && <RunEconomics ops={ops} />}
     <Card className="gap-0 py-0 [--card-spacing:--spacing(5)]">
       <CardHeader className="border-b py-5">
-        <CardTitle>Runs</CardTitle>
+        <CardTitle>Run records</CardTitle>
         {runs.length > 0 && (
           <CardAction className="text-meta text-muted-foreground tabular-nums">
             <span className="text-foreground">{formatCount(met)}</span> of {formatCount(runs.length)} met
@@ -122,5 +126,6 @@ export function RunsTab({ ws, selected, onSelect }: { ws: WorkerWorkspace; selec
         </SheetContent>
       </Sheet>
     </Card>
+    </div>
   )
 }

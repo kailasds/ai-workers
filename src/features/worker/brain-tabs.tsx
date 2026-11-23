@@ -5,7 +5,8 @@ import { Card } from '@/components/ui/card'
 import { Fact, FactList } from '@/components/platform/fact-list'
 import { EmptyState } from '@/components/platform/states'
 import { Timestamp } from '@/components/platform/timestamp'
-import type { WorkerWorkspace } from '@/lib/types/worker'
+import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
+import { LearningSummary, MemoryEngineCard, MemoryRecordsCard } from './operations'
 
 const DURABILITY: Record<string, string> = {
   EPHEMERAL: 'Temporary: cleared when the task restarts',
@@ -13,7 +14,8 @@ const DURABILITY: Record<string, string> = {
 }
 
 /** Brain activity: the Worker's own memory engine, live state and what it is holding back. */
-export function BrainTab({ ws }: { ws: WorkerWorkspace }) {
+export function BrainTab({ ws, ops = null }: { ws: WorkerWorkspace; ops?: WorkerOperations | null }) {
+  if (ops) return <div className="flex flex-col gap-5"><MemoryEngineCard ops={ops} /><MemoryRecordsCard ops={ops} /></div>
   const w = ws.worker
   const brain = ws.brain
   const serving = w.runtime.serving > 0
@@ -69,7 +71,8 @@ export function BrainTab({ ws }: { ws: WorkerWorkspace }) {
 }
 
 /** Learning: what the Worker added by running. A record, never approval or adoption. */
-export function LearningTab({ ws }: { ws: WorkerWorkspace }) {
+export function LearningTab({ ws, ops = null }: { ws: WorkerWorkspace; ops?: WorkerOperations | null }) {
+  if (ops) return <LearningSummary ops={ops} ws={ws} />
   const w = ws.worker
   const m = ws.composition?.maturity
   return (

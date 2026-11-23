@@ -17,12 +17,12 @@ describe('demo store', () => {
     vi.stubGlobal('window', w)
     const store = await import('./store')
     expect(store.isPersisted()).toBe(true)
-    const proposal = store.getDemo().agreements.find((a) => a.status === 'proposed')!
-    expect(store.actions.approveAgreement(proposal.id, 'Approved in test').ok).toBe(true)
+    const active = Object.keys(store.getDemo().workers).find((id) => store.getDemo().workers[id].status === 'active')!
+    expect(store.actions.stopWorker(active, 'Stopped in test').ok).toBe(true)
 
     vi.resetModules()
     const again = await import('./store')
-    expect(again.getDemo().agreements.find((a) => a.id === proposal.id)!.status).toBe('agreed')
+    expect(again.getDemo().workers[active].status).toBe('stopped')
   })
 
   it('reset brings back the starting data', async () => {
@@ -36,7 +36,7 @@ describe('demo store', () => {
   })
 
   it('ignores unreadable saved data and works without storage', async () => {
-    vi.stubGlobal('window', fakeWindow({ 'aiw.sentinel-demo.v1': '{not json' }))
+    vi.stubGlobal('window', fakeWindow({ 'aiw.sentinel-demo.v2': '{not json' }))
     const store = await import('./store')
     expect(store.getDemo().version).toBe(1)
 

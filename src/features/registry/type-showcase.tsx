@@ -15,11 +15,13 @@ export interface TypeGroup {
   workers: PortfolioWorker[]
 }
 
-function stats(workers: PortfolioWorker[]) {
+/** The type catalogue's own totals when it sends them (drafts included); otherwise counted from the Workers listed. */
+function stats({ type, workers }: TypeGroup) {
   return {
-    contexts: new Set(workers.map((w) => w.bounded_context.key)).size,
-    serving: workers.filter((w) => w.runtime.serving > 0).length,
-    runs: workers.reduce((n, w) => n + w.last_outcome.runs, 0),
+    workers: type.worker_count ?? workers.length,
+    contexts: type.bounded_context_count || new Set(workers.map((w) => w.bounded_context.key)).size,
+    serving: type.serving ?? workers.filter((w) => w.runtime.serving > 0).length,
+    runs: type.runs ?? workers.reduce((n, w) => n + w.last_outcome.runs, 0),
   }
 }
 
@@ -36,7 +38,7 @@ function Illustration({ g }: { g: TypeGroup }) {
         <span className="h-2 w-20 rounded-full bg-track" />
         <span className="h-2 w-24 rounded-full bg-track" />
       </div>
-      <span className={cn('absolute right-2 bottom-2 grid size-16 rotate-[8deg] place-items-center rounded-full text-section tabular-nums ring-4 ring-card', HUE[meta.hue].solid)}>{g.workers.length}</span>
+      <span className={cn('absolute right-2 bottom-2 grid size-16 rotate-[8deg] place-items-center rounded-full text-section tabular-nums ring-4 ring-card', HUE[meta.hue].solid)}>{stats(g).workers}</span>
     </div>
   )
 }
@@ -90,7 +92,7 @@ export function TypeShowcase({ groups, active, onSelect }: { groups: TypeGroup[]
         <CarouselContent>
           {groups.map((g, i) => {
             const meta = workerTypeMeta(g.type.key)
-            const s = stats(g.workers)
+            const s = stats(g)
             const available = g.type.availability === 'available'
             return (
               <CarouselItem key={g.type.key} aria-label={`${i + 1} of ${groups.length}: ${g.type.display_name}`}>
@@ -108,7 +110,7 @@ export function TypeShowcase({ groups, active, onSelect }: { groups: TypeGroup[]
                     {available ? (
                       <>
                         <p className="mt-3 text-meta text-muted-foreground tabular-nums">
-                          <span className="text-foreground">{formatCount(g.workers.length)} Workers</span> · {formatCount(s.contexts)} bounded contexts · {formatCount(s.serving)} serving · {formatCount(s.runs)} runs
+                          <span className="text-foreground">{formatCount(s.workers)} Workers</span> · {formatCount(s.contexts)} bounded contexts · {formatCount(s.serving)} serving · {formatCount(s.runs)} runs
                         </p>
                         <div className="mt-5 flex flex-wrap gap-2">
                           {g.workers.length > 0 && (

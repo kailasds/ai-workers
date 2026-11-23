@@ -3,17 +3,20 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Fact, FactList } from '@/components/platform/fact-list'
 import { StatusBadge } from '@/components/platform/status-badge'
 import { Timestamp } from '@/components/platform/timestamp'
-import type { WorkerWorkspace } from '@/lib/types/worker'
+import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
+import { SentinelReport } from './operations'
 import { useDemo } from '@/features/sentinel/demo/store'
 
 // Configured vs running are two facts, side by side so they are never read as one.
-export function SentinelTab({ ws }: { ws: WorkerWorkspace }) {
+export function SentinelTab({ ws, ops = null }: { ws: WorkerWorkspace; ops?: WorkerOperations | null }) {
   const s = ws.worker.sentinel
   const configured = s.state === 'CONFIGURED'
   // A stop in Platform Sentinel (demo governance data) means it isn't running, whatever the runtime said.
   const gov = useDemo().workers[ws.worker.composition_id]
   const running = s.worker_runtime === 'WORKER_RUNTIME' && gov?.status !== 'stopped'
   return (
+    <div className="flex flex-col gap-5">
+    {ops && <SentinelReport ops={ops} />}
     <div className="grid items-start gap-6 lg:grid-cols-2">
       <Card className="gap-0 py-0 [--card-spacing:--spacing(5)]">
         <CardHeader className="pt-5">
@@ -51,6 +54,7 @@ export function SentinelTab({ ws }: { ws: WorkerWorkspace }) {
           </p>
         </CardContent>
       </Card>
+    </div>
     </div>
   )
 }

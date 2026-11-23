@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
-import { ArrowLeft, FolderOpen, Wrench } from 'lucide-react'
+import { ArrowLeft, FolderOpen } from 'lucide-react'
 import { Select as SelectPrimitive } from 'radix-ui'
 import { HUE, workerTypeMeta } from '@/components/platform/hue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -137,7 +137,6 @@ export function DeclarationPage() {
   return (
     <PageContainer className="gap-8">
       <PageHeader
-        icon={Wrench}
         crumbs={[{ label: 'Home', to: '/workers' }, { label: 'Compose', to: '/compose' }, { label: typeLabel ?? 'New Worker' }]}
         title="Compose an AI Worker"
         actions={
@@ -154,7 +153,6 @@ export function DeclarationPage() {
           <div className="rounded-xl border bg-card p-5 sm:p-8">
             <p className="text-overline font-semibold text-primary-strong uppercase">Step 1 of {STEPS.length}</p>
             <h2 className="mt-2 text-section">Define the Worker</h2>
-            <p className="mt-1 text-body text-muted-foreground">Pick its identity and the scope it works in.</p>
 
             {typeMeta && (
               <div className={cn('mt-6 flex items-center gap-3 rounded-block p-3', HUE[typeMeta.hue].soft)}>
@@ -187,7 +185,14 @@ export function DeclarationPage() {
                       <SelectTrigger id="domain" className="w-full"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value={NONE}>No business domain</SelectItem>
-                        {BUSINESS_DOMAINS.map((d) => <SelectItem key={d.key} value={d.key}>{d.label}</SelectItem>)}
+                        {BUSINESS_DOMAINS.map((d) => (
+                          <SelectItem key={d.key} value={d.key} textValue={d.label}>
+                            <span className="flex min-w-0 flex-col">
+                              <span>{d.label}{d.skills !== undefined && <span className="text-muted-foreground"> · {d.skills} Skills{d.languages ? ` · ${d.languages} Domain-Specific ${d.languages === 1 ? 'Language' : 'Languages'}` : ''}</span>}</span>
+                              {d.summary && <span className="text-meta text-muted-foreground">{d.summary}</span>}
+                            </span>
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -230,6 +235,13 @@ export function DeclarationPage() {
                             <span className="mt-3 block border-t border-primary/20 pt-3 text-meta text-muted-foreground">
                               <span className="block font-medium text-foreground">Produces</span>
                               {c.outcome}
+                              {c.procedure && <span className="mt-2 block"><span className="font-medium text-foreground">Procedure</span> {c.procedure}</span>}
+                              {c.includesList && (
+                                <span className="mt-2 block">
+                                  <span className="block font-medium text-foreground">Includes</span>
+                                  {c.includesList.map((x) => <span key={x} className="block">· {x}</span>)}
+                                </span>
+                              )}
                             </span>
                           )}
                         </ChoiceCard>

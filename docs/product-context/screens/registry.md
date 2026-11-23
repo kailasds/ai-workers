@@ -22,7 +22,7 @@ Find a Worker by name/owner/context/identity; see which are serving, stopped or 
 |---|---|---|---|---|
 | Thumbnail diagram | The Worker's anatomy from the snapshot alone; one link to its Package; "what the snapshot does not carry stays labelled, not filled" | `portfolioDiagram(worker, sentinel)` | — | Low (decorative-informational) |
 | Name (link) | Display name; a "New" tag marks the single newest composed Worker; "Evolving" tag if the runtime reports proposed Skill changes | `name`, `created_at` | "Test Script Generation and Execution · Insurance" | High |
-| Owner · context | "Owner not reported" if absent; bounded-context label (else statement) | `owner`, `bounded_context.label` | "Ancy P S · Test Automation Script Generation + Test Suite Execution + Reporting" | High |
+| Owner · context | "Owner not reported" if absent; bounded-context label (else statement) | `owner`, `bounded_context.label` | "Anna Pereira · Test Automation Script Generation + Test Suite Execution + Reporting" | High |
 | Revision · identity · composed date | "r11 · Identity active · composed {date}"; the short composition ID is appended **only** when another row shares name+owner+context+revision+day | `revision`, `identity.state` | — | Medium |
 | Runtime | Pill: "Serving · N" (success), "Stopped · N", "Not serving", "No runtime"; tone warning if any runtime failed/unhealthy (detail "N runtime(s) failed or unhealthy"); plus substrates ("ECS", "Local") | `runtime{serving,stopped,attention,substrates}` | Serving · 1, ECS | High |
 | Latest outcome | Pill: verdict word (Met / Not met / "Awaiting evidence" / "No runs"); "Outcome {time}"; "Last run {time}" (not shown when `runs === 0`) | `last_outcome` | none yet (runs: 0) | High |

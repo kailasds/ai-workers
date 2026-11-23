@@ -1,4 +1,4 @@
-import { Boxes, Brain, BrainCircuit, Gauge, Hammer, House, KeyRound, Package, Send, ShieldCheck, Store, type LucideIcon } from 'lucide-react'
+import { Boxes, Brain, BrainCircuit, Gauge, Hammer, House, KeyRound, MessagesSquare, Package, Send, ShieldCheck, SlidersHorizontal, Store, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   label: string
@@ -45,10 +45,17 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    label: 'Work with Workers',
+    items: [
+      { label: 'AI Pod', to: '/pod', icon: MessagesSquare, question: 'What are my Workers saying?', purpose: 'Talk to your Workers, answer their decisions and read what they did.' },
+    ],
+  },
+  {
     label: 'Govern',
     items: [
       { label: 'Sentinel', to: '/sentinel', icon: ShieldCheck, question: 'What needs review or control?', purpose: 'Oversight: what needs a decision, why, and what was decided.' },
       { label: 'Harnesses', to: '/harnesses', icon: Boxes, question: 'Where do Workers run?', purpose: 'Build and certify the execution harnesses Workers run on.' },
+      { label: 'Presets', to: '/presets', icon: SlidersHorizontal, question: 'What does every new Worker start with?', purpose: 'Models, email, persistence and tools every new Worker is set up with.' },
     ],
   },
 ]
@@ -71,7 +78,9 @@ export const ADMIN_ITEM: NavItem = {
 export const MAIN_MENUS: NavItem[] = [
   { label: 'Home', to: '/workers', icon: House, question: 'Which Workers exist, and what has shipped?', purpose: 'Every Worker, what is being packaged, and what has gone to customers.', owns: ['/packaging', '/customer-delivery', '/compose', '/dashboard'] },
   { label: 'Brain', to: '/knowledge', icon: Brain, question: 'What do Workers know, and can I trust it?', purpose: 'Knowledge, Worker learning and Sentinel oversight.', owns: ['/learning', '/sentinel'] },
+  { label: 'AI Pod', to: '/pod', icon: MessagesSquare, question: 'What are my Workers saying?', purpose: 'Talk to your Workers, answer their decisions and read what they did.' },
   { label: 'Harnesses', to: '/harnesses', icon: Boxes, question: 'Where do Workers run?', purpose: 'Build and certify the execution harnesses Workers run on.' },
+  { label: 'Presets', to: '/presets', icon: SlidersHorizontal, question: 'What does every new Worker start with?', purpose: 'Models, email, persistence and tools every new Worker is set up with.' },
 ]
 
 export const ALL_NAV_ITEMS: NavItem[] = [...NAV_GROUPS.flatMap((g) => g.items), ADMIN_ITEM]

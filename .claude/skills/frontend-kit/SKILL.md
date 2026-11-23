@@ -12,9 +12,18 @@ Two halves, both required reading before building:
 - `references/engineering.md` — **fixed.** How UI is built: React + shadcn/ui, file layout, the token bridge, component and state conventions. Identical in every project.
 - `references/design.md` — **per-project.** What the UI looks like: colors, type, radius, spacing, icon choices, recurring micro-patterns (status/delta/pagination treatments), signature components, and the shadcn theme variables — extracted from this project's reference image. If it says NOT YET EXTRACTED, stop and run `/extract-design` first.
 - `references/anti-slop.md` — **fixed.** The rules that keep output from looking generically AI-made: banned defaults, the required floor (states, a11y), and the build→critique→fix→re-check loop with an explicit acceptance bar. Applies to every screen. Read it before finishing any UI, and run its acceptance bar before calling anything done.
+- `references/content-rules.md` — **fixed, project rules.** No clutter text (repeated subheadings, intro and helper sentences), detail behind the shared `InfoTip` i button, and pagination on every list: 7 rows or 9 cards (3 × 3) per page. Applies to every screen; run its checklist before finishing.
 - `references/polish.md` — **fixed.** Small, concrete refinement details (concentric radius, icon optical alignment, tabular numerals, image outlines, noise texture, root background, hover restraint) applied *after* a screen already clears `engineering.md` and `anti-slop.md`. Two of these extend rules already in `engineering.md` — worth reading in full at least once, then as a reference.
 
 Two more files are read situationally rather than up front every time: `references/extracting.md` (the methodology `/extract-design` uses — read only when extracting) and `polish.md` (read when refining a screen that already passes the basics, not needed for a first structural pass).
+
+## Required before any new UI
+
+No new screen, section or component is generated until you have read `design.md`,
+`engineering.md` and `content-rules.md`, and planned it from the project's shared components
+(`KpiCard`, `Panel`, `TabBar`, `SummaryBanner` + `BannerTabs`, `ListPager`, `InfoTip`,
+`DetailSheet`, `StatusBadge`). A one-off figure tile, an unpaged list, a subheading that repeats a
+heading or data hard-coded in a component fails review. The project's `CLAUDE.md` lists the steps.
 
 ## How the pieces fit
 

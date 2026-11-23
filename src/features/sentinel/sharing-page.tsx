@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router'
+import { SharingTotals } from './platform-figures'
 import { Ban, ChevronRight, CircleCheck, Inbox, LayoutList, PackageCheck, PauseCircle, Play, Search, Send, Users, XCircle, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
@@ -140,6 +141,7 @@ export function SentinelSharingPage() {
 
   return (
     <SentinelLayout view="sharing">
+      <SharingTotals />
       <SectionNav
         value={view}
         onChange={(v) => setParams(v === 'pools' ? { view: 'pools' } : {}, { replace: true })}

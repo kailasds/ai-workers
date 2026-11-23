@@ -47,7 +47,7 @@ Person ──composes──▶ WORKER (composition, revisions r1…rn, owner, SP
 |---|---|---|---|---|---|
 | id (composition_id) | UUID | `a9cb82d0-4508-4a8b-bd56-fbdbb856018b` | system | N | Registry (short id only if ambiguous), URLs |
 | name (worker_name) | Display name; auto-named after work + domain if blank, min 2 chars | "Test Script Generation and Execution · Insurance" | Yes (ready) | via-Compose (rename in Worker intent) | everywhere |
-| owner | Accountable person (display name; subject kept separately) | "Ancy P S" | Yes (ready) | via-Compose | Registry, Packaging |
+| owner | Accountable person (display name; subject kept separately) | "Anna Pereira" | Yes (ready) | via-Compose | Registry, Packaging |
 | worker_type | Kind of work | `quality-engineering` | Yes | N after creation | Registry, Compose |
 | identity key / business domain / geography | The declaration | `qe-test-script-generation` / `insurance` / (none) | type+identity+context yes; domain, geography optional | N after creation (restart Compose) | Compose, Worker detail |
 | bounded_context | The one business boundary | key `qe-testcases-to-executed-scripts`, label "Test Automation Script Generation + Test Suite Execution + Reporting", 4 exclusions | Yes | N | Registry, Worker detail |

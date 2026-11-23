@@ -1,7 +1,7 @@
+import { useNavigate } from 'react-router'
 import { useMemo, useState } from 'react'
 import { FileCheck2, FolderTree, Gauge, GitCommitVertical, KeyRound, Layers, SearchX, ShieldCheck, Target } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { DetailSheet } from '@/components/platform/detail-sheet'
 import { Paged } from '@/components/platform/section-pager'
 import { IconTile, Panel } from '@/components/platform/panel'
 import { EmptyState } from '@/components/platform/states'
@@ -17,7 +17,7 @@ export function EvalsTab({ evals }: { evals: Evaluation[] }) {
   const [category, setCategory] = useState(ALL)
   const [gate, setGate] = useState<Gate>('all')
   const [q, setQ] = useState('')
-  const [open, setOpen] = useState<Evaluation | null>(null)
+  const navigate = useNavigate()
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>()
@@ -67,7 +67,7 @@ export function EvalsTab({ evals }: { evals: Evaluation[] }) {
                 <LibraryRow
                   key={e.id}
                   label={`Open ${e.name}`}
-                  onOpen={() => setOpen(e)}
+                  onOpen={() => navigate(`/knowledge/evals/${encodeURIComponent(e.id)}`)}
                   icon={e.hard_gate ? <IconTile icon={ShieldCheck} hue="amber" size="sm" /> : <IconTile icon={Gauge} hue="teal" size="sm" />}
                   title={e.name}
                   aside={e.pass_threshold !== null ? <><Target className="size-3.5" aria-hidden="true" />{formatPercent(e.pass_threshold)}</> : undefined}
@@ -78,8 +78,13 @@ export function EvalsTab({ evals }: { evals: Evaluation[] }) {
         )}
       </Panel>
 
-      <DetailSheet open={open !== null} onClose={() => setOpen(null)} title={open?.name} description={open ? human(open.category) : undefined} width="2xl">
-        {open && (
+    </>
+  )
+}
+
+/** One item's detail, shown on its own page (`/knowledge/evals/:id`). */
+export function EvalItem({ open }: { open: Evaluation }) {
+  return (
           <>
             <SheetHero
               icon={open.hard_gate ? ShieldCheck : Gauge}
@@ -96,8 +101,5 @@ export function EvalsTab({ evals }: { evals: Evaluation[] }) {
               ]}
             />
           </>
-        )}
-      </DetailSheet>
-    </>
   )
 }

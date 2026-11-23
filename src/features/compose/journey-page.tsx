@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { ArrowLeft, Check, CircleDashed, FolderOpen, PackageCheck, PencilLine, TriangleAlert, Wrench } from 'lucide-react'
+import { ArrowLeft, Check, CircleDashed, FolderOpen, PackageCheck, PencilLine, TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -12,10 +12,12 @@ import { EmptyState, ErrorState, LoadingRegion } from '@/components/platform/sta
 import { useResource } from '@/hooks/use-resource'
 import { ApiError } from '@/lib/api/client'
 import { getDodRubrics, getDslDomains, getEvaluations, getHarnesses, getSkillLibrary } from '@/lib/api/catalog'
-import { acceptCheckpoint, getDraft, markPackaged, PACKAGE_PHASES, reopenCheckpoint, type Draft } from '@/lib/api/compose'
+import { getComposeAssembly, acceptCheckpoint, getDraft, markPackaged, PACKAGE_PHASES, reopenCheckpoint, type Draft } from '@/lib/api/compose'
 import { startOperation, useOperations } from '@/lib/operations'
 import { cn } from '@/lib/utils'
 import { CheckpointBody } from './checkpoint-body'
+import { InfoTip } from '@/components/platform/info-tip'
+import { AssemblyBody, AssemblyReview } from './assembly-body'
 import { CHECKPOINTS, checkpointsOf, STEPS, type CheckpointKey, type StationKey } from './compose-model'
 import { ComposeStepper, type StepState } from './compose-stepper'
 import { ComposingPanel } from './worker-panel'
@@ -97,6 +99,8 @@ export function JourneyPage() {
   const ops = useOperations()
   const buildOp = draft ? ops.find((o) => o.id === `build:${draft.composition_id}`) : undefined
 
+  const assembly = useResource(`assembly:${draftRead.data?.context_key ?? ''}`, (signal) => (draftRead.data ? getComposeAssembly(draftRead.data.context_key, { signal }) : Promise.resolve(null))).data ?? null
+
   const proposal = useMemo(() => (draft && catalogs.data ? proposalFor(draft, catalogs.data) : null), [draft, catalogs.data])
 
   if (!draft) {
@@ -158,7 +162,6 @@ export function JourneyPage() {
   return (
     <PageContainer className="gap-8">
       <PageHeader
-        icon={Wrench}
         crumbs={[{ label: 'Registry', to: '/workers' }, { label: 'Compose' }]}
         title="Compose an AI Worker"
         actions={
@@ -177,7 +180,7 @@ export function JourneyPage() {
               <div className="rounded-xl border bg-card p-5 sm:p-8">
                 <p className="text-overline font-semibold text-primary-strong uppercase">Step {STEPS.length} of {STEPS.length}</p>
                 <h2 className="mt-2 text-section">{composed ? 'Worker composed' : 'Not composed yet'}</h2>
-                <p className="mt-1 text-body text-muted-foreground">{composed ? `All checkpoints confirmed (revision ${draft.revision}). Ready to build.` : 'Confirm every checkpoint before packaging.'}</p>
+                {!composed && <p className="mt-1 text-body text-muted-foreground">Confirm every checkpoint before packaging.</p>}
                 <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                   {CHECKPOINTS.map((c) => (
                     <li key={c.key}>
@@ -188,6 +191,7 @@ export function JourneyPage() {
                     </li>
                   ))}
                 </ul>
+                {composed && assembly && <div className="mt-8"><AssemblyReview a={assembly} revision={draft.revision} onEdit={(k) => go(k)} /></div>}
                 <div className="mt-6 border-t pt-6">
                   {draft.package ? (
                     <p className="text-body">Packaged at revision {draft.package.composition_revision}. Deploy it from Packaging.</p>
@@ -216,8 +220,7 @@ export function JourneyPage() {
                   Step {stepIndex + 1} of {STEPS.length}
                   {parts.length > 1 && <span className="text-muted-foreground"> · Part {parts.indexOf(cp) + 1} of {parts.length}</span>}
                 </p>
-                <h2 className="mt-2 text-section">{parts.length > 1 ? `${STEPS[stepIndex].label}: ${cp.title}` : cp.title}</h2>
-                <p className="mt-1 text-body text-muted-foreground">{cp.decides}</p>
+                <h2 className="mt-2 flex items-center gap-1.5 text-section">{parts.length > 1 ? `${STEPS[stepIndex].label}: ${cp.title}` : cp.title}<InfoTip label={`About ${cp.title}`}>{cp.decides}</InfoTip></h2>
 
                 {parts.length > 1 && (
                   <ol aria-label={`${STEPS[stepIndex].label} parts`} className="mt-5 flex flex-wrap gap-2">
@@ -275,8 +278,7 @@ export function JourneyPage() {
                           </AlertDescription>
                         </Alert>
                       )}
-                      <CheckpointBody k={cp.key} draft={draft} p={proposal} />
-                      <p className="text-meta text-muted-foreground">{accepted ? 'Confirmed.' : 'Suggested from the catalogue. Review it, then confirm to add it.'}</p>
+                      {(assembly && cp.key !== 'bounded_context' && <AssemblyBody k={cp.key} a={assembly} />) || <CheckpointBody k={cp.key} draft={draft} p={proposal} />}
                     </div>
                   )}
                   {saveError && (
@@ -320,14 +322,13 @@ export function JourneyPage() {
                     )}
                   </span>
                 </div>
-                {accepted && <p className="text-meta text-muted-foreground">Editing resets this step and every step after it.</p>}
               </div>
             </>
           )}
         </div>
 
         <div className="min-w-0 lg:sticky lg:top-6 lg:order-first">
-          <ComposingPanel draft={draft} proposal={proposal} current={current} settled={settled} onGo={go} />
+          <ComposingPanel draft={draft} proposal={proposal} assembly={assembly} current={current} settled={settled} onGo={go} />
         </div>
       </div>
     </PageContainer>

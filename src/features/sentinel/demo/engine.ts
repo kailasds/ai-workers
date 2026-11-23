@@ -22,7 +22,9 @@ type DecisionInput = Omit<Decision, 'id' | 'seq' | 'at' | 'integrity' | 'decided
 /** Append a sealed decision and return the new state and its id. */
 export function addDecision(state: DemoState, input: DecisionInput, ctx: Ctx): [DemoState, string] {
   const seq = state.decisions.length + 1
-  const id = `dec-${String(seq).padStart(4, '0')}`
+  // Decision references read like the console's own (P-000057). The demo seed numbers them from
+  // the platform's first decision, so the controls list shows the same references.
+  const id = `P-${String(seq + (state.seqOffset ?? 0)).padStart(6, '0')}`
   const prev = state.decisions.length ? state.decisions[state.decisions.length - 1].integrity?.hash ?? null : null
   const receipts =
     input.receipts ??

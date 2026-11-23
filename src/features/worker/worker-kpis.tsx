@@ -2,7 +2,7 @@ import { Activity, Building2, BrainCircuit, ClipboardCheck, GitBranch, Server, t
 import { HUE, type Hue } from '@/components/platform/hue'
 import { formatCount, formatPercent } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import type { WorkerWorkspace } from '@/lib/types/worker'
+import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
 
 function Kpi({ icon: Icon, hue, label, value, caption }: { icon: LucideIcon; hue: Hue; label: string; value: React.ReactNode; caption?: React.ReactNode }) {
   return (
@@ -20,23 +20,24 @@ function Kpi({ icon: Icon, hue, label, value, caption }: { icon: LucideIcon; hue
 }
 
 /** The Worker's figures, read first: what it has done, how well, what it kept, where it runs and who has it. */
-export function WorkerKpis({ ws }: { ws: WorkerWorkspace }) {
+export function WorkerKpis({ ws, ops = null }: { ws: WorkerWorkspace; ops?: WorkerOperations | null }) {
   const w = ws.worker
   const m = ws.composition?.maturity
-  const runs = m?.runs ?? w.last_outcome.runs
-  const met = m?.runs_met ?? null
+  const runs = ops?.kpis.completed_runs ?? m?.runs ?? w.last_outcome.runs
+  const met = ops?.kpis.dod_met ?? m?.runs_met ?? null
   const live = ws.runtimes.filter((r) => r.state !== 'TERMINATED')
   const running = live.filter((r) => r.state === 'RUNNING').length
-  const customers = new Set(ws.versions.flatMap((v) => v.deliveries.map((d) => d.destination_label ?? 'unnamed'))).size
+  // With an operations report, customers are counted for this composition only, as the console does.
+  const customers = new Set((ops ? ws.deliveries : ws.versions.flatMap((v) => v.deliveries)).map((d) => d.destination_label ?? 'unnamed')).size
   const delivered = ws.versions.filter((v) => v.deliveries.length > 0).length
   const dash = <span className="text-muted-foreground">–</span>
   return (
     <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
       <Kpi icon={Activity} hue="cyan" label="Runs" value={formatCount(runs)} caption={m?.last_run_at ? 'Completed so far' : 'No runs yet'} />
-      <Kpi icon={ClipboardCheck} hue="teal" label="DoD met" value={met === null || runs === 0 ? dash : formatPercent(met / runs)} caption={met === null ? 'Not reported' : `${formatCount(met)} of ${formatCount(runs)} runs`} />
-      <Kpi icon={BrainCircuit} hue="violet" label="Memory records" value={formatCount(w.learning.memories)} caption={w.learning.contradictions > 0 ? `${w.learning.contradictions} contradictions` : 'Saved from runs'} />
+      <Kpi icon={ClipboardCheck} hue="teal" label="DoD met" value={met === null || runs === 0 ? dash : ops ? formatCount(met) : formatPercent(met / runs)} caption={met === null ? 'Not reported' : `${formatCount(met)} of ${formatCount(runs)} runs`} />
+      <Kpi icon={BrainCircuit} hue="violet" label="Memory" value={formatCount(w.learning.memories)} caption={ops ? `${formatCount(ops.kpis.learning_items)} learning items · ${formatCount(ops.kpis.approved)} approved` : w.learning.contradictions > 0 ? `${w.learning.contradictions} contradictions` : 'Saved from runs'} />
       <Kpi icon={Server} hue="blue" label="Runtimes" value={formatCount(live.length)} caption={`${formatCount(running)} running`} />
-      <Kpi icon={GitBranch} hue="amber" label="Versions" value={formatCount(ws.versions.length)} caption={`${formatCount(delivered)} delivered`} />
+      <Kpi icon={GitBranch} hue="amber" label="Versions" value={formatCount(ops ? w.revision : ws.versions.length)} caption={ops ? `${formatCount(ops.kpis.packaged_versions)} packaged` : `${formatCount(delivered)} delivered`} />
       <Kpi icon={Building2} hue="rose" label="Customers" value={formatCount(customers)} caption={customers === 0 ? 'None yet' : 'With a version'} />
     </dl>
   )

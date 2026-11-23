@@ -1,3 +1,4 @@
+import { ROW_PAGE } from '@/lib/list-sizes'
 import { useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ArrowUpRight, ChevronLeft, ChevronRight, ListFilter, SearchX, X } from 'lucide-react'
@@ -11,7 +12,7 @@ import { formatCount, formatDurationShort, formatRunName, formatTokens, formatUs
 import type { ExecutiveDashboard, LedgerRow, Verdict } from '@/lib/types/dashboard'
 import type { Measure } from './use-dashboard-params'
 
-const PAGE_SIZE = 20
+const PAGE_SIZE = ROW_PAGE
 const VERDICT_ORDER: Verdict[] = ['MET', 'NOT_MET', 'NOT_ADJUDICABLE']
 
 function spend(row: LedgerRow, measure: Measure) {

@@ -1,0 +1,67 @@
+{
+ "schema_version": "worker-presets-v1",
+ "generated_at": "2026-11-22T07:48:00Z",
+ "sections": [
+  {
+   "key": "models",
+   "title": "Models",
+   "editable": true,
+   "rows": [
+    { "label": "Gateway", "value": null },
+    { "label": "API type", "value": "OpenAI-compatible" },
+    { "label": "Gateway key", "value": null },
+    { "label": "Fast", "value": "Gemini 3.6 Flash" },
+    { "label": "Standard", "value": "Claude Sonnet 5" },
+    { "label": "Complex", "value": "Claude Sonnet 5" },
+    { "label": "Conversation", "value": "Claude Sonnet 5" },
+    { "label": "Decision model", "value": "Jev 1.13" },
+    { "label": "Decision model key", "value": null }
+   ]
+  },
+  {
+   "key": "email",
+   "title": "Email",
+   "editable": true,
+   "rows": [
+    { "label": "Sent through", "value": "Amazon SES" },
+    { "label": "Address", "value": "<worker-slug>@workers.example.com", "mono": true }
+   ]
+  },
+  {
+   "key": "ai-pod",
+   "title": "AI Pod",
+   "editable": false,
+   "rows": [
+    { "label": "Supervisor", "value": "The person who composed the Worker" }
+   ]
+  },
+  {
+   "key": "persistence",
+   "title": "Persistence",
+   "editable": true,
+   "rows": [
+    { "label": "Mode", "value": "Always on" },
+    { "label": "Daily update", "value": "09:00" },
+    { "label": "Hours", "value": "09:00–18:00 · Mon–Fri" },
+    { "label": "Time zone", "value": "Asia/Kolkata" }
+   ]
+  },
+  {
+   "key": "tools",
+   "title": "Tools by Worker kind",
+   "editable": true,
+   "rows": [
+    { "label": "Modernisation", "value": "Git, SonarQube, Jira, Confluence, CI" },
+    { "label": "Quality engineering", "value": "Jira, Xray/Zephyr, Git, CI, Selenium Grid, BrowserStack" }
+   ]
+  },
+  {
+   "key": "enterprise-context",
+   "title": "Enterprise context",
+   "editable": false,
+   "rows": [
+    { "label": "New Workers", "value": "Skip" }
+   ]
+  }
+ ]
+}

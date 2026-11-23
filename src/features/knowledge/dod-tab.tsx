@@ -1,7 +1,7 @@
+import { useNavigate } from 'react-router'
 import { useState } from 'react'
 import { BadgeCheck, Calculator, ClipboardCheck, Code, Eye, FileOutput, Gauge, ListOrdered, Scale, SearchX, ShieldCheck, Sparkles, Tags, Target, TriangleAlert, Wrench, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { DetailSheet } from '@/components/platform/detail-sheet'
 import { Paged } from '@/components/platform/section-pager'
 import { IconTile, Panel } from '@/components/platform/panel'
 import { EmptyState } from '@/components/platform/states'
@@ -30,7 +30,7 @@ export function DodTab({ rubrics }: { rubrics: DodRubric[] }) {
   // Open on the list that holds a criterion that can't be measured yet: it needs attention.
   const [view, setView] = useState<View>(() => (!rubrics.some((r) => r.gating_by_default && blocked(r)) && rubrics.some((r) => !r.gating_by_default && blocked(r)) ? 'tracked' : 'gates'))
   const [q, setQ] = useState('')
-  const [open, setOpen] = useState<DodRubric | null>(null)
+  const navigate = useNavigate()
   const needle = q.trim().toLowerCase()
   const found = rubrics.filter((r) => !needle || `${r.display_name} ${r.criterion_key} ${r.aliases.join(' ')}`.toLowerCase().includes(needle))
   const gating = found.filter((r) => r.gating_by_default)
@@ -60,7 +60,7 @@ export function DodTab({ rubrics }: { rubrics: DodRubric[] }) {
                   key={r.criterion_key}
                   icon={<IconTile icon={METHOD_ICON[r.method] ?? Gauge} hue={r.gating_by_default ? 'amber' : 'blue'} size="sm" />}
                   label={`Open ${r.display_name}`}
-                  onOpen={() => setOpen(r)}
+                  onOpen={() => navigate(`/knowledge/dod/${encodeURIComponent(r.criterion_key)}`)}
                   title={r.display_name}
                   aside={blocked(r) ? <span className="inline-flex items-center gap-1.5 text-warning" title={AVAILABILITY[r.availability] ?? r.availability}><TriangleAlert className="size-4" aria-hidden="true" /><span className="sr-only">{AVAILABILITY[r.availability] ?? r.availability}</span></span> : undefined}
                 />
@@ -70,8 +70,13 @@ export function DodTab({ rubrics }: { rubrics: DodRubric[] }) {
         )}
       </Panel>
 
-      <DetailSheet open={open !== null} onClose={() => setOpen(null)} title={open?.display_name} description={open ? METHOD[open.method] ?? open.method : undefined} width="2xl">
-        {open && (
+    </>
+  )
+}
+
+/** One item's detail, shown on its own page (`/knowledge/dod/:id`). */
+export function DodItem({ open }: { open: DodRubric }) {
+  return (
           <>
             <SheetHero
               icon={METHOD_ICON[open.method] ?? Gauge}
@@ -121,8 +126,5 @@ export function DodTab({ rubrics }: { rubrics: DodRubric[] }) {
             )}
             {open.computation?.summary && open.calculation && <DemoNote>{open.calculation}</DemoNote>}
           </>
-        )}
-      </DetailSheet>
-    </>
   )
 }

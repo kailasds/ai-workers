@@ -1,6 +1,6 @@
 {
  "schema_version": "dashboard-executive-v4",
- "generated_at": "2026-10-06T08:45:18.125197Z",
+ "generated_at": "2026-11-22T07:48:00Z",
  "window": {
   "key": "30d",
   "start_at": "2026-09-06T08:45:18.125197Z",
@@ -1110,923 +1110,3783 @@
  "run_ledger": {
   "rows": [
    {
-    "run_ref": "r-20260930t115950-23cc74d6",
-    "worker_id": "599c050d-27d3-4f8e-8429-a1d48c8c7600",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "",
-    "target_technology": "",
-    "completed_at": "2026-09-30T12:01:14.881172Z",
-    "duration_seconds": 84.240723,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 106273
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.261650"
-    }
-   },
-   {
-    "run_ref": "r-20260930t115048-9b668222",
-    "worker_id": "23e973ce-c7fa-4c73-84b3-3554342dced3",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "NOT_MET",
-    "source_technology": "",
-    "target_technology": "",
-    "completed_at": "2026-09-30T11:51:29.469736Z",
-    "duration_seconds": 41.265062,
-    "total_tokens": {
-     "state": "NOT_MEASURED",
-     "value": null
-    },
-    "model_cost_usd": {
-     "state": "NOT_MEASURED",
-     "value": null
-    }
-   },
-   {
-    "run_ref": "r-20260930t114905-f8907cfc",
-    "worker_id": "23e973ce-c7fa-4c73-84b3-3554342dced3",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "NOT_MET",
-    "source_technology": "",
-    "target_technology": "",
-    "completed_at": "2026-09-30T11:50:38.398111Z",
-    "duration_seconds": 92.701479,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 157402
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.372452"
-    }
-   },
-   {
-    "run_ref": "r-20260930t113102-4fb7865e",
-    "worker_id": "ae524149-ab6d-45e2-9749-fff2b7bdc5a1",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "NOT_MET",
-    "source_technology": "",
-    "target_technology": "",
-    "completed_at": "2026-09-30T11:32:19.677296Z",
-    "duration_seconds": 77.032543,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 105209
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.251170"
-    }
-   },
-   {
-    "run_ref": "1b968757-1e01-47ec-a586-e5ed107301b7",
-    "worker_id": "5d78f578-db6c-40c4-affc-9e7c1505de11",
+    "run_ref": "r-20261117t071700-4ebc4799",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
     "worker_name": "Integration modernisation · Payments",
-    "context_key": "tibco-bw-to-spring-boot-services-tests",
-    "context_label": "Converts Integration Service to Unit Tested Target Code",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-17T07:17:00.000000Z",
+    "duration_seconds": 2009,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3567102
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "19.580000"
+    }
+   },
+   {
+    "run_ref": "r-20261117t070800-af440265",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-17T07:08:00.000000Z",
+    "duration_seconds": 543,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 934483
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "2.040000"
+    }
+   },
+   {
+    "run_ref": "r-20261117t063700-c4cb9d1d",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-17T06:37:00.000000Z",
+    "duration_seconds": 1672,
+    "total_tokens": {
+     "state": "NOT_MEASURED",
+     "value": null
+    },
+    "model_cost_usd": {
+     "state": "PARTIAL",
+     "value": "0.500000"
+    }
+   },
+   {
+    "run_ref": "r-20261116t225800-a2eb3158",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-16T22:58:00.000000Z",
+    "duration_seconds": 1448,
+    "total_tokens": {
+     "state": "NOT_MEASURED",
+     "value": null
+    },
+    "model_cost_usd": {
+     "state": "PARTIAL",
+     "value": "0.610000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t074300-245ed454",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T07:43:00.000000Z",
+    "duration_seconds": 3840,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2954670
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.300000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t051000-b773477d",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
     "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
+    "source_technology": "TIBCO BusinessWorks",
     "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-30T10:42:42.671942Z",
-    "duration_seconds": 1789.760231,
+    "completed_at": "2026-11-15T05:10:00.000000Z",
+    "duration_seconds": 2275,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 9673872
+     "value": 3786882
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "20.981400"
+     "value": "8.040000"
     }
    },
    {
-    "run_ref": "cb3614146600",
-    "worker_id": "d1b4a54b-4f39-4664-b6f1-50aa55cf22c5",
-    "worker_name": "Test Script Generation and Execution · Insurance",
+    "run_ref": "r-20261115t043200-eed81e4d",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T04:32:00.000000Z",
+    "duration_seconds": 2530,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 4004418
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "20.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t042800-86a1a0cb",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_ADJUDICABLE",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T04:28:00.000000Z",
+    "duration_seconds": 1761,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3643490
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.120000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t035900-77eddb0b",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T03:59:00.000000Z",
+    "duration_seconds": 1986,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3825505
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.450000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t035500-7c8470c4",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_ADJUDICABLE",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T03:55:00.000000Z",
+    "duration_seconds": 681,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 1191586
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "2.610000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t034300-b6efff3b",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T03:43:00.000000Z",
+    "duration_seconds": 758,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 1326277
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "6.910000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t034200-93aed380",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_ADJUDICABLE",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T03:42:00.000000Z",
+    "duration_seconds": 447,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 1106387
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "2.510000"
+    }
+   },
+   {
+    "run_ref": "r-20261115t033400-96647127",
+    "worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-15T03:34:00.000000Z",
+    "duration_seconds": 531,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 1265166
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "2.790000"
+    }
+   },
+   {
+    "run_ref": "r-20261111t031100-e2f45dc4",
+    "worker_id": "a82365a1-c295-5fe3-a845-03d816a56525",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-11T03:11:00.000000Z",
+    "duration_seconds": 121,
+    "total_tokens": {
+     "state": "NOT_MEASURED",
+     "value": null
+    },
+    "model_cost_usd": {
+     "state": "PARTIAL",
+     "value": "0.060000"
+    }
+   },
+   {
+    "run_ref": "r-20261111t030800-9bcd0860",
+    "worker_id": "a82365a1-c295-5fe3-a845-03d816a56525",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-11T03:08:00.000000Z",
+    "duration_seconds": 155,
+    "total_tokens": {
+     "state": "NOT_MEASURED",
+     "value": null
+    },
+    "model_cost_usd": {
+     "state": "PARTIAL",
+     "value": "0.070000"
+    }
+   },
+   {
+    "run_ref": "r-20261111t022600-01a61b7d",
+    "worker_id": "a82365a1-c295-5fe3-a845-03d816a56525",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-11T02:26:00.000000Z",
+    "duration_seconds": 2426,
+    "total_tokens": {
+     "state": "NOT_MEASURED",
+     "value": null
+    },
+    "model_cost_usd": {
+     "state": "PARTIAL",
+     "value": "0.230000"
+    }
+   },
+   {
+    "run_ref": "r-20261111t020800-522675c9",
+    "worker_id": "a82365a1-c295-5fe3-a845-03d816a56525",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-11T02:08:00.000000Z",
+    "duration_seconds": 10,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 11436
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.020000"
+    }
+   },
+   {
+    "run_ref": "r-20261111t020600-1c923c6c",
+    "worker_id": "a82365a1-c295-5fe3-a845-03d816a56525",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-11-11T02:06:00.000000Z",
+    "duration_seconds": 24,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 12401
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.030000"
+    }
+   },
+   {
+    "run_ref": "r-20261028t043000-998838d0",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-28T04:30:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261027t163000-2435f674",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-27T16:30:00.000000Z",
+    "duration_seconds": 811,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2451000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261027t043000-e5892c43",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-27T04:30:00.000000Z",
+    "duration_seconds": 1022,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2502000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.000000"
+    }
+   },
+   {
+    "run_ref": "r-20261026t163000-6ec8cd12",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-26T16:30:00.000000Z",
+    "duration_seconds": 1233,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2553000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.300000"
+    }
+   },
+   {
+    "run_ref": "r-20261026t043000-479d0856",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-26T04:30:00.000000Z",
+    "duration_seconds": 1444,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2604000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.600000"
+    }
+   },
+   {
+    "run_ref": "r-20261025t163000-a269416b",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-25T16:30:00.000000Z",
+    "duration_seconds": 1655,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2655000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.900000"
+    }
+   },
+   {
+    "run_ref": "r-20261025t043000-5067eb1f",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-25T04:30:00.000000Z",
+    "duration_seconds": 1866,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2706000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "9.200000"
+    }
+   },
+   {
+    "run_ref": "r-20261024t163000-83491ed5",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-24T16:30:00.000000Z",
+    "duration_seconds": 2077,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2757000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "9.500000"
+    }
+   },
+   {
+    "run_ref": "r-20261024t043000-209d1420",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-24T04:30:00.000000Z",
+    "duration_seconds": 2288,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2808000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "9.800000"
+    }
+   },
+   {
+    "run_ref": "r-20261023t163000-565a80cf",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-23T16:30:00.000000Z",
+    "duration_seconds": 2499,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2859000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "10.100000"
+    }
+   },
+   {
+    "run_ref": "r-20261023t043000-afc7f3ae",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-23T04:30:00.000000Z",
+    "duration_seconds": 2710,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2910000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "10.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261022t163000-97fdad59",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-22T16:30:00.000000Z",
+    "duration_seconds": 2921,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2961000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "10.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261022t123000-125e1d73",
+    "worker_id": "9b92604e-2758-5840-98eb-45b514312875",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-22T12:30:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261022t120100-6f722f08",
+    "worker_id": "77d5fd53-624b-50d8-b466-d33663020d84",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-22T12:01:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261022t090100-ff3e1e78",
+    "worker_id": "77d5fd53-624b-50d8-b466-d33663020d84",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-22T09:01:00.000000Z",
+    "duration_seconds": 811,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2451000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261022t043000-80733cca",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-22T04:30:00.000000Z",
+    "duration_seconds": 732,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3012000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "11.000000"
+    }
+   },
+   {
+    "run_ref": "r-20261021t163000-67adeb8e",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-21T16:30:00.000000Z",
+    "duration_seconds": 943,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3063000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "11.300000"
+    }
+   },
+   {
+    "run_ref": "r-20261021t043000-c2af2ae1",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-21T04:30:00.000000Z",
+    "duration_seconds": 1154,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3114000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "11.600000"
+    }
+   },
+   {
+    "run_ref": "r-20261020t163000-c1f0e68e",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-20T16:30:00.000000Z",
+    "duration_seconds": 1365,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3165000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "11.900000"
+    }
+   },
+   {
+    "run_ref": "r-20261020t093500-1f287721",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-20T09:35:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261020t063500-4d9e092a",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-20T06:35:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261020t051000-1e25d6d8",
+    "worker_id": "dcd1d371-77ee-5890-af24-13fb9e87682e",
+    "worker_name": "Policy Test Automation Engineer",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T10:09:07.724383Z",
-    "duration_seconds": 41.219196,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-20T05:10:00.000000Z",
+    "duration_seconds": 90,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 0
+     "value": 110000
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.000000"
+     "value": "0.260000"
     }
    },
    {
-    "run_ref": "0a3c7297a99c",
-    "worker_id": "d1b4a54b-4f39-4664-b6f1-50aa55cf22c5",
-    "worker_name": "Test Script Generation and Execution · Insurance",
+    "run_ref": "r-20261020t043000-9d9984b9",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-20T04:30:00.000000Z",
+    "duration_seconds": 1576,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3216000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "12.200000"
+    }
+   },
+   {
+    "run_ref": "r-20261020t033500-7b28577e",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-20T03:35:00.000000Z",
+    "duration_seconds": 164,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 111826
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.280000"
+    }
+   },
+   {
+    "run_ref": "r-20261020t021000-f4d74cf9",
+    "worker_id": "dcd1d371-77ee-5890-af24-13fb9e87682e",
+    "worker_name": "Policy Test Automation Engineer",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T10:08:16.331151Z",
-    "duration_seconds": 41.197349,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-20T02:10:00.000000Z",
+    "duration_seconds": 127,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 0
+     "value": 110913
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.000000"
+     "value": "0.270000"
     }
    },
    {
-    "run_ref": "08384ff7d71b",
-    "worker_id": "d1b4a54b-4f39-4664-b6f1-50aa55cf22c5",
-    "worker_name": "Test Script Generation and Execution · Insurance",
+    "run_ref": "r-20261020t003500-c369bb5d",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-20T00:35:00.000000Z",
+    "duration_seconds": 201,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 112739
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.290000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t213500-e0dc7a70",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T21:35:00.000000Z",
+    "duration_seconds": 238,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 113652
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.300000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t183500-be181c47",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T18:35:00.000000Z",
+    "duration_seconds": 275,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 114565
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.310000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t163000-e345edc0",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-19T16:30:00.000000Z",
+    "duration_seconds": 1787,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3267000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "12.500000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t153500-f7997c34",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T15:35:00.000000Z",
+    "duration_seconds": 312,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 115478
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.320000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t123500-b29602c5",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T12:35:00.000000Z",
+    "duration_seconds": 349,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 116391
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.330000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t093500-ca0aaf65",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T09:35:00.000000Z",
+    "duration_seconds": 386,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 117304
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.340000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t063500-36ba5ae5",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T06:35:00.000000Z",
+    "duration_seconds": 423,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 118217
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.350000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t043000-80916f17",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-19T04:30:00.000000Z",
+    "duration_seconds": 1998,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3318000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "12.800000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t033500-d071a329",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T03:35:00.000000Z",
+    "duration_seconds": 460,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 119130
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.360000"
+    }
+   },
+   {
+    "run_ref": "r-20261019t003500-02f542d7",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-19T00:35:00.000000Z",
+    "duration_seconds": 497,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 120043
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.370000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t213500-6a8ed21a",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T21:35:00.000000Z",
+    "duration_seconds": 534,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 120956
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.380000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t183500-bdf25652",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T18:35:00.000000Z",
+    "duration_seconds": 571,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 121869
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.390000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t163000-7d15398d",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-18T16:30:00.000000Z",
+    "duration_seconds": 2209,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3369000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "13.100000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t153500-1765f083",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T15:35:00.000000Z",
+    "duration_seconds": 608,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 122782
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t123500-d646151b",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T12:35:00.000000Z",
+    "duration_seconds": 645,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 123695
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.410000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t093500-4baf6475",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T09:35:00.000000Z",
+    "duration_seconds": 682,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 124608
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.420000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t063500-ebfa509e",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T06:35:00.000000Z",
+    "duration_seconds": 119,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 125521
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.430000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t043000-b9defac9",
+    "worker_id": "f15c8913-d073-5be8-adbd-812304dbf6a8",
+    "worker_name": "Payments Integration Modernisation Engineer",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-18T04:30:00.000000Z",
+    "duration_seconds": 2420,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 3420000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "13.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t040000-54633617",
+    "worker_id": "9c2f44c7-4c2c-5289-a704-5e201bbf9b58",
+    "worker_name": "Payments modernisation",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-18T04:00:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t033500-9284ce80",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T03:35:00.000000Z",
+    "duration_seconds": 156,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 126434
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.440000"
+    }
+   },
+   {
+    "run_ref": "r-20261018t003500-9b0e1d0d",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-18T00:35:00.000000Z",
+    "duration_seconds": 193,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 127347
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.450000"
+    }
+   },
+   {
+    "run_ref": "r-20261017t213500-429d14d6",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T21:35:00.000000Z",
+    "duration_seconds": 230,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 128260
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.460000"
+    }
+   },
+   {
+    "run_ref": "r-20261017t183500-cf4ebcca",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T18:35:00.000000Z",
+    "duration_seconds": 267,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 129173
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.470000"
+    }
+   },
+   {
+    "run_ref": "r-20261017t153500-93665dd5",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T15:35:00.000000Z",
+    "duration_seconds": 304,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 130086
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.480000"
+    }
+   },
+   {
+    "run_ref": "r-20261017t152200-1031933f",
+    "worker_id": "1e5985e2-75e9-5eef-a4b8-e246553addc0",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-17T15:22:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261017t123500-80d98378",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T12:35:00.000000Z",
+    "duration_seconds": 341,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 130999
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.490000"
+    }
+   },
+   {
+    "run_ref": "r-20261017t093500-385f6406",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T10:06:43.617690Z",
-    "duration_seconds": 82.669596,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T09:35:00.000000Z",
+    "duration_seconds": 378,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 108840
+     "value": 131912
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.287512"
+     "value": "0.500000"
     }
    },
    {
-    "run_ref": "4a432b7d5948",
-    "worker_id": "9cac07d7-a7f0-410a-8585-792cfc4bcffa",
-    "worker_name": "Test Script Generation and Execution · Insurance",
+    "run_ref": "r-20261017t063500-a3403c54",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T06:54:08.746305Z",
-    "duration_seconds": 41.138911,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T06:35:00.000000Z",
+    "duration_seconds": 415,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 0
+     "value": 132825
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.000000"
+     "value": "0.510000"
     }
    },
    {
-    "run_ref": "e5dd27c30a49",
-    "worker_id": "9cac07d7-a7f0-410a-8585-792cfc4bcffa",
-    "worker_name": "Test Script Generation and Execution · Insurance",
+    "run_ref": "r-20261017t033500-d2e9087c",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T06:53:17.450986Z",
-    "duration_seconds": 40.814054,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T03:35:00.000000Z",
+    "duration_seconds": 452,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 0
+     "value": 133738
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.000000"
+     "value": "0.520000"
     }
    },
    {
-    "run_ref": "48ec4ab1dcd8",
-    "worker_id": "9cac07d7-a7f0-410a-8585-792cfc4bcffa",
-    "worker_name": "Test Script Generation and Execution · Insurance",
+    "run_ref": "r-20261017t003500-22c49bcf",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T06:51:14.072416Z",
-    "duration_seconds": 40.358228,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-17T00:35:00.000000Z",
+    "duration_seconds": 489,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 0
+     "value": 134651
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.000000"
+     "value": "0.530000"
     }
    },
    {
-    "run_ref": "1e6ad34f7584",
-    "worker_id": "9cac07d7-a7f0-410a-8585-792cfc4bcffa",
-    "worker_name": "Test Script Generation and Execution · Insurance",
+    "run_ref": "r-20261016t213500-ddfe93c7",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T06:50:09.951040Z",
-    "duration_seconds": 75.507609,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-16T21:35:00.000000Z",
+    "duration_seconds": 526,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 156978
+     "value": 135564
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.368372"
+     "value": "0.540000"
     }
    },
    {
-    "run_ref": "d23df6ccff32",
-    "worker_id": "5125a7be-69f8-4aee-9f4f-e592329b4a55",
+    "run_ref": "r-20261016t183500-bcdcf7c9",
+    "worker_id": "78f58527-3947-53da-8b68-5da7c1a4ab94",
+    "worker_name": "Claims Regression Test Engineer",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-16T18:35:00.000000Z",
+    "duration_seconds": 563,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 136477
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.550000"
+    }
+   },
+   {
+    "run_ref": "r-20261016t071500-aa09ca83",
+    "worker_id": "438358aa-85c2-5a19-832e-70bbfa0ba3a0",
+    "worker_name": "Claims Portal Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-16T07:15:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261016t053500-dd2518be",
+    "worker_id": "bd0b8aa2-c62f-51f5-9026-43eb336814f6",
+    "worker_name": "Card Payments Integration Modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-16T05:35:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261016t041500-15a37355",
+    "worker_id": "438358aa-85c2-5a19-832e-70bbfa0ba3a0",
+    "worker_name": "Claims Portal Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-16T04:15:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261016t023500-93cbb032",
+    "worker_id": "bd0b8aa2-c62f-51f5-9026-43eb336814f6",
+    "worker_name": "Card Payments Integration Modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-16T02:35:00.000000Z",
+    "duration_seconds": 811,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2451000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261015t105000-407078ba",
+    "worker_id": "15f8e594-4808-5696-b851-3bbae61bc6f7",
+    "worker_name": "Underwriting Portal Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-15T10:50:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261015t075000-ff7cff41",
+    "worker_id": "15f8e594-4808-5696-b851-3bbae61bc6f7",
+    "worker_name": "Underwriting Portal Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-15T07:50:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261015t045000-5f4c4857",
+    "worker_id": "15f8e594-4808-5696-b851-3bbae61bc6f7",
+    "worker_name": "Underwriting Portal Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-15T04:50:00.000000Z",
+    "duration_seconds": 164,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 111826
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.280000"
+    }
+   },
+   {
+    "run_ref": "r-20261014t094000-a1e64c78",
+    "worker_id": "969f9527-9b9f-5202-95b5-cdba43d821f7",
+    "worker_name": "Claims Intake Modernisation · Insurance claims",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-14T09:40:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261012t064000-6a0e90c4",
+    "worker_id": "171492de-8757-5d65-aea9-bcc4f7fb574c",
+    "worker_name": "Policy Servicing Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-12T06:40:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261012t053000-53c6e0cc",
+    "worker_id": "7c8721ef-7987-5d4d-abef-0cb3d905dbea",
+    "worker_name": "Underwriting Portal Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-12T05:30:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261012t034000-6b102a50",
+    "worker_id": "171492de-8757-5d65-aea9-bcc4f7fb574c",
+    "worker_name": "Policy Servicing Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-12T03:40:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261012t023000-d2bb6208",
+    "worker_id": "7c8721ef-7987-5d4d-abef-0cb3d905dbea",
+    "worker_name": "Underwriting Portal Test Automation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-12T02:30:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261010t084500-a7dc74be",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-10T08:45:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261010t054500-37d9e6eb",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-10T05:45:00.000000Z",
+    "duration_seconds": 811,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2451000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261010t024500-2eee453b",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-10T02:45:00.000000Z",
+    "duration_seconds": 1022,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2502000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.000000"
+    }
+   },
+   {
+    "run_ref": "r-20261009t234500-4f94f509",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-09T23:45:00.000000Z",
+    "duration_seconds": 1233,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2553000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.300000"
+    }
+   },
+   {
+    "run_ref": "r-20261009t204500-fea6b9fe",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-09T20:45:00.000000Z",
+    "duration_seconds": 1444,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2604000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.600000"
+    }
+   },
+   {
+    "run_ref": "r-20261009t174500-cf28c4c3",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-09T17:45:00.000000Z",
+    "duration_seconds": 1655,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2655000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "8.900000"
+    }
+   },
+   {
+    "run_ref": "r-20261009t144500-42ae83e0",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-09T14:45:00.000000Z",
+    "duration_seconds": 1866,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2706000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "9.200000"
+    }
+   },
+   {
+    "run_ref": "r-20261009t114500-136042bf",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-09T11:45:00.000000Z",
+    "duration_seconds": 2077,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2757000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "9.500000"
+    }
+   },
+   {
+    "run_ref": "r-20261009t084500-0bb0fc2f",
+    "worker_id": "a8b4b549-dc14-5fd4-9dd6-f7522908dbf5",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-09T08:45:00.000000Z",
+    "duration_seconds": 2288,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2808000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "9.800000"
+    }
+   },
+   {
+    "run_ref": "r-20261007t080000-986b3c70",
+    "worker_id": "cb3e0574-4050-5e85-a39d-ab6dad7c4fdd",
+    "worker_name": "Integration modernisation · Insurance claims",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-07T08:00:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261007t050000-a6fa58bd",
+    "worker_id": "cb3e0574-4050-5e85-a39d-ab6dad7c4fdd",
+    "worker_name": "Integration modernisation · Insurance claims",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-07T05:00:00.000000Z",
+    "duration_seconds": 811,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2451000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261007t035700-5ae11991",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
     "worker_name": "Test Script Generation and Execution · Insurance",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T06:40:46.389396Z",
-    "duration_seconds": 92.817486,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-07T03:57:00.000000Z",
+    "duration_seconds": 90,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 109334
+     "value": 110000
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.292372"
+     "value": "0.260000"
     }
    },
    {
-    "run_ref": "3cd1eda532d1",
-    "worker_id": "40ad675d-2348-436a-97e3-42bdf5d805d2",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:46:04.389049Z",
-    "duration_seconds": 39.399022,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 0
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.000000"
-    }
-   },
-   {
-    "run_ref": "e34a849e52ce",
-    "worker_id": "40ad675d-2348-436a-97e3-42bdf5d805d2",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:45:23.017973Z",
-    "duration_seconds": 39.175179,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 0
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.000000"
-    }
-   },
-   {
-    "run_ref": "00bac291fdf5",
-    "worker_id": "40ad675d-2348-436a-97e3-42bdf5d805d2",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:43:27.473577Z",
-    "duration_seconds": 39.734817,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 0
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.000000"
-    }
-   },
-   {
-    "run_ref": "e9f05db3763f",
-    "worker_id": "40ad675d-2348-436a-97e3-42bdf5d805d2",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:42:45.851792Z",
-    "duration_seconds": 39.182409,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 0
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.000000"
-    }
-   },
-   {
-    "run_ref": "2c5919a771d9",
-    "worker_id": "40ad675d-2348-436a-97e3-42bdf5d805d2",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:40:52.020028Z",
-    "duration_seconds": 39.25195,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 0
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.000000"
-    }
-   },
-   {
-    "run_ref": "29e565ea5b1e",
-    "worker_id": "40ad675d-2348-436a-97e3-42bdf5d805d2",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:38:13.745087Z",
-    "duration_seconds": 39.075358,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 0
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.000000"
-    }
-   },
-   {
-    "run_ref": "5d0e0a4654ed",
-    "worker_id": "40ad675d-2348-436a-97e3-42bdf5d805d2",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:37:13.926975Z",
-    "duration_seconds": 65.644281,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 105020
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.249296"
-    }
-   },
-   {
-    "run_ref": "23e5d05bc216",
-    "worker_id": "149c71e2-f540-4660-956c-18fb55f7640d",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "NOT_MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:30:08.825904Z",
-    "duration_seconds": 19.809111,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 0
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.000000"
-    }
-   },
-   {
-    "run_ref": "c62a9420a861",
-    "worker_id": "149c71e2-f540-4660-956c-18fb55f7640d",
-    "worker_name": "Test Script Generation and Execution · Insurance",
-    "context_key": "qe-testcases-to-executed-scripts",
-    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "verdict": "NOT_MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-30T05:29:08.022617Z",
-    "duration_seconds": 93.145466,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 80658
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "0.256812"
-    }
-   },
-   {
-    "run_ref": "2f7bc284-47fb-4a33-9d4e-8e1ccc056b7a",
-    "worker_id": "d085cb8f-98cb-4cf9-ab94-a3c472d59418",
+    "run_ref": "r-20261007t020000-9d420d93",
+    "worker_id": "cb3e0574-4050-5e85-a39d-ab6dad7c4fdd",
     "worker_name": "Integration modernisation · Insurance claims",
     "context_key": "tibco-bw-to-spring-boot-services",
     "context_label": "Converts Integration Service to Target Code",
     "verdict": "MET",
-    "source_technology": "Tibco",
+    "source_technology": "TIBCO BusinessWorks",
     "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-25T16:01:57.412541Z",
-    "duration_seconds": 2250.498359,
+    "completed_at": "2026-10-07T02:00:00.000000Z",
+    "duration_seconds": 1022,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 10271385
+     "value": 2502000
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "22.399300"
+     "value": "8.000000"
     }
    },
    {
-    "run_ref": "c5c91a04c8b8",
-    "worker_id": "3cee465d-60f5-4a36-9f91-aaa2864f75a7",
+    "run_ref": "r-20261007t005700-935095c8",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
     "worker_name": "Test Script Generation and Execution · Insurance",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-25T15:27:34.141011Z",
-    "duration_seconds": 176.984544,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-07T00:57:00.000000Z",
+    "duration_seconds": 127,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 120072
+     "value": 110913
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.375112"
+     "value": "0.270000"
     }
    },
    {
-    "run_ref": "3b82809f-1762-4819-9460-ace17847aa60",
-    "worker_id": "2e59396b-9bbc-4d16-a20b-623df9e63361",
-    "worker_name": "Integration modernisation · Insurance claims",
-    "context_key": "tibco-bw-to-spring-boot-services",
-    "context_label": "Converts Integration Service to Target Code",
-    "verdict": "MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-25T14:33:17.724310Z",
-    "duration_seconds": 1940.592287,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 10462869
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "22.523300"
-    }
-   },
-   {
-    "run_ref": "05d757491e76",
-    "worker_id": "2c65d1b7-c9bd-4245-a3a5-71cbb40a1205",
+    "run_ref": "r-20261006t215700-9fa03b65",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
     "worker_name": "Test Script Generation and Execution · Insurance",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-25T13:41:43.786694Z",
-    "duration_seconds": 148.123606,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T21:57:00.000000Z",
+    "duration_seconds": 164,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 116878
+     "value": 111826
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "0.343236"
+     "value": "0.280000"
     }
    },
    {
-    "run_ref": "b8c96661-55fb-42c2-b447-5a3cb5dbb43a",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261006t185700-3669ce6e",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T06:36:33.877126Z",
-    "duration_seconds": 1967.918799,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T18:57:00.000000Z",
+    "duration_seconds": 201,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 6584072
+     "value": 112739
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "14.686500"
+     "value": "0.290000"
     }
    },
    {
-    "run_ref": "ad114fc5-a5b5-480f-8350-2a75c1d68c72",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261006t155700-70f77126",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T06:08:53.844902Z",
-    "duration_seconds": 1609.005363,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T15:57:00.000000Z",
+    "duration_seconds": 238,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 6704273
+     "value": 113652
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "14.720300"
+     "value": "0.300000"
     }
    },
    {
-    "run_ref": "13c91aa1bafb",
-    "worker_id": "645685bf-8b5b-41cc-8b0f-c7c15adf8198",
+    "run_ref": "r-20261006t125700-2da071e6",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T12:57:00.000000Z",
+    "duration_seconds": 275,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 114565
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.310000"
+    }
+   },
+   {
+    "run_ref": "r-20261006t121000-786c9a1d",
+    "worker_id": "e8595823-ee14-5147-9fc4-46c9ee826217",
+    "worker_name": "Test Script Generation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T12:10:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261006t095700-9979a03b",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T09:57:00.000000Z",
+    "duration_seconds": 312,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 115478
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.320000"
+    }
+   },
+   {
+    "run_ref": "r-20261006t091000-6e3f42ec",
+    "worker_id": "e8595823-ee14-5147-9fc4-46c9ee826217",
+    "worker_name": "Test Script Generation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T09:10:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261006t065700-cb184365",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T06:57:00.000000Z",
+    "duration_seconds": 349,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 116391
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.330000"
+    }
+   },
+   {
+    "run_ref": "r-20261006t061000-3b8ed28b",
+    "worker_id": "e8595823-ee14-5147-9fc4-46c9ee826217",
     "worker_name": "Test Script Generation · Insurance",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-16T06:07:38.208199Z",
-    "duration_seconds": 84.757285,
-    "total_tokens": {
-     "state": "NOT_MEASURED",
-     "value": null
-    },
-    "model_cost_usd": {
-     "state": "NOT_MEASURED",
-     "value": null
-    }
-   },
-   {
-    "run_ref": "7545a75e-a909-4d59-9732-e27061513d31",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
-    "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T06:01:15.266764Z",
-    "duration_seconds": 1666.385092,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T06:10:00.000000Z",
+    "duration_seconds": 164,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 5498116
+     "value": 111826
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "12.335000"
+     "value": "0.280000"
     }
    },
    {
-    "run_ref": "d510e3221384",
-    "worker_id": "645685bf-8b5b-41cc-8b0f-c7c15adf8198",
+    "run_ref": "r-20261006t035700-171511db",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T03:57:00.000000Z",
+    "duration_seconds": 386,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 117304
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.340000"
+    }
+   },
+   {
+    "run_ref": "r-20261006t031000-8af4ed0d",
+    "worker_id": "e8595823-ee14-5147-9fc4-46c9ee826217",
     "worker_name": "Test Script Generation · Insurance",
     "context_key": "qe-testcases-to-executed-scripts",
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Written test cases",
-    "target_technology": "Playwright (Python)",
-    "completed_at": "2026-09-16T05:46:53.835592Z",
-    "duration_seconds": 124.333111,
-    "total_tokens": {
-     "state": "NOT_MEASURED",
-     "value": null
-    },
-    "model_cost_usd": {
-     "state": "NOT_MEASURED",
-     "value": null
-    }
-   },
-   {
-    "run_ref": "6b327dc5-0349-48f3-8568-e4354f324e63",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
-    "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T05:41:13.527391Z",
-    "duration_seconds": 2123.039977,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T03:10:00.000000Z",
+    "duration_seconds": 201,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 6683261
+     "value": 112739
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "14.974800"
+     "value": "0.290000"
     }
    },
    {
-    "run_ref": "dfc6f7d4-0845-4ad8-b98a-d7bb538dffcd",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
-    "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T05:37:54.430897Z",
-    "duration_seconds": 1613.296691,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 7062202
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "15.423000"
-    }
-   },
-   {
-    "run_ref": "9f8fa15b-1dda-4184-9405-f56ca6362292",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261006t005700-8c7663d6",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T05:29:31.694998Z",
-    "duration_seconds": 1951.071846,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-06T00:57:00.000000Z",
+    "duration_seconds": 423,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 6609869
+     "value": 118217
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "14.798200"
+     "value": "0.350000"
     }
    },
    {
-    "run_ref": "8ee5f45e-1fec-44e8-b387-d3be7b33fd4d",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
-    "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T03:50:56.771690Z",
-    "duration_seconds": 2312.587495,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 12413887
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "26.619500"
-    }
-   },
-   {
-    "run_ref": "2a95e99a-577f-4658-9e62-ee27008a1355",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
-    "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T03:40:26.795397Z",
-    "duration_seconds": 1263.690308,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 5720454
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "12.708400"
-    }
-   },
-   {
-    "run_ref": "feaa9079-3d27-4182-8398-9afa32d1437c",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261005t215700-e88029ef",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T02:48:10.348458Z",
-    "duration_seconds": 3117.908386,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T21:57:00.000000Z",
+    "duration_seconds": 460,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 6359903
+     "value": 119130
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "14.357200"
+     "value": "0.360000"
     }
    },
    {
-    "run_ref": "6451a4d6-3715-4115-842e-fb165d67df7a",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261005t185700-b068e084",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T02:44:57.883123Z",
-    "duration_seconds": 2072.669072,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T18:57:00.000000Z",
+    "duration_seconds": 497,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 10789884
+     "value": 120043
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "23.149500"
+     "value": "0.370000"
     }
    },
    {
-    "run_ref": "9c42ee63-ca3b-413a-b28c-3fb90175d7c1",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
-    "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T02:24:09.352841Z",
-    "duration_seconds": 1778.736684,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 8005379
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "17.429700"
-    }
-   },
-   {
-    "run_ref": "4fe70ab1-63d4-4b67-8e10-dccf8b2d53b6",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261005t155700-8bfc7adc",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T02:12:06.534864Z",
-    "duration_seconds": 1596.782512,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T15:57:00.000000Z",
+    "duration_seconds": 534,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 5951196
+     "value": 120956
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "13.184500"
+     "value": "0.380000"
     }
    },
    {
-    "run_ref": "776fa3b6-8080-4dd3-94d5-91b836a4cc06",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261005t125700-1b017ea6",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T02:10:44.474426Z",
-    "duration_seconds": 2371.508253,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T12:57:00.000000Z",
+    "duration_seconds": 571,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 7355548
+     "value": 121869
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "16.555400"
+     "value": "0.390000"
     }
    },
    {
-    "run_ref": "80ee1aed-0074-412e-bbc2-c24f4c08c549",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
+    "run_ref": "r-20261005t095700-7368a6f8",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T01:59:17.521410Z",
-    "duration_seconds": 1880.629455,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T09:57:00.000000Z",
+    "duration_seconds": 608,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 5268899
+     "value": 122782
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "12.440300"
+     "value": "0.400000"
     }
    },
    {
-    "run_ref": "96c54589-0287-4862-9f5c-d336395a2ef8",
-    "worker_id": "3dafb2d3-58db-49a9-942b-1a9f71375d4b",
-    "worker_name": "Integration modernisation · Insurance claims",
-    "context_key": "tibco-bw-to-spring-boot-services",
-    "context_label": "Converts Integration Service to Target Code",
+    "run_ref": "r-20261005t093500-3eef0910",
+    "worker_id": "c2e1f27b-2c73-5ea0-a2a8-405135fb9ea2",
+    "worker_name": "Test Script Generation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T09:35:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261005t065700-795c2537",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T06:57:00.000000Z",
+    "duration_seconds": 645,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 123695
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.410000"
+    }
+   },
+   {
+    "run_ref": "r-20261005t063500-1972be52",
+    "worker_id": "c2e1f27b-2c73-5ea0-a2a8-405135fb9ea2",
+    "worker_name": "Test Script Generation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "verdict": "MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T01:51:17.123374Z",
-    "duration_seconds": 1979.287018,
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T06:35:00.000000Z",
+    "duration_seconds": 127,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 7163344
+     "value": 110913
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "15.935400"
+     "value": "0.270000"
     }
    },
    {
-    "run_ref": "c0a30f54-54df-4a78-a2dd-a3a0b894a300",
-    "worker_id": "3dafb2d3-58db-49a9-942b-1a9f71375d4b",
-    "worker_name": "Integration modernisation · Insurance claims",
-    "context_key": "tibco-bw-to-spring-boot-services",
-    "context_label": "Converts Integration Service to Target Code",
-    "verdict": "NOT_MET",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T01:50:53.125892Z",
-    "duration_seconds": 1374.45693,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 8124883
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "17.587800"
-    }
-   },
-   {
-    "run_ref": "288e2f6c-81c9-4881-9067-96a33987442e",
-    "worker_id": "0e73e420-4a28-40a4-9353-a1e48af2d2bd",
-    "worker_name": "Integration modernisation · Commercial lending",
-    "context_key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "context_label": "Converts Integration Service to Traced Target Code",
-    "verdict": "NOT_ADJUDICABLE",
-    "source_technology": "Tibco",
-    "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T01:49:32.883276Z",
-    "duration_seconds": 2014.348046,
-    "total_tokens": {
-     "state": "OBSERVED",
-     "value": 9836271
-    },
-    "model_cost_usd": {
-     "state": "OBSERVED",
-     "value": "21.241500"
-    }
-   },
-   {
-    "run_ref": "ba871dfa-a48c-4c57-b61e-cc871b0a3787",
-    "worker_id": "dd81f39e-d662-4dee-b4b9-846c11e094eb",
+    "run_ref": "r-20261005t055500-e47b794c",
+    "worker_id": "0042ed58-3b09-5d3c-ad24-5d615a013c37",
     "worker_name": "Integration modernisation · Payments",
     "context_key": "tibco-bw-to-spring-boot-services-tests",
     "context_label": "Converts Integration Service to Unit Tested Target Code",
     "verdict": "NOT_MET",
-    "source_technology": "Tibco",
+    "source_technology": "TIBCO BusinessWorks",
     "target_technology": "Java Spring Boot",
-    "completed_at": "2026-09-16T01:44:37.660965Z",
-    "duration_seconds": 1880.348261,
+    "completed_at": "2026-10-05T05:55:00.000000Z",
+    "duration_seconds": 600,
     "total_tokens": {
      "state": "OBSERVED",
-     "value": 9764916
+     "value": 2400000
     },
     "model_cost_usd": {
      "state": "OBSERVED",
-     "value": "21.049900"
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261005t035700-4b6376fa",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T03:57:00.000000Z",
+    "duration_seconds": 682,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 124608
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.420000"
+    }
+   },
+   {
+    "run_ref": "r-20261005t033500-f11ca8d5",
+    "worker_id": "c2e1f27b-2c73-5ea0-a2a8-405135fb9ea2",
+    "worker_name": "Test Script Generation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T03:35:00.000000Z",
+    "duration_seconds": 164,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 111826
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.280000"
+    }
+   },
+   {
+    "run_ref": "r-20261005t025500-49350baf",
+    "worker_id": "0042ed58-3b09-5d3c-ad24-5d615a013c37",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services-tests",
+    "context_label": "Converts Integration Service to Unit Tested Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-05T02:55:00.000000Z",
+    "duration_seconds": 811,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2451000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261005t005700-b868c717",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-05T00:57:00.000000Z",
+    "duration_seconds": 119,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 125521
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.430000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t215700-b8b3af14",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T21:57:00.000000Z",
+    "duration_seconds": 156,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 126434
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.440000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t185700-ec6fc063",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T18:57:00.000000Z",
+    "duration_seconds": 193,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 127347
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.450000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t155700-3e598589",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T15:57:00.000000Z",
+    "duration_seconds": 230,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 128260
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.460000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t125700-22b85df5",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T12:57:00.000000Z",
+    "duration_seconds": 267,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 129173
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.470000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t123500-99cb3d72",
+    "worker_id": "a8f465a0-3024-5649-a5ce-26bf0cc1edcd",
+    "worker_name": "Integration modernisation · Commercial lending",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-04T12:35:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t095700-b96c0154",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T09:57:00.000000Z",
+    "duration_seconds": 304,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 130086
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.480000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t065700-faac2597",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T06:57:00.000000Z",
+    "duration_seconds": 341,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 130999
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.490000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t035700-633123ec",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T03:57:00.000000Z",
+    "duration_seconds": 378,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 131912
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.500000"
+    }
+   },
+   {
+    "run_ref": "r-20261004t005700-81f2294c",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-04T00:57:00.000000Z",
+    "duration_seconds": 415,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 132825
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.510000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t215700-7e969c85",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T21:57:00.000000Z",
+    "duration_seconds": 452,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 133738
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.520000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t185700-0a6facd0",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T18:57:00.000000Z",
+    "duration_seconds": 489,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 134651
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.530000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t155700-194677be",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T15:57:00.000000Z",
+    "duration_seconds": 526,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 135564
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.540000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t125700-f9c3d086",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T12:57:00.000000Z",
+    "duration_seconds": 563,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 136477
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.550000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t104500-8114fa70",
+    "worker_id": "122022c1-5943-50d0-8ea0-e6dfe360353a",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T10:45:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t095700-aff810ea",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T09:57:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 137390
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.560000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t074500-df08e784",
+    "worker_id": "122022c1-5943-50d0-8ea0-e6dfe360353a",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T07:45:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t065700-e0bd03a5",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T06:57:00.000000Z",
+    "duration_seconds": 637,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 138303
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.570000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t044500-c9926db5",
+    "worker_id": "122022c1-5943-50d0-8ea0-e6dfe360353a",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T04:45:00.000000Z",
+    "duration_seconds": 164,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 111826
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.280000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t035700-ced52905",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T03:57:00.000000Z",
+    "duration_seconds": 674,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 139216
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.580000"
+    }
+   },
+   {
+    "run_ref": "r-20261003t005700-ce44d627",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-03T00:57:00.000000Z",
+    "duration_seconds": 111,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 140129
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.590000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t215700-12fdba3d",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T21:57:00.000000Z",
+    "duration_seconds": 148,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 141042
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.600000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t185700-16fb4edb",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T18:57:00.000000Z",
+    "duration_seconds": 185,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 141955
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.610000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t155700-1cf23dc1",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T15:57:00.000000Z",
+    "duration_seconds": 222,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 142868
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.620000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t125700-cc8c49ba",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T12:57:00.000000Z",
+    "duration_seconds": 259,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 143781
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.630000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t095700-060794af",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T09:57:00.000000Z",
+    "duration_seconds": 296,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 144694
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.640000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t071000-5b7be8a1",
+    "worker_id": "e42ea172-4c6c-53a3-b27c-154840f61ed9",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T07:10:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t065700-dae11eb9",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T06:57:00.000000Z",
+    "duration_seconds": 333,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 145607
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.650000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t041000-61a541cc",
+    "worker_id": "e42ea172-4c6c-53a3-b27c-154840f61ed9",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T04:10:00.000000Z",
+    "duration_seconds": 127,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110913
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.270000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t035700-4c8ece4d",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T03:57:00.000000Z",
+    "duration_seconds": 370,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 146520
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.660000"
+    }
+   },
+   {
+    "run_ref": "r-20261002t005700-75948c8c",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "NOT_MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-02T00:57:00.000000Z",
+    "duration_seconds": 407,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 147433
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.670000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t215700-b0d95e3d",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T21:57:00.000000Z",
+    "duration_seconds": 444,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 148346
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.680000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t185700-775ac9d9",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T18:57:00.000000Z",
+    "duration_seconds": 481,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 149259
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.690000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t155700-c1e94859",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T15:57:00.000000Z",
+    "duration_seconds": 518,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 150172
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.700000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t125700-895422b5",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T12:57:00.000000Z",
+    "duration_seconds": 555,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 151085
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.710000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t095700-06b1f7ea",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T09:57:00.000000Z",
+    "duration_seconds": 592,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 151998
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.720000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t065700-5a7d43d9",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T06:57:00.000000Z",
+    "duration_seconds": 629,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 152911
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.730000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t052000-91e3887c",
+    "worker_id": "ea2f86e9-c9bc-5192-a8d0-f7df25947f4d",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services-tests",
+    "context_label": "Converts Integration Service to Unit Tested Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-10-01T05:20:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t035700-9e503217",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T03:57:00.000000Z",
+    "duration_seconds": 666,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 153824
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.740000"
+    }
+   },
+   {
+    "run_ref": "r-20261001t005700-24946497",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-10-01T00:57:00.000000Z",
+    "duration_seconds": 103,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 154737
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.750000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t215700-9ee6a1b1",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T21:57:00.000000Z",
+    "duration_seconds": 140,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 155650
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.760000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t185700-a3a1539a",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T18:57:00.000000Z",
+    "duration_seconds": 177,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 156563
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.770000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t155700-57c00d75",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T15:57:00.000000Z",
+    "duration_seconds": 214,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 157476
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.780000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t125700-10fc689b",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T12:57:00.000000Z",
+    "duration_seconds": 251,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 158389
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.790000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t095700-c1c8cba4",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T09:57:00.000000Z",
+    "duration_seconds": 288,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 159302
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.800000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t065700-e84eebdb",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T06:57:00.000000Z",
+    "duration_seconds": 325,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 160215
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.810000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t035700-2cf70508",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T03:57:00.000000Z",
+    "duration_seconds": 362,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 161128
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.820000"
+    }
+   },
+   {
+    "run_ref": "r-20260930t005700-4192fc51",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-30T00:57:00.000000Z",
+    "duration_seconds": 399,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 162041
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.830000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t215700-aa65060f",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T21:57:00.000000Z",
+    "duration_seconds": 436,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 162954
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.840000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t185700-95167526",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T18:57:00.000000Z",
+    "duration_seconds": 473,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 163867
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.850000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t155700-de0d6561",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T15:57:00.000000Z",
+    "duration_seconds": 510,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 164780
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.860000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t125700-02cd9ac9",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T12:57:00.000000Z",
+    "duration_seconds": 547,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 165693
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.870000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t095700-7971b30f",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T09:57:00.000000Z",
+    "duration_seconds": 584,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 166606
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.880000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t095000-6fd5a438",
+    "worker_id": "ef834552-7729-5ec4-a839-58848bad51bc",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T09:50:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t065700-4b57400d",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T06:57:00.000000Z",
+    "duration_seconds": 621,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 167519
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.890000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t035700-a569a04a",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T03:57:00.000000Z",
+    "duration_seconds": 658,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 168432
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.900000"
+    }
+   },
+   {
+    "run_ref": "r-20260929t005700-1fe43f91",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-29T00:57:00.000000Z",
+    "duration_seconds": 95,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 169345
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.910000"
+    }
+   },
+   {
+    "run_ref": "r-20260928t215700-ce2fb1f7",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-28T21:57:00.000000Z",
+    "duration_seconds": 132,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 170258
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.920000"
+    }
+   },
+   {
+    "run_ref": "r-20260928t185700-7417b654",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-28T18:57:00.000000Z",
+    "duration_seconds": 169,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 171171
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.930000"
+    }
+   },
+   {
+    "run_ref": "r-20260928t155700-95e6b396",
+    "worker_id": "0968fe0b-40ce-5121-8b8c-e9d4fbef83a2",
+    "worker_name": "Test Script Generation and Execution · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-28T15:57:00.000000Z",
+    "duration_seconds": 206,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 172084
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.940000"
+    }
+   },
+   {
+    "run_ref": "r-20260928t090500-a0205a7a",
+    "worker_id": "fb7e6186-9ae3-5309-ba4c-e21f398070db",
+    "worker_name": "Integration modernisation · Insurance claims",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-09-28T09:05:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
+    }
+   },
+   {
+    "run_ref": "r-20260927t054500-2aff6b87",
+    "worker_id": "cb344a55-b9eb-538b-9bc3-51bd2f54b52e",
+    "worker_name": "Test Script Generation · Insurance",
+    "context_key": "qe-testcases-to-executed-scripts",
+    "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "verdict": "MET",
+    "source_technology": "",
+    "target_technology": "",
+    "completed_at": "2026-09-27T05:45:00.000000Z",
+    "duration_seconds": 90,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 110000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "0.260000"
+    }
+   },
+   {
+    "run_ref": "r-20260926t121500-9f5a0eca",
+    "worker_id": "9e29e455-b5c0-5dc0-bcda-02908be11881",
+    "worker_name": "Integration modernisation · Payments",
+    "context_key": "tibco-bw-to-spring-boot-services",
+    "context_label": "Converts Integration Service to Target Code",
+    "verdict": "NOT_MET",
+    "source_technology": "TIBCO BusinessWorks",
+    "target_technology": "Java Spring Boot",
+    "completed_at": "2026-09-26T12:15:00.000000Z",
+    "duration_seconds": 600,
+    "total_tokens": {
+     "state": "OBSERVED",
+     "value": 2400000
+    },
+    "model_cost_usd": {
+     "state": "OBSERVED",
+     "value": "7.400000"
     }
    }
   ],

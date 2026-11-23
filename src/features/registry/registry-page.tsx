@@ -19,25 +19,25 @@ import { getWorkerPortfolio } from '@/lib/api/workers'
 import { formatCount } from '@/lib/format'
 import { filterWorkers, matchesFacet, newestId, RUNTIME_FACETS, SORTS, sortWorkers, type RuntimeFacet } from './registry-model'
 import { useRegistryParams } from './use-registry-params'
+import { CARD_PAGE, ROW_PAGE } from '@/lib/list-sizes'
 import { TypeShowcase, type TypeGroup } from './type-showcase'
 import { WorkerGrid } from './worker-tiles'
 
 const ALL = '__all'
 
-/** Workers per row at the grid's breakpoints (md 2, xl 3, 2xl 4), so a page is always two full rows. */
+/** Columns at the grid's breakpoints; one column pages like rows, otherwise 9 cards (3 × 3). */
 function useColumns() {
   const md = useMediaQuery('(min-width: 48rem)')
   const xl = useMediaQuery('(min-width: 80rem)')
   const xxl = useMediaQuery('(min-width: 96rem)')
   return xxl ? 4 : xl ? 3 : md ? 2 : 1
 }
-const ROWS = 2
 
 function TileSkeleton() {
   return (
     <LoadingRegion label="Loading Workers…" className="flex flex-col gap-5">
       <Skeleton className="h-56 w-full rounded-xl bg-track" />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 4 }, (_, i) => (
           <Card key={i} className="gap-4 p-5">
             <Skeleton className="h-6 w-2/3 bg-track" />
@@ -83,7 +83,7 @@ export function RegistryPage() {
   const from = `${pathname}${search}`
 
   // Two rows per page; the page lives in the URL and filters reset it to the first.
-  const pageSize = useColumns() * ROWS
+  const pageSize = useColumns() === 1 ? ROW_PAGE : CARD_PAGE
   const pages = Math.max(1, Math.ceil(matching.length / pageSize))
   const page = Math.min(p.page, pages)
   const shown = matching.slice((page - 1) * pageSize, page * pageSize)

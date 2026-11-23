@@ -2,10 +2,10 @@ import { Link } from 'react-router'
 import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardHeader, CardTitle } from '@/components/ui/card'
-import type { WorkerWorkspace } from '@/lib/types/worker'
+import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
 import { CustomerPackagesTable } from '../registry/customer-packages'
 
-export function DeliveryTab({ ws }: { ws: WorkerWorkspace }) {
+export function DeliveryTab({ ws, ops = null }: { ws: WorkerWorkspace; ops?: WorkerOperations | null }) {
   const pkg = ws.composition?.package
   return (
     <Card className="gap-0 py-0 [--card-spacing:--spacing(5)]">
@@ -24,6 +24,11 @@ export function DeliveryTab({ ws }: { ws: WorkerWorkspace }) {
           )}
         </CardAction>
       </CardHeader>
+      {ops && (
+        <p className="border-b px-5 py-3 text-meta text-muted-foreground">
+          Package source publication <span className="ml-2 font-medium text-foreground">{ops.delivery.source_publication}</span>
+        </p>
+      )}
       <CustomerPackagesTable packages={ws.deliveries} compact />
     </Card>
   )

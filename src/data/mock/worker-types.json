@@ -7,7 +7,11 @@
    "summary": "Rebuilds a legacy application in a modern language and proves the behaviour still matches.",
    "availability": "available",
    "availability_detail": "",
-   "bounded_context_count": 3
+   "bounded_context_count": 15,
+   "identity_count": 5,
+   "worker_count": 46,
+   "serving": 1,
+   "runs": 107
   },
   {
    "key": "quality-engineering",
@@ -15,15 +19,24 @@
    "summary": "Turns written test cases into automation against a running application and reports each verdict.",
    "availability": "available",
    "availability_detail": "",
-   "bounded_context_count": 2
+   "bounded_context_count": 2,
+   "identity_count": 3,
+   "worker_count": 17,
+   "serving": 0,
+   "runs": 109
   },
   {
    "key": "software-engineering",
-   "display_name": "Full Stack Software Engineering Worker",
+   "display_name": "Full-stack Engineering Worker",
    "summary": "Builds new software and changes existing systems, with tests that fail without the change.",
    "availability": "in_build",
-   "availability_detail": "No harness is available for this type yet.",
-   "bounded_context_count": 0
+   "availability_detail": "The Definition of Done for this type is being designed.",
+   "bounded_context_count": 0,
+   "identity_count": 0,
+   "worker_count": 0,
+   "serving": 0,
+   "runs": 0
   }
- ]
+ ],
+ "generated_at": "2026-11-22T07:48:00Z"
 }

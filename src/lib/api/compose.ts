@@ -5,7 +5,8 @@
 
 import packageableCapture from '@/data/mock/packageable.json'
 import portfolioCapture from '@/data/mock/worker-portfolio.json'
-import { ApiError } from './client'
+import assemblyCapture from '@/data/mock/compose-assembly.json'
+import { apiGet, ApiError, USE_MOCK as USE_MOCK_COMPOSE } from './client'
 import { mockRead } from './mock/read'
 import { CHECKPOINTS, contextOf, SECTION_CHECKPOINT, type CheckpointKey } from '@/features/compose/compose-model'
 import type { IdentityState, PackageableComposition, PortfolioWorker } from '@/lib/types/worker'
@@ -108,7 +109,7 @@ export async function createDraft(decl: Declaration): Promise<Draft> {
     composition_id: id,
     ...decl,
     name: decl.name.trim() || `${ctx?.label ?? 'New Worker'}${decl.business_domain_key ? ` · ${decl.business_domain_key}` : ''}`,
-    owner: 'Offline Demo Capture',
+    owner: 'AI Worker Administrator',
     revision: 1,
     record_version: 1,
     status: 'ACTIVE',
@@ -176,3 +177,38 @@ export const PACKAGE_PHASES = [
   'Bind EVALs, Definition of Done and governance',
   'Store package and integrity digest',
 ]
+
+// ── What the server assembles for a bounded context (compose-assembly-v1) ─────────────────────
+
+export interface ComposeAssembly {
+  intent: { outcome: string; instructions: string; harness: string; model_choices: string; procedure: string; steps: { title: string; text: string; kind: string }[] }
+  skills: { key: string; title: string; description: string; workers: number }[]
+  languages: { key: string; name: string; version: string; bound: boolean; holds: string; why: string }[]
+  evals: { name: string; passes_at: string; required: boolean; version: number; category: string | null; description: string }[]
+  memory: { rows: [string, string][]; groups: { title: string; rows: [string, string, string | null][] }[] }
+  dod: { title: string; threshold: string; required: boolean; measured_by: string; available: boolean; calculation: string }[]
+  autonomy: {
+    levels: { level: number; title: string; text: string }[]
+    composed_level: number
+    ceiling: number
+    person_approves_promotion: boolean
+    promotion: { title: string; rows: [string, string, string][] }
+    release: [string, string][]
+    sentinel: [string, string, string][]
+    advanced: [string, string][]
+    policy_tabs: [string, number | null][]
+    learning_rules: [string, string][]
+    governance: { group: string; rows: [string, string, string][] }[]
+  }
+  review: { title: string; step: string; rows: [string, string][] }[]
+}
+
+/**
+ * What the platform assembled for a draft's bounded context: Skills, languages, EVALs, memory,
+ * Definition of Done and autonomy. Live mode reads the draft's stage-run results; mock mode serves
+ * the 2026-11-22 snapshot. Null when the snapshot holds nothing for the context.
+ */
+export async function getComposeAssembly(contextKey: string, opts: { signal?: AbortSignal; scenario?: string | null } = {}): Promise<ComposeAssembly | null> {
+  if (!USE_MOCK_COMPOSE) return apiGet<ComposeAssembly>(`/compose/assembly?context=${encodeURIComponent(contextKey)}`, opts.signal).catch(() => null)
+  return mockRead(opts.scenario, () => (assemblyCapture as unknown as { contexts: Record<string, ComposeAssembly> }).contexts[contextKey] ?? null, opts.signal, 150)
+}

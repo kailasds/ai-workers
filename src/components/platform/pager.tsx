@@ -29,7 +29,7 @@ export function Pager({
   const pages = Math.max(1, Math.ceil(total / pageSize))
   const start = total === 0 ? 0 : (page - 1) * pageSize + 1
   const end = Math.min(total, page * pageSize)
-  const sizes = pageSizes && onPageSize && total > Math.min(...pageSizes) ? pageSizes : null
+  const sizes = pageSizes && pageSizes.length > 1 && onPageSize && total > Math.min(...pageSizes) ? pageSizes : null
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap items-center gap-3">

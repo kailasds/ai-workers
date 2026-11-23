@@ -294,5 +294,9 @@
    "plugin_slug": "domain-intelligence-underwriting-us-small-commercial",
    "published": true
   }
- ]
+ ],
+ "totals": {
+  "published": 15,
+  "business_areas": 6
+ }
 }

@@ -165,4 +165,6 @@ export interface DemoState {
   findings: Finding[]
   /** Informational findings the administrator dismissed. Dismissing never lifts a control. */
   dismissed: string[]
+  /** Decisions recorded before the demo's timeline starts, so references continue the console's numbering. */
+  seqOffset?: number
 }

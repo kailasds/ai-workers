@@ -1,0 +1,24 @@
+{
+ "Integration modernisation · Insurance claims": [
+  {
+   "key": "tibco-to-java-spring-boot",
+   "kind": "conversion_pathway",
+   "sentence": "Check functional equivalence before finishing: on TIBCO to Java Spring Boot it is the tightest gate, clearing its bar of 85% on 86–91% across 6 runs that met their Definition of Done. What the scoring found: “Target Spring Boot service reproduces the TIBCO NotifyLoss process logic with high fidelity: context setup, lifecycle logging, simulated-error trigger, exception handling, ClaimScore…",
+   "runs": 6
+  }
+ ],
+ "Integration modernisation · Commercial lending": [
+  {
+   "key": "functional-equivalence",
+   "kind": "failure_pattern",
+   "sentence": "Converting TIBCO to Java Spring Boot, functional equivalence is what falls short: 80–84% against a bar of 85% in 7 runs. What the scoring found: “Core business logic (transaction/service context setup, 'Tester' bypass fork, stubbed CovenantScore rule, catch-all reply-shape anomaly) is faithfully reproduced, but the transport contract (SOAP 1.1 over JMS) is replaced entirely with a REST/HTTP…",
+   "runs": 7
+  },
+  {
+   "key": "unit-test-cases-passed",
+   "kind": "failure_pattern",
+   "sentence": "Converting TIBCO to Java Spring Boot, the generated unit tests is what falls short: 66.6667–77.7778% against a bar of 85% in 3 runs.",
+   "runs": 3
+  }
+ ]
+}

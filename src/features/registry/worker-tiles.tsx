@@ -28,8 +28,8 @@ export function Figure({ label, icon: Icon, children }: { label: string; icon?: 
 }
 
 /**
- * One Worker: a tag for its kind of work, its identity as the title with its bounded context and
- * revision beneath (the Worker's own name is in the title's tooltip), two lines on what that context
+ * One Worker: a tag for its kind of work, its name as the title with its bounded context and
+ * revision beneath (its identity is in the title's tooltip), two lines on what that context
  * produces, and three figure tiles.
  * Hovering outlines the card in the primary colour and tints it.
  */
@@ -37,7 +37,6 @@ export function WorkerCard({ worker, isNew, from }: { worker: PortfolioWorker; i
   const hue = contextHue(worker.bounded_context.key)
   const type = workerTypeMeta(worker.worker_type)
   const identity = identityOfContext(worker.bounded_context.key)
-  // The identity is the title, so the tag says what this Worker delivers rather than repeating it.
   const scope = contextOf(worker.bounded_context.key)?.scope ?? worker.bounded_context.label
   const status = runtimeStatus(worker.runtime)
   // A stop in Platform Sentinel overrides the runtime reading, so the card never shows it as running.
@@ -73,7 +72,7 @@ export function WorkerCard({ worker, isNew, from }: { worker: PortfolioWorker; i
           <span aria-hidden="true" className={cn('absolute -right-0.5 -bottom-0.5 size-3.5 rounded-full ring-2 ring-card', PRESENCE[status])} />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-section" title={identity ? `${identity.label} · ${worker.name}` : worker.name}>{identity?.label ?? worker.name}</h3>
+          <h3 className="truncate text-section" title={identity ? `${worker.name} · ${identity.label}` : worker.name}>{worker.name}</h3>
           <div className="mt-1 flex min-w-0 items-center gap-1.5">
             <span title={worker.bounded_context.label} className="min-w-0">
               <span className="inline-flex h-6 max-w-full items-center gap-1 rounded-tag bg-muted px-2 text-meta font-medium whitespace-nowrap text-muted-foreground">
@@ -103,7 +102,7 @@ export function WorkerCard({ worker, isNew, from }: { worker: PortfolioWorker; i
 /** Every matching Worker in one grid: no sections. Narrowing by type or context is the filters' job. */
 export function WorkerGrid({ workers, newest, from }: { workers: PortfolioWorker[]; newest: string | null; from: string }) {
   return (
-    <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {workers.map((w) => (
         <li key={w.composition_id}><WorkerCard worker={w} isNew={w.composition_id === newest} from={from} /></li>
       ))}

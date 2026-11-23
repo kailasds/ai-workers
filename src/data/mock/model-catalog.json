@@ -1,0 +1,123 @@
+{
+ "schema_version": "model-catalog-v1",
+ "generated_at": "2026-11-22T07:54:00Z",
+ "slm": {
+  "models": 3,
+  "fine_tuned_count": 1,
+  "business_domains": 1,
+  "base_models": 2,
+  "fine_tuned": [
+   {
+    "key": "finchat-xs",
+    "name": "FinChat XS (finance fine-tune)",
+    "summary": "Finance fine-tune of SmolLM2 360M — same architecture, so the workspace is directly comparable.",
+    "domain": "Finance",
+    "size": "0.36B parameters",
+    "memory": "About 2.2 GB",
+    "source": "FinChat XS (OOPERE)",
+    "base_model": "SmolLM2 360M"
+   }
+  ]
+ },
+ "benchmarks": {
+  "updated": {
+   "LMArena": "2026-10-28T04:47:00Z",
+   "DeepSWE": "2026-10-28T04:19:00Z"
+  },
+  "total_models": 27,
+  "categories": [
+   {
+    "key": "coding",
+    "label": "Coding",
+    "scale": "LMArena points, 0–100"
+   },
+   {
+    "key": "analysis",
+    "label": "Analysis",
+    "scale": "LMArena points, 0–100"
+   },
+   {
+    "key": "general",
+    "label": "General",
+    "scale": "LMArena points, 0–100"
+   },
+   {
+    "key": "software_engg",
+    "label": "Software Engg",
+    "scale": "DeepSWE resolved, %"
+   }
+  ],
+  "models": [
+   {
+    "name": "mimo-v2.6-pro",
+    "provider": "Xiaomi",
+    "gateway": "not_checked",
+    "coding": 100,
+    "analysis": 100,
+    "general": 100,
+    "software_engg": null,
+    "tcs_coding": null
+   },
+   {
+    "name": "GLM 5.3 Flash",
+    "provider": "Zhipu",
+    "gateway": "not_checked",
+    "coding": 93,
+    "analysis": 95,
+    "general": 95,
+    "software_engg": 63,
+    "tcs_coding": null
+   },
+   {
+    "name": "Qwen3.8 Max",
+    "provider": "Alibaba",
+    "gateway": "not_checked",
+    "coding": 91,
+    "analysis": 96,
+    "general": 98,
+    "software_engg": 57,
+    "tcs_coding": null
+   },
+   {
+    "name": "mimo-v2.5-pro",
+    "provider": "Xiaomi",
+    "gateway": "not_checked",
+    "coding": 91,
+    "analysis": 93,
+    "general": 92,
+    "software_engg": null,
+    "tcs_coding": null
+   },
+   {
+    "name": "mimo-v2.6-flash",
+    "provider": "Xiaomi",
+    "gateway": "not_checked",
+    "coding": 90,
+    "analysis": null,
+    "general": null,
+    "software_engg": null,
+    "tcs_coding": null
+   },
+   {
+    "name": "qwen3.7-max-preview",
+    "provider": "Alibaba",
+    "gateway": "not_checked",
+    "coding": 90,
+    "analysis": 92,
+    "general": 95,
+    "software_engg": null,
+    "tcs_coding": null
+   },
+   {
+    "name": "Claude Fable 5",
+    "provider": "Anthropic",
+    "gateway": "not_checked",
+    "coding": null,
+    "analysis": null,
+    "general": null,
+    "software_engg": 70,
+    "tcs_coding": null
+   }
+  ]
+ }
+}

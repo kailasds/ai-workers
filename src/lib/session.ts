@@ -1,5 +1,5 @@
 // MOCK SESSION. The real shell reads GET /auth/me and /auth/permissions on every navigation
-// and hides (not disables) entries the account cannot use. Values mirror the offline capture.
+// and hides (not disables) entries the account cannot use. Values mirror the 2026-11-22 snapshot.
 
 export interface Session {
   displayName: string
@@ -8,7 +8,7 @@ export interface Session {
 }
 
 export const MOCK_SESSION: Session = {
-  displayName: 'Offline Demo Capture',
+  displayName: 'AI Worker Administrator',
   roleLabel: 'Administrator',
   features: ['users.manage'],
 }

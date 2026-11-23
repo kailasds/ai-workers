@@ -57,7 +57,7 @@ export function LoginPage() {
     }, 600)
   }
   return (
-    <PublicFrame title="Sign in" lead="Compose, operate and govern accountable AI workers. Use your platform identity to continue.">
+    <PublicFrame title="Sign in" lead="Compose · Operate · Govern">
       {failure && <Alert variant="destructive" aria-live="polite"><AlertTitle>{failure.title}</AlertTitle><AlertDescription>{failure.detail}</AlertDescription></Alert>}
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5"><Label htmlFor="username">Username</Label><Input id="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} /></div>
@@ -65,7 +65,7 @@ export function LoginPage() {
         <Button type="submit" disabled={busy}>{busy && <Spinner />}Sign in</Button>
       </form>
       <Link to="/auth/forgot" className="text-meta underline underline-offset-4">Forgot your password?</Link>
-      <p className="border-t pt-4 text-meta text-muted-foreground">Authorised users only</p>
+      <p className="border-t pt-4 text-meta text-muted-foreground">{import.meta.env.VITE_ENVIRONMENT_LABEL ?? 'Development · aiworker'}</p>
     </PublicFrame>
   )
 }

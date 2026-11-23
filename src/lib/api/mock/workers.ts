@@ -1,7 +1,7 @@
 // MOCK DATA LAYER. Not production data.
 //
-// Serves the 2026-10-06 offline capture: worker portfolio, runtime records, packageable
-// compositions, customer packages and the one captured brain read. Identity pause / resume /
+// Serves the 2026-11-22 console snapshot: worker portfolio, runtime records, packageable
+// compositions, customer packages, Worker operations and the one captured brain read. Identity pause / resume /
 // revoke change an in-memory copy so the workspace can show what a write does; nothing leaves
 // the browser and a reload restores the capture.
 
@@ -11,6 +11,7 @@ import packageableCapture from '@/data/mock/packageable.json'
 import customerCapture from '@/data/mock/customer-packages.json'
 import brainCapture from '@/data/mock/worker-brain-a9cb82d0.json'
 import dashboardCapture from '@/data/mock/dashboard-executive.json'
+import operationsCapture from '@/data/mock/worker-operations.json'
 import { ApiError } from '../client'
 import { mockRead } from './read'
 import { workerVersions } from '@/lib/worker-versions'
@@ -22,6 +23,7 @@ import type {
   PackageableComposition,
   RuntimeRecord,
   WorkerBrain,
+  WorkerOperations,
   WorkerPortfolio,
   WorkerWorkspace,
 } from '@/lib/types/worker'
@@ -149,4 +151,11 @@ export async function mockBrains(ids: string[], scenario: string | null, signal?
 /** The packageable compositions: per-Worker contents and learning maturity. */
 export async function mockCompositions(scenario: string | null, signal?: AbortSignal): Promise<PackageableComposition[]> {
   return mockRead(scenario, () => (scenario === 'empty' ? [] : clone(packageable)), signal)
+}
+
+const operations = (operationsCapture as unknown as { workers: Record<string, WorkerOperations> }).workers
+
+/** Runtime, memory and Sentinel reports. The snapshot holds them for the serving Worker only. */
+export async function mockOperations(id: string, scenario: string | null, signal?: AbortSignal): Promise<WorkerOperations | null> {
+  return mockRead(scenario, () => operations[id] ?? null, signal)
 }

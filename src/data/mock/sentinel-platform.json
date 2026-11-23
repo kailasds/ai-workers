@@ -1,0 +1,25 @@
+{
+ "schema_version": "platform-sentinel-figures-v1",
+ "generated_at": "2026-11-22T07:57:00Z",
+ "flow": { "window": "Oct 4 – Nov 19", "senders": 69, "learning_received": 4839, "logged_decisions": 10, "logged_window": "30 days", "items_received": 0 },
+ "chain": { "checked": 69, "entries": 69, "verified": true },
+ "sent_up": { "window": "Oct 4 – Nov 19", "kept_out": 62, "redactions": 468, "approved_at_origin": 7, "eligible": 0 },
+ "autonomy": { "window": "30 days", "promotions": 0, "demotions": 0, "next_stage_allowed": 5 },
+ "watching": [
+  { "key": "run_health", "label": "Run health", "value": "0 of 2 Workers healthy", "note": null, "at": "2026-11-18T15:59:00Z" },
+  { "key": "cost", "label": "Cost per met run", "value": null, "note": "No Worker has every recent run's cost reported yet; 4 Workers to look at", "at": "2026-11-18T15:59:00Z" },
+  { "key": "contradictions", "label": "Contradicting learning", "value": "0 found", "note": "7 approved items checked", "at": "2026-11-22T07:56:00Z" },
+  { "key": "removals", "label": "Removal recommendations", "value": "0 recorded · 0 applied", "note": "30 days", "at": null }
+ ],
+ "sharing": {
+  "eligible": 0, "proposed_to_pool": 0, "agreed": 3, "agreed_open": 2, "agreed_closed": 1, "delivered": 0, "used": 0,
+  "pool_route_proposed": 0, "direct_route_proposed": 3, "direct_route_agreed": 3, "suspended": 2, "suspended_by": "Administrator stops",
+  "pools": [
+   { "pool": "Integration modernisation", "eligible": 0, "proposed": 0, "agreed": 1, "suspended": 0, "delivered": 0, "used": 0 },
+   { "pool": "Code modernisation", "eligible": 0, "proposed": 0, "agreed": 0, "suspended": 0, "delivered": 0, "used": 0 },
+   { "pool": "Test automation", "eligible": 0, "proposed": 0, "agreed": 2, "suspended": 2, "delivered": 0, "used": 0 },
+   { "pool": "Document intelligence", "eligible": 0, "proposed": 0, "agreed": 0, "suspended": 0, "delivered": 0, "used": 0 },
+   { "pool": "Full-stack engineering", "eligible": 0, "proposed": 0, "agreed": 0, "suspended": 0, "delivered": 0, "used": 0 }
+  ]
+ }
+}

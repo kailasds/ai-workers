@@ -1,10 +1,185 @@
 {
  "schema_version": "harness-catalogue-v1",
- "generated_at": "2026-09-03T00:00:00+00:00",
+ "generated_at": "2026-11-22T07:48:00Z",
  "common_trade_offs": [
   "The Worker operates the harness and stays accountable for the result."
  ],
  "harnesses": [
+  {
+   "key": "aiworker-fullstack-engineering",
+   "display_name": "Full-stack Engineering Harness",
+   "vendor": "Tata Consultancy Services",
+   "summary": "Plans and implements a change across a codebase with Claude Code, one session per role, and commits it for review.",
+   "availability": "available",
+   "availability_detail": "Skeleton build; not checked yet.",
+   "image_pin": {
+    "state": "digest",
+    "digest": "sha256:3b1f0c9e7a5d2b8c4e6f1a3d5b7c9e2f4a6b8d0c1e3f5a7b9d2c4e6f8a0b1c3d"
+   },
+   "manifest_source": "reviewed_copy",
+   "manifest_digest": null,
+   "manifest": {
+    "id": "fullstack-engineering-harness",
+    "name": "Full-stack Engineering Harness",
+    "version": "0.1.0-skeleton",
+    "vendor": "TCS",
+    "description": "Plans and implements a change across a codebase with Claude Code, one session per role, and commits it for review.",
+    "worker_types": [
+     "software-engineering"
+    ],
+    "ladder": "qe-test-script-generation",
+    "contract": {
+     "major": 1,
+     "minors": [
+      0,
+      1,
+      3
+     ]
+    },
+    "serve": {
+     "bind": "127.0.0.1",
+     "port": 8100,
+     "base_path": "/hwc/v1"
+    },
+    "image_digest": null,
+    "stages": [
+     {
+      "key": "change",
+      "title": "Change",
+      "adds": "Plan, implement and commit a change for review",
+      "pipeline": "Claude Code sessions",
+      "produces": [
+       "build",
+       "tests-fail-without-change"
+      ],
+      "requires_sidecars": [
+       "build-runner"
+      ],
+      "after": null
+     }
+    ],
+    "evidence_metrics": [
+     {
+      "id": "test-script-traceability",
+      "title": "Test script to test case traceability",
+      "type": "percentage",
+      "higher_is_better": true
+     },
+     {
+      "id": "gherkin-conformance",
+      "title": "Gherkin conformance",
+      "type": "percentage",
+      "higher_is_better": true
+     },
+     {
+      "id": "test-data-mapped",
+      "title": "Test data mapped",
+      "type": "percentage",
+      "higher_is_better": true
+     },
+     {
+      "id": "report-generation",
+      "title": "Report generated",
+      "type": "percentage",
+      "higher_is_better": true
+     }
+    ],
+    "events": {
+     "core": [
+      "run.started",
+      "run.completed",
+      "run.failed",
+      "analysis.started",
+      "analysis.completed",
+      "pattern.detected",
+      "decision.made",
+      "skill.loaded",
+      "knowledge.loaded",
+      "tool.called",
+      "tool.completed",
+      "tool.failed",
+      "artifact.digest",
+      "artifact.generated",
+      "test.started",
+      "test.completed",
+      "test.failed",
+      "dod.evidence"
+     ],
+     "core_count": 18,
+     "extensions": [
+      {
+       "type": "qe.path.discovered",
+       "description": "A click path reveals a control the survey could not see",
+       "learning_signal": true
+      },
+      {
+       "type": "qe.path.confirmed",
+       "description": "A scenario using a learned path passed",
+       "learning_signal": true
+      },
+      {
+       "type": "qe.script.regenerated",
+       "description": "A defective script was regenerated",
+       "learning_signal": true
+      }
+     ]
+    },
+    "consumes": {
+     "skills": "agent-skills-v1",
+     "knowledge": "okf-0.2",
+     "mcp": true,
+     "mid_run_recall": false,
+     "human_input": false
+    },
+    "actions": [],
+    "sidecars": [
+     "target-app",
+     "target-db",
+     "desktop"
+    ],
+    "surfaces": [
+     {
+      "path": "/",
+      "title": "Run console"
+     },
+     {
+      "path": "/runs",
+      "title": "Runs"
+     },
+     {
+      "path": "/history",
+      "title": "History"
+     },
+     {
+      "path": "/maintenance",
+      "title": "Maintenance"
+     }
+    ],
+    "resources": {
+     "cpu": 2048,
+     "memory_mib": 6144,
+     "ephemeral_storage_gib": 40,
+     "sidecars": {
+      "target-app": {
+       "cpu": 512,
+       "memory_mib": 1024
+      },
+      "target-db": {
+       "cpu": 256,
+       "memory_mib": 1024
+      }
+     }
+    },
+    "egress": {
+     "model_gateway": true,
+     "package_mirrors": [],
+     "other": []
+    },
+    "licence": "TCS proprietary"
+   },
+   "conformance": null,
+   "used_by": 0
+  },
   {
    "key": "codeplus-integration-modernization",
    "display_name": "Integration Modernisation Harness",
@@ -21,7 +196,7 @@
    "manifest": {
     "id": "modernization-harness",
     "name": "Integration Modernization Harness",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "vendor": "TCS",
     "description": "Converts TIBCO BusinessWorks and MuleSoft integrations to Spring Boot services: analysis, specification, generation, unit tests and offline integration tests, with evidence per metric.",
     "worker_types": [
@@ -233,12 +408,12 @@
    },
    "conformance": {
     "state": "admitted",
-    "report_id": "conf-20261005035857-e684ec",
-    "admitted_at": "2026-10-05T04:48:16+00:00",
-    "admitted_by": "user:ubuntu",
-    "checked_at": "2026-10-05T03:58:57.442912+00:00"
+    "report_id": "conf-20261028101500-imh230",
+    "admitted_at": "2026-10-28T10:15:00+00:00",
+    "admitted_by": "Platform team",
+    "checked_at": "2026-10-28T09:50:00+00:00"
    },
-   "used_by": 19
+   "used_by": 46
   },
   {
    "key": "aiworker-quality-engineering",
@@ -256,7 +431,7 @@
    "manifest": {
     "id": "qe-harness",
     "name": "Quality Engineering Harness",
-    "version": "2.2.0",
+    "version": "2.4.0",
     "vendor": "TCS",
     "description": "Turns manual test cases into executed Playwright and behave suites with traceable Allure reports.",
     "worker_types": [
@@ -417,12 +592,12 @@
    },
    "conformance": {
     "state": "admitted",
-    "report_id": "conf-20261005035941-e8901d",
-    "admitted_at": "2026-10-05T04:49:11+00:00",
-    "admitted_by": "user:ubuntu",
-    "checked_at": "2026-10-05T03:59:41.108745+00:00"
+    "report_id": "conf-20261026110000-qe240",
+    "admitted_at": "2026-10-28T10:30:00+00:00",
+    "admitted_by": "Platform team",
+    "checked_at": "2026-10-26T11:00:00+00:00"
    },
-   "used_by": 29
+   "used_by": 17
   }
  ]
 }

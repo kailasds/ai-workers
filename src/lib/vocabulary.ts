@@ -14,7 +14,7 @@ const OPERATING_MODES: Record<string, string> = {
   autonomous: 'Autonomous',
 }
 
-const DOMAINS: Record<string, string> = { insurance: 'Insurance', payments: 'Payments' }
+const DOMAINS: Record<string, string> = { insurance: 'Insurance', 'insurance-claims': 'Insurance claims', payments: 'Payments', 'commercial-lending': 'Commercial lending' }
 
 export const workerTypeLabel = (key: string) => WORKER_TYPES[key] ?? key
 export const operatingModeLabel = (key: string | null) => (key ? (OPERATING_MODES[key] ?? key) : null)

@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useSearchParams } from 'react-router'
 
-export type WorkerView = 'package' | 'versions' | 'runs' | 'brain' | 'knowledge' | 'learning' | 'sentinel' | 'runtimes' | 'delivery'
+export type WorkerView = 'package' | 'versions' | 'runs' | 'brain' | 'knowledge' | 'learning' | 'sentinel' | 'runtimes' | 'delivery' | 'meetings'
 
 export const WORKER_VIEWS: { value: WorkerView; label: string }[] = [
   { value: 'package', label: 'Package' },
@@ -13,6 +13,7 @@ export const WORKER_VIEWS: { value: WorkerView; label: string }[] = [
   { value: 'sentinel', label: 'Sentinel' },
   { value: 'runtimes', label: 'Runtimes' },
   { value: 'delivery', label: 'Delivery' },
+  { value: 'meetings', label: 'Meetings' },
 ]
 
 const DEFAULT_VIEW: WorkerView = 'package'

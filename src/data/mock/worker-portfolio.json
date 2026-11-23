@@ -1,50 +1,50 @@
 {
  "schema_version": "worker-portfolio-v1",
- "generated_at": "2026-10-06T08:45:21.173994Z",
+ "generated_at": "2026-11-22T07:48:00Z",
  "freshness": {
   "state": "CURRENT",
-  "observed_at": "2026-10-06T08:45:09.182834Z"
+  "observed_at": "2026-11-22T07:48:00Z"
  },
  "totals": {
-  "workers": 50,
+  "workers": 63,
   "serving": 1,
-  "attention": 1
+  "attention": 13
  },
  "bounded_contexts": [
   {
    "key": "qe-testcases-to-executed-scripts",
    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-   "workers": 29
+   "workers": 23
   },
   {
    "key": "tibco-bw-to-spring-boot-services",
    "label": "Converts Integration Service to Target Code",
-   "workers": 16
+   "workers": 22
   },
   {
    "key": "tibco-bw-to-spring-boot-services-tests",
    "label": "Converts Integration Service to Unit Tested Target Code",
-   "workers": 4
+   "workers": 3
   },
   {
-   "key": "tibco-bw-to-spring-boot-services-tests-traceability",
-   "label": "Converts Integration Service to Traced Target Code",
-   "workers": 1
+   "key": "tibco-bw-to-spring-boot-services-system-tests",
+   "label": "Converts Integration Service to System Tested Target Code in a sandbox environment",
+   "workers": 2
   }
  ],
  "workers": [
   {
-   "composition_id": "a9cb82d0-4508-4a8b-bd56-fbdbb856018b",
-   "created_at": "2026-10-05T10:13:57.819947Z",
-   "name": "Test Script Generation and Execution · Insurance",
+   "composition_id": "a7f375df-142a-506d-b34b-a216690f289d",
+   "created_at": "2026-10-27T03:10:00.000000Z",
+   "name": "Test Script Generation and Execution",
    "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
+   "owner": "Ravi Prakash",
+   "owner_subject": "d178450c-fcf9-5f35-9a9e-b4280797824c",
    "revision": 11,
    "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-55311e89"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-a7f375df"
    },
    "bounded_context": {
     "key": "qe-testcases-to-executed-scripts",
@@ -53,13 +53,13 @@
     "exclusions": 4
    },
    "runtime": {
-    "serving": 1,
-    "stopped": 0,
+    "serving": 0,
+    "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
-    "reachable_worker_id": "804ced56-4056-4c39-a0e7-c9143a9e6c03"
+    "reachable_worker_id": null
    },
    "last_outcome": {
     "verdict": null,
@@ -77,7 +77,67 @@
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
+   "created_at": "2026-10-26T11:24:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "AI Worker Administrator",
+   "owner_subject": "edf1fab5-5ac1-5d75-98b3-3f550898a0cb",
+   "revision": 12,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-063dc05d"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 1,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · Azure",
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": "6f798c93-67c3-5961-b8b8-b581780ac174"
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-11-17T07:17:00.000000Z",
+    "last_run_at": "2026-11-17T07:17:00.000000Z",
+    "runs": 18
+   },
+   "learning": {
+    "memories": 18,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 18,
+    "last_at": "2026-11-17T07:17:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -93,229 +153,52 @@
    }
   },
   {
-   "composition_id": "0d6ab218-2350-4479-aaba-01a3d796008c",
-   "created_at": "2026-09-30T11:57:02.041315Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-e46f9ef5"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-30T12:01:14.881172Z",
-    "last_run_at": "2026-09-30T12:01:14.881172Z",
-    "runs": 1
-   },
-   "learning": {
-    "memories": 1,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-30T12:01:21.736373Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T12:01:21.736373Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "eeb05fe4-2caf-4b3a-b3e0-05c846226ade",
-   "created_at": "2026-09-30T11:46:15.218343Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-8e2a52b4"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-30T11:51:29.469736Z",
-    "last_run_at": "2026-09-30T11:51:29.469736Z",
-    "runs": 2
-   },
-   "learning": {
-    "memories": 2,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 2,
-    "last_at": "2026-09-30T11:51:39.135033Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T11:51:39.135033Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "b23c427c-0b41-47ee-a130-abaf2502f20b",
-   "created_at": "2026-09-30T11:28:21.814765Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-2753d86d"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-30T11:32:19.677296Z",
-    "last_run_at": "2026-09-30T11:32:19.677296Z",
-    "runs": 1
-   },
-   "learning": {
-    "memories": 1,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-30T11:32:23.176958Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T11:32:23.176958Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "110edc5b-cec6-45c6-a053-8e31cf7b704f",
-   "created_at": "2026-09-30T10:09:41.224983Z",
-   "name": "Integration modernisation · Payments",
+   "composition_id": "9d8b5640-fc17-5613-918a-677f850ba6d1",
+   "created_at": "2026-10-26T05:40:00.000000Z",
+   "name": "Integration modernisation",
    "worker_type": "modernization",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
+   "owner": "Sam Mathew",
+   "owner_subject": "f6e03000-0b93-5fed-be29-d9b9a91a511a",
    "revision": 11,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-tests/integration-modernisation-payments-50832c69"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-system-tests/integration-modernisation-9d8b5640"
    },
    "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services-tests",
-    "label": "Converts Integration Service to Unit Tested Target Code",
-    "statement": "Converts Integration Service to Unit Tested Target Code",
-    "exclusions": 6
+    "key": "tibco-bw-to-spring-boot-services-system-tests",
+    "label": "Converts Integration Service to System Tested Target Code in a sandbox environment",
+    "statement": "Converts Integration Service to System Tested Target Code in a sandbox environment",
+    "exclusions": 5
    },
    "runtime": {
     "serving": 0,
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
    "last_outcome": {
-    "verdict": "NOT_ADJUDICABLE",
-    "finished_at": "2026-09-30T10:42:42.671942Z",
-    "last_run_at": "2026-09-30T10:42:42.671942Z",
-    "runs": 1
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
    },
    "learning": {
-    "memories": 1,
+    "memories": 0,
     "recent_delta": 0,
     "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-30T11:23:24.444331Z"
+    "runs": 0,
+    "last_at": null
    },
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T11:23:24.444331Z"
+    "observed_at": null
    },
    "sentinel": {
     "state": "CONFIGURED",
@@ -329,347 +212,52 @@
    }
   },
   {
-   "composition_id": "2ee9527a-af13-47d1-91c9-c91df621c4d5",
-   "created_at": "2026-09-30T10:02:15.424961Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-ee0cabd9"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-30T10:09:07.724383Z",
-    "last_run_at": "2026-09-30T10:09:07.724383Z",
-    "runs": 3
-   },
-   "learning": {
-    "memories": 3,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 3,
-    "last_at": "2026-09-30T10:09:16.737900Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T10:09:16.737900Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "823a7b65-da84-4a45-9422-cbae71d64913",
-   "created_at": "2026-09-30T06:46:01.448609Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-2b52f8cc"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-30T06:54:08.746305Z",
-    "last_run_at": "2026-09-30T06:54:08.746305Z",
-    "runs": 4
-   },
-   "learning": {
-    "memories": 4,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 4,
-    "last_at": "2026-09-30T06:54:17.836830Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T06:54:17.836830Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "530d02a6-bd59-413a-af56-aa433e018e10",
-   "created_at": "2026-09-30T06:36:10.041736Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-67256e4d"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-30T06:40:46.389396Z",
-    "last_run_at": "2026-09-30T06:40:46.389396Z",
-    "runs": 1
-   },
-   "learning": {
-    "memories": 1,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-30T06:40:54.259836Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T06:40:54.259836Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "131ebf4a-e657-4e3e-9a49-189ed6860392",
-   "created_at": "2026-09-30T05:32:55.932349Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-ec7ce7fb"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-30T05:46:04.389049Z",
-    "last_run_at": "2026-09-30T05:46:04.389049Z",
-    "runs": 7
-   },
-   "learning": {
-    "memories": 7,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 7,
-    "last_at": "2026-09-30T05:46:05.222106Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T05:46:05.222106Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "451f647c-4cd1-4e6f-9cdb-a47da367f11f",
-   "created_at": "2026-09-30T05:24:28.891395Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-970cf520"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-30T05:30:08.825904Z",
-    "last_run_at": "2026-09-30T05:30:08.825904Z",
-    "runs": 2
-   },
-   "learning": {
-    "memories": 2,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 2,
-    "last_at": "2026-09-30T05:30:09.266989Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-30T05:30:09.266989Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "6f26c1f0-0647-4e2c-95ff-363ff36ac9fc",
-   "created_at": "2026-09-25T15:21:20.207445Z",
-   "name": "Integration modernisation · Insurance claims",
+   "composition_id": "42d39995-8333-50bc-8b84-dcee43a2e9af",
+   "created_at": "2026-10-26T04:50:00.000000Z",
+   "name": "mainframe",
    "worker_type": "modernization",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
+   "owner": "Sam Mathew",
+   "owner_subject": "f6e03000-0b93-5fed-be29-d9b9a91a511a",
    "revision": 11,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/insurance-claims/tibco-bw-to-spring-boot-services/integration-modernisation-insurance-claims-4f769c74"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-system-tests/mainframe-42d39995"
    },
    "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Converts Integration Service to Target Code",
-    "exclusions": 6
+    "key": "tibco-bw-to-spring-boot-services-system-tests",
+    "label": "Converts Integration Service to System Tested Target Code in a sandbox environment",
+    "statement": "Converts Integration Service to System Tested Target Code in a sandbox environment",
+    "exclusions": 5
    },
    "runtime": {
     "serving": 0,
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
    "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-25T16:01:57.412541Z",
-    "last_run_at": "2026-09-25T16:01:57.412541Z",
-    "runs": 1
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
    },
    "learning": {
-    "memories": 1,
+    "memories": 0,
     "recent_delta": 0,
     "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-25T16:02:38.770862Z"
+    "runs": 0,
+    "last_at": null
    },
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
-    "observed_at": "2026-09-25T16:02:38.770862Z"
+    "observed_at": null
    },
    "sentinel": {
     "state": "CONFIGURED",
@@ -683,435 +271,22 @@
    }
   },
   {
-   "composition_id": "0a3bf7d3-76c4-413a-9fd0-6fa9072bcf11",
-   "created_at": "2026-09-25T15:21:19.839338Z",
-   "name": "Test Script Generation and Execution · Insurance",
+   "composition_id": "f67a35c3-bf57-5054-8077-88160ab2798e",
+   "created_at": "2026-10-25T10:51:00.000000Z",
+   "name": "Test Script Generation and Execution",
    "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-7a62d7e0"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-25T15:27:34.141011Z",
-    "last_run_at": "2026-09-25T15:27:34.141011Z",
-    "runs": 1
-   },
-   "learning": {
-    "memories": 1,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-25T15:27:38.422848Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-25T15:27:38.422848Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "a33315d7-9113-4a75-919b-f4a61ce40cdd",
-   "created_at": "2026-09-25T13:57:35.884926Z",
-   "name": "Integration modernisation · Insurance claims",
-   "worker_type": "modernization",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/insurance-claims/tibco-bw-to-spring-boot-services/integration-modernisation-insurance-claims-aef91dfb"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Converts Integration Service to Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-25T14:33:17.724310Z",
-    "last_run_at": "2026-09-25T14:33:17.724310Z",
-    "runs": 1
-   },
-   "learning": {
-    "memories": 1,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-25T14:33:59.671067Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-25T14:33:59.671067Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "7bca59bf-3f7c-4d43-97ff-89cb343dc888",
-   "created_at": "2026-09-25T13:35:34.934484Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-0c08e667"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-25T13:41:43.786694Z",
-    "last_run_at": "2026-09-25T13:41:43.786694Z",
-    "runs": 1
-   },
-   "learning": {
-    "memories": 1,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-25T13:41:46.322051Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-25T13:41:46.322051Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "3f092b32-efa7-4654-8873-e71302b37acf",
-   "created_at": "2026-09-16T01:13:21.484320Z",
-   "name": "Integration modernisation · Commercial lending",
-   "worker_type": "modernization",
-   "owner": "rebuild",
-   "owner_subject": "rebuild",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/commercial-lending/tibco-bw-to-spring-boot-services-tests-traceability/integration-modernisation-commercial-lending-6f456ab9"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services-tests-traceability",
-    "label": "Converts Integration Service to Traced Target Code",
-    "statement": "Converts Integration Service to Traced Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 2,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-16T06:36:33.877126Z",
-    "last_run_at": "2026-09-16T06:36:33.877126Z",
-    "runs": 15
-   },
-   "learning": {
-    "memories": 15,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 15,
-    "last_at": "2026-09-16T06:42:15.555404Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-16T06:42:15.555404Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "ebebd2fd-767d-4b67-93ec-44073023a3ff",
-   "created_at": "2026-09-16T01:18:22.143959Z",
-   "name": "Test Script Generation · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "rebuild",
-   "owner_subject": "rebuild",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-insurance-fa7b485e"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Generate Test Scripts + Execution",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-16T06:07:38.208199Z",
-    "last_run_at": "2026-09-16T06:07:38.208199Z",
-    "runs": 2
-   },
-   "learning": {
-    "memories": 2,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 2,
-    "last_at": "2026-09-16T06:12:14.956669Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-16T06:12:14.956669Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "e49f9fc5-5674-4206-9f00-46c55f301739",
-   "created_at": "2026-09-16T01:16:03.548433Z",
-   "name": "Integration modernisation · Insurance claims",
-   "worker_type": "modernization",
-   "owner": "rebuild",
-   "owner_subject": "rebuild",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/insurance-claims/tibco-bw-to-spring-boot-services/integration-modernisation-insurance-claims-4980aaeb"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Converts Integration Service to Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "MET",
-    "finished_at": "2026-09-16T01:51:17.123374Z",
-    "last_run_at": "2026-09-16T01:51:17.123374Z",
-    "runs": 2
-   },
-   "learning": {
-    "memories": 2,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 2,
-    "last_at": "2026-09-16T01:56:30.002019Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-16T01:56:30.002019Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "86124f81-4a4a-492f-ab32-b399f01d6671",
-   "created_at": "2026-09-16T01:11:30.518666Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "rebuild",
-   "owner_subject": "rebuild",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-tests/integration-modernisation-payments-83110d68"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services-tests",
-    "label": "Converts Integration Service to Unit Tested Target Code",
-    "statement": "Converts Integration Service to Unit Tested Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 1,
-    "substrates": [
-     "LOCAL"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": "NOT_MET",
-    "finished_at": "2026-09-16T01:44:37.660965Z",
-    "last_run_at": "2026-09-16T01:44:37.660965Z",
-    "runs": 1
-   },
-   "learning": {
-    "memories": 1,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 1,
-    "last_at": "2026-09-16T01:56:29.387647Z"
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": "2026-09-16T01:56:29.387647Z"
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "6a6cf0fe-c55a-4415-b151-a8f987572659",
-   "created_at": "2026-10-06T05:30:09.803494Z",
-   "name": "QE worker 0610",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
+   "owner": "Ravi Prakash",
+   "owner_subject": "d178450c-fcf9-5f35-9a9e-b4280797824c",
    "revision": 11,
    "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
    "identity": {
     "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/qe-worker-0610-0c2a6718"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-f67a35c3"
    },
    "bounded_context": {
     "key": "qe-testcases-to-executed-scripts",
     "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test automation from written test cases",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "exclusions": 4
    },
    "runtime": {
@@ -1153,367 +328,17 @@
    }
   },
   {
-   "composition_id": "22f029ab-f080-46c4-ad59-8c884a016b44",
-   "created_at": "2026-10-06T05:09:01.962250Z",
+   "composition_id": "fee293ad-4d5e-5220-b862-d0be61906da8",
+   "created_at": "2026-10-22T15:10:00.000000Z",
    "name": "Integration modernisation · Payments",
    "worker_type": "modernization",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-353e1adf"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Service orchestration modernisation",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "9f4ae70f-ca73-4370-b23e-20a8f18699bb",
-   "created_at": "2026-09-30T07:08:04.075995Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-e95a181c"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "6a6a6863-bb31-4cbd-b53f-e5d41d2f08ca",
-   "created_at": "2026-09-30T06:44:36.207511Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 4,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-a9be2909"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Service orchestration modernisation",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "UNKNOWN",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "fdd4279a-4ef8-4247-99ef-4251912003b9",
-   "created_at": "2026-09-29T07:00:12.732493Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-b58b2973"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "f66289bb-4566-488d-921e-466591b37f1b",
-   "created_at": "2026-09-29T06:27:18.677611Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-0e60f66d"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "a9cc55d7-b7de-4d97-9942-de82d0dae112",
-   "created_at": "2026-09-28T06:08:59.533749Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-36342a9e"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "c63cb158-830f-4953-b0e5-e07c5abdf476",
-   "created_at": "2026-09-28T05:59:28.011493Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 12,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-30dee241"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-fee293ad"
    },
    "bounded_context": {
     "key": "tibco-bw-to-spring-boot-services",
@@ -1526,7 +351,66 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-22T12:30:00.000000Z",
+    "last_run_at": "2026-10-22T12:30:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 1,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": "2026-10-22T12:30:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "8ab6440f-1acf-5909-9f5e-dc6adf395e44",
+   "created_at": "2026-10-21T04:42:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-8ab6440f"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
@@ -1546,7 +430,7 @@
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -1562,22 +446,484 @@
    }
   },
   {
-   "composition_id": "cf746b60-63e3-428e-bc27-84da531bb603",
-   "created_at": "2026-09-28T05:51:26.720025Z",
+   "composition_id": "6c34706c-251d-562e-a358-f2db57fa223a",
+   "created_at": "2026-10-20T07:29:00.000000Z",
+   "name": "Payments Policy Knowledge Engineer",
+   "worker_type": "modernization",
+   "owner": "Rhea Nair",
+   "owner_subject": "a9aaea81-ff95-50dd-8d3a-405409186fd7",
+   "revision": 1,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/payments-policy-knowledge-engineer-6c34706c"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "2cf678d6-0ff1-5340-90d3-309d6c30b85c",
+   "created_at": "2026-10-19T12:04:00.000000Z",
+   "name": "Payments Hub Modernisation Engineer",
+   "worker_type": "modernization",
+   "owner": "Rhea Nair",
+   "owner_subject": "a9aaea81-ff95-50dd-8d3a-405409186fd7",
+   "revision": 12,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/payments-hub-modernisation-engineer-2cf678d6"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "794d3662-7fee-513b-b11c-415dc476a629",
+   "created_at": "2026-10-19T12:01:00.000000Z",
    "name": "Integration modernisation · Payments",
    "worker_type": "modernization",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 12,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-794d3662"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-22T12:01:00.000000Z",
+    "last_run_at": "2026-10-22T12:01:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-22T12:01:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "b0c13c2a-46a3-5973-b708-2acaeccba8a0",
+   "created_at": "2026-10-19T11:58:00.000000Z",
+   "name": "Core Banking Mainframe Modernisation Engineer",
+   "worker_type": "modernization",
+   "owner": "Rhea Nair",
+   "owner_subject": "a9aaea81-ff95-50dd-8d3a-405409186fd7",
+   "revision": 12,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/core-banking-mainframe-modernisation-engineer-b0c13c2a"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "bed797c2-7316-5f60-94b9-4ddc3fad7e68",
+   "created_at": "2026-10-19T05:51:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 12,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-bed797c2"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "65e4438b-bfc7-55cd-a719-d8b2e61e3c07",
+   "created_at": "2026-10-18T05:30:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-65e4438b"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "2d1d72f2-2f80-5b54-9787-be2c5ea17245",
+   "created_at": "2026-10-18T04:45:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-2d1d72f2"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "fc9e6504-c542-5823-b4c7-b78e461668b7",
+   "created_at": "2026-10-17T09:35:00.000000Z",
+   "name": "Claims Regression Test Engineer",
+   "worker_type": "quality-engineering",
+   "owner": "Rita Gomes",
+   "owner_subject": "3df6938b-2921-5b10-9fb7-26ac32c475dc",
+   "revision": 13,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance-claims/qe-testcases-to-executed-scripts/claims-regression-test-engineer-fc9e6504"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-20T09:35:00.000000Z",
+    "last_run_at": "2026-10-20T09:35:00.000000Z",
+    "runs": 30
+   },
+   "learning": {
+    "memories": 30,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 30,
+    "last_at": "2026-10-20T09:35:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "90b57f2e-ea6e-5614-a5af-e61f5237d08c",
+   "created_at": "2026-10-17T07:00:00.000000Z",
+   "name": "Payments Integration Modernisation Engineer",
+   "worker_type": "modernization",
+   "owner": "Rhea Nair",
+   "owner_subject": "a9aaea81-ff95-50dd-8d3a-405409186fd7",
    "revision": 11,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-tests/integration-modernisation-payments-9be654b2"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/payments-integration-modernisation-engineer-90b57f2e"
    },
    "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services-tests",
-    "label": "Converts Integration Service to Unit Tested Target Code",
-    "statement": "Converts Integration Service to Unit Tested Target Code",
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
     "exclusions": 6
    },
    "runtime": {
@@ -1585,8 +931,124 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS server"
     ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-28T04:30:00.000000Z",
+    "last_run_at": "2026-10-28T04:30:00.000000Z",
+    "runs": 21
+   },
+   "learning": {
+    "memories": 21,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 21,
+    "last_at": "2026-10-28T04:30:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "cdd3a8d4-543b-5dad-8192-a9252bb88e6e",
+   "created_at": "2026-10-17T05:10:00.000000Z",
+   "name": "Policy Test Automation Engineer",
+   "worker_type": "quality-engineering",
+   "owner": "Rita Gomes",
+   "owner_subject": "3df6938b-2921-5b10-9fb7-26ac32c475dc",
+   "revision": 9,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/policy-test-automation-engineer-cdd3a8d4"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-20T05:10:00.000000Z",
+    "last_run_at": "2026-10-20T05:10:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-20T05:10:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "fcf157f7-3e77-5369-bb0a-8e3fd4eeb104",
+   "created_at": "2026-10-16T10:20:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-fcf157f7"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
     "reachable_worker_id": null
    },
    "last_outcome": {
@@ -1605,7 +1067,7 @@
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -1621,22 +1083,838 @@
    }
   },
   {
-   "composition_id": "572d03a8-7e3c-4ab4-8ceb-074b5ac33635",
-   "created_at": "2026-09-28T05:41:17.145481Z",
+   "composition_id": "5d4d8062-f6f3-5567-a89e-04a48dcccbbd",
+   "created_at": "2026-10-15T08:10:00.000000Z",
    "name": "Integration modernisation · Payments",
    "worker_type": "modernization",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-5d4d8062"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "c1861e0f-6011-54f3-9756-bee5ce60737e",
+   "created_at": "2026-10-15T04:00:00.000000Z",
+   "name": "Payments modernisation",
+   "worker_type": "modernization",
+   "owner": "Sam Mathew",
+   "owner_subject": "f6e03000-0b93-5fed-be29-d9b9a91a511a",
+   "revision": 15,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/payments-modernisation-c1861e0f"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-18T04:00:00.000000Z",
+    "last_run_at": "2026-10-18T04:00:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 1,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": "2026-10-18T04:00:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "d12123f3-68b5-5cd4-922d-a0d92e2e6c28",
+   "created_at": "2026-10-14T15:22:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 12,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-d12123f3"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-17T15:22:00.000000Z",
+    "last_run_at": "2026-10-17T15:22:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 1,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": "2026-10-17T15:22:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "191f2b91-ebce-5b3e-9e7b-6a0cfae15c52",
+   "created_at": "2026-10-13T07:15:00.000000Z",
+   "name": "Claims Portal Test Automation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Rita Gomes",
+   "owner_subject": "3df6938b-2921-5b10-9fb7-26ac32c475dc",
+   "revision": 8,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance-claims/qe-testcases-to-executed-scripts/claims-portal-test-automation--insurance-191f2b91"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-16T07:15:00.000000Z",
+    "last_run_at": "2026-10-16T07:15:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-16T07:15:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "549f50f0-4c3a-5c4d-bc46-4126cdd3b5f6",
+   "created_at": "2026-10-13T05:35:00.000000Z",
+   "name": "Card Payments Integration Modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Ravi Prakash",
+   "owner_subject": "d178450c-fcf9-5f35-9a9e-b4280797824c",
+   "revision": 21,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/card-payments-integration-modernisation--payments-549f50f0"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-16T05:35:00.000000Z",
+    "last_run_at": "2026-10-16T05:35:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-16T05:35:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "d8d217a6-da63-5587-9b29-0ffe33443cb7",
+   "created_at": "2026-10-12T10:50:00.000000Z",
+   "name": "Underwriting Portal Test Automation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Rita Gomes",
+   "owner_subject": "3df6938b-2921-5b10-9fb7-26ac32c475dc",
+   "revision": 8,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/underwriting-portal-test-automation--insurance-d8d217a6"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-15T10:50:00.000000Z",
+    "last_run_at": "2026-10-15T10:50:00.000000Z",
+    "runs": 3
+   },
+   "learning": {
+    "memories": 3,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 3,
+    "last_at": "2026-10-15T10:50:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "91d729f8-6013-5057-a837-19c9ea820792",
+   "created_at": "2026-10-11T09:40:00.000000Z",
+   "name": "Claims Intake Modernisation · Insurance claims",
+   "worker_type": "modernization",
+   "owner": "Ravi Prakash",
+   "owner_subject": "d178450c-fcf9-5f35-9a9e-b4280797824c",
+   "revision": 10,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/insurance-claims/tibco-bw-to-spring-boot-services/claims-intake-modernisation--insurance-claims-91d729f8"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-14T09:40:00.000000Z",
+    "last_run_at": "2026-10-14T09:40:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 1,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": "2026-10-14T09:40:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "989a81e3-0816-5e94-b171-711fa30939f1",
+   "created_at": "2026-10-11T05:00:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-989a81e3"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "a2ed3f1a-a517-535b-a323-13044c03982c",
+   "created_at": "2026-10-10T12:50:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-a2ed3f1a"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "14da0627-5a23-5f2f-91c0-2cfee6707ae6",
+   "created_at": "2026-10-09T06:40:00.000000Z",
+   "name": "Policy Servicing Test Automation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Rita Gomes",
+   "owner_subject": "3df6938b-2921-5b10-9fb7-26ac32c475dc",
+   "revision": 6,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/policy-servicing-test-automation--insurance-14da0627"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-12T06:40:00.000000Z",
+    "last_run_at": "2026-10-12T06:40:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-12T06:40:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "94df417b-0e31-5c69-830a-29a532c31eac",
+   "created_at": "2026-10-09T05:30:00.000000Z",
+   "name": "Underwriting Portal Test Automation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Rita Gomes",
+   "owner_subject": "3df6938b-2921-5b10-9fb7-26ac32c475dc",
+   "revision": 6,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/underwriting-portal-test-automation--insurance-94df417b"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-12T05:30:00.000000Z",
+    "last_run_at": "2026-10-12T05:30:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-12T05:30:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "078b4689-00ea-599c-94bf-0b363b86a752",
+   "created_at": "2026-10-08T08:35:00.000000Z",
+   "name": "Test Script Generation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 6,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation--insurance-078b4689"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "9eed292d-918d-52d4-81f0-b8c5062da253",
+   "created_at": "2026-10-07T08:45:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 12,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-9eed292d"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS server"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-10T08:45:00.000000Z",
+    "last_run_at": "2026-10-10T08:45:00.000000Z",
+    "runs": 9
+   },
+   "learning": {
+    "memories": 9,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 9,
+    "last_at": "2026-10-10T08:45:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "5da60a25-c58c-5173-9cd6-4989140a1711",
+   "created_at": "2026-10-06T06:15:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-5da60a25"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "57a6baef-3f36-5539-a6bb-0300f14b0475",
+   "created_at": "2026-10-05T10:55:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Sam Mathew",
+   "owner_subject": "f6e03000-0b93-5fed-be29-d9b9a91a511a",
    "revision": 10,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-030245d2"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-tests/integration-modernisation--payments-57a6baef"
    },
    "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Service orchestration modernisation",
+    "key": "tibco-bw-to-spring-boot-services-tests",
+    "label": "Converts Integration Service to Unit Tested Target Code",
+    "statement": "Converts Integration Service to Unit Tested Target Code",
     "exclusions": 6
    },
    "runtime": {
@@ -1662,7 +1940,7 @@
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -1678,17 +1956,135 @@
    }
   },
   {
-   "composition_id": "443269eb-6a55-4c2a-b630-ec99e42f6f04",
-   "created_at": "2026-09-25T14:11:40.946303Z",
+   "composition_id": "1ff693a5-e37c-5a6a-9c82-7879bc2fbd9a",
+   "created_at": "2026-10-04T08:00:00.000000Z",
+   "name": "Integration modernisation · Insurance claims",
+   "worker_type": "modernization",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 9,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/insurance-claims/tibco-bw-to-spring-boot-services/integration-modernisation--insurance-claims-1ff693a5"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-07T08:00:00.000000Z",
+    "last_run_at": "2026-10-07T08:00:00.000000Z",
+    "runs": 3
+   },
+   "learning": {
+    "memories": 3,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 3,
+    "last_at": "2026-10-07T08:00:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "a9cb82d0-4508-4a8b-bd56-fbdbb856018b",
+   "created_at": "2026-10-04T03:57:00.000000Z",
    "name": "Test Script Generation and Execution · Insurance",
    "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 52,
    "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-a4eda59f"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-a9cb82d0"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS server"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-07T03:57:00.000000Z",
+    "last_run_at": "2026-10-07T03:57:00.000000Z",
+    "runs": 69
+   },
+   "learning": {
+    "memories": 69,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 69,
+    "last_at": "2026-10-07T03:57:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "c71ba38b-467b-5458-964f-ee127b6ebfc8",
+   "created_at": "2026-10-03T12:10:00.000000Z",
+   "name": "Test Script Generation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 7,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation--insurance-c71ba38b"
    },
    "bounded_context": {
     "key": "qe-testcases-to-executed-scripts",
@@ -1701,27 +2097,27 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
    "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
+    "verdict": "MET",
+    "finished_at": "2026-10-06T12:10:00.000000Z",
+    "last_run_at": "2026-10-06T12:10:00.000000Z",
+    "runs": 4
    },
    "learning": {
-    "memories": 0,
+    "memories": 4,
     "recent_delta": 0,
     "contradictions": 0,
-    "runs": 0,
-    "last_at": null
+    "runs": 4,
+    "last_at": "2026-10-06T12:10:00.000000Z"
    },
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -1737,421 +2133,79 @@
    }
   },
   {
-   "composition_id": "3c1917eb-11cb-495b-87bc-ac729a9bb165",
-   "created_at": "2026-09-25T13:43:49.671734Z",
-   "name": "Integration modernisation · Insurance claims",
-   "worker_type": "modernization",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 4,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/insurance-claims/tibco-bw-to-spring-boot-services/integration-modernisation-insurance-claims-7f331f67"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Service orchestration modernisation",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "UNKNOWN",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "0155f471-f4c8-439e-946d-32b7ddefb7fd",
-   "created_at": "2026-09-25T13:33:07.210222Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-1025c280"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test automation from written test cases",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "0082459f-4e7f-4aba-aeec-8d43af080969",
-   "created_at": "2026-09-25T12:54:58.588938Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 7,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-da22d7c4"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test automation from written test cases",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "ec4a86bb-829d-4b43-8206-bbcb2bc75cac",
-   "created_at": "2026-09-25T12:14:59.371503Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 7,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-9ed7b07b"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test automation from written test cases",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "92084452-b811-49ea-bbc6-d6b8d9054f45",
-   "created_at": "2026-09-25T11:46:27.449659Z",
-   "name": "Test Script Generation and Execution · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 7,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution-insurance-a455c3a0"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test automation from written test cases",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "48a8b0e4-88aa-43de-9fb1-8d5ca34d7005",
-   "created_at": "2026-09-17T10:22:34.511164Z",
+   "composition_id": "1d89f8af-0379-5de7-87df-6ce56ef7a69f",
+   "created_at": "2026-10-03T07:00:00.000000Z",
    "name": "Test Script Generation · Insurance",
    "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 6,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation--insurance-1d89f8af"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": null,
+    "finished_at": null,
+    "last_run_at": null,
+    "runs": 0
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 0,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "1d86aecb-89b3-58f1-be89-6ab8e3fb2d0d",
+   "created_at": "2026-10-02T09:35:00.000000Z",
+   "name": "Test Script Generation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 6,
    "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-insurance-75dc7ea2"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation--insurance-1d86aecb"
    },
    "bounded_context": {
     "key": "qe-testcases-to-executed-scripts",
     "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Generate Test Scripts + Execution",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "5ab8d7c2-990b-438b-bce7-aaa74128da82",
-   "created_at": "2026-09-17T09:15:27.775157Z",
-   "name": "Test Script Generation · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-insurance-2d7c8c96"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Generate Test Scripts + Execution",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "d676aea3-c31f-4964-ad58-1ef4557df250",
-   "created_at": "2026-09-17T08:49:17.454515Z",
-   "name": "Test Script Generation · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-insurance-d1fd3c68"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Generate Test Scripts + Execution",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "exclusions": 4
    },
    "runtime": {
@@ -2159,27 +2213,27 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
    "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
+    "verdict": "MET",
+    "finished_at": "2026-10-05T09:35:00.000000Z",
+    "last_run_at": "2026-10-05T09:35:00.000000Z",
+    "runs": 3
    },
    "learning": {
-    "memories": 0,
+    "memories": 3,
     "recent_delta": 0,
     "contradictions": 0,
-    "runs": 0,
-    "last_at": null
+    "runs": 3,
+    "last_at": "2026-10-05T09:35:00.000000Z"
    },
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -2195,251 +2249,17 @@
    }
   },
   {
-   "composition_id": "eece40f5-6aaf-40cc-9492-b8b87ed56025",
-   "created_at": "2026-09-17T08:40:09.045508Z",
-   "name": "Test Script Generation · Insurance",
-   "worker_type": "quality-engineering",
-   "owner": "Reni P",
-   "owner_subject": "16e6d63e-b62e-46cd-8191-e5eb31eca918",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-insurance-43e4a182"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Generate Test Scripts + Execution",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "cb1cf761-f3ad-4915-bb39-3d21ada069aa",
-   "created_at": "2026-09-17T07:46:56.988182Z",
+   "composition_id": "2e6511ba-f6f2-5f57-b8e0-281b74e622ef",
+   "created_at": "2026-10-02T05:55:00.000000Z",
    "name": "Integration modernisation · Payments",
    "worker_type": "modernization",
-   "owner": "Reni P",
-   "owner_subject": "16e6d63e-b62e-46cd-8191-e5eb31eca918",
-   "revision": 11,
+   "owner": "Sam Mathew",
+   "owner_subject": "f6e03000-0b93-5fed-be29-d9b9a91a511a",
+   "revision": 10,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-a066160e"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Converts Integration Service to Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "e92efccf-9c21-4553-bfb1-066ecd0bf16b",
-   "created_at": "2026-09-17T06:48:26.994636Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "Reni P",
-   "owner_subject": "16e6d63e-b62e-46cd-8191-e5eb31eca918",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-c5a767ff"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Converts Integration Service to Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "d4a36412-1048-4bc5-9ccb-c8bead17fbfe",
-   "created_at": "2026-09-17T06:33:08.698888Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "Reni P",
-   "owner_subject": "16e6d63e-b62e-46cd-8191-e5eb31eca918",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-b5bd5b09"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Converts Integration Service to Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "185dfb2e-2958-4810-8adb-eabe840af05c",
-   "created_at": "2026-09-16T10:52:53.393400Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "awpadmin",
-   "owner_subject": "awpadmin",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-tests/integration-modernisation-payments-dfdadf30"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-tests/integration-modernisation--payments-2e6511ba"
    },
    "bounded_context": {
     "key": "tibco-bw-to-spring-boot-services-tests",
@@ -2452,8 +2272,301 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-05T05:55:00.000000Z",
+    "last_run_at": "2026-10-05T05:55:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-05T05:55:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "d3db7698-669f-52c0-a710-f8ce7cb1a393",
+   "created_at": "2026-10-01T12:35:00.000000Z",
+   "name": "Integration modernisation · Commercial lending",
+   "worker_type": "modernization",
+   "owner": "Ravi Prakash",
+   "owner_subject": "d178450c-fcf9-5f35-9a9e-b4280797824c",
+   "revision": 8,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/commercial-lending/tibco-bw-to-spring-boot-services/integration-modernisation--commercial-lending-d3db7698"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-04T12:35:00.000000Z",
+    "last_run_at": "2026-10-04T12:35:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 1,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": "2026-10-04T12:35:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "72493945-e850-5316-a483-d0dfd2eb161d",
+   "created_at": "2026-09-30T10:45:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-72493945"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-03T10:45:00.000000Z",
+    "last_run_at": "2026-10-03T10:45:00.000000Z",
+    "runs": 3
+   },
+   "learning": {
+    "memories": 3,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 3,
+    "last_at": "2026-10-03T10:45:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "a38e29bd-eddc-54d9-9ef6-711edf827900",
+   "created_at": "2026-09-29T07:10:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-a38e29bd"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 1,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-10-02T07:10:00.000000Z",
+    "last_run_at": "2026-10-02T07:10:00.000000Z",
+    "runs": 2
+   },
+   "learning": {
+    "memories": 2,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 2,
+    "last_at": "2026-10-02T07:10:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "0e31f3cf-c957-585d-85c3-1e7f82ebd823",
+   "created_at": "2026-09-28T05:20:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Sam Mathew",
+   "owner_subject": "f6e03000-0b93-5fed-be29-d9b9a91a511a",
+   "revision": 10,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services-tests/integration-modernisation--payments-0e31f3cf"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services-tests",
+    "label": "Converts Integration Service to Unit Tested Target Code",
+    "statement": "Converts Integration Service to Unit Tested Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-10-01T05:20:00.000000Z",
+    "last_run_at": "2026-10-01T05:20:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 1,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": "2026-10-01T05:20:00.000000Z"
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "0c2eeb02-ed80-576e-90e1-b26c4c05eb55",
+   "created_at": "2026-09-27T09:40:00.000000Z",
+   "name": "Integration modernisation · Payments",
+   "worker_type": "modernization",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "PROVISIONED",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-0c2eeb02"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 0,
+    "attention": 0,
+    "substrates": [],
     "reachable_worker_id": null
    },
    "last_outcome": {
@@ -2472,7 +2585,7 @@
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -2488,22 +2601,22 @@
    }
   },
   {
-   "composition_id": "58198fb2-04a8-470f-8908-7efea24ba8f8",
-   "created_at": "2026-09-16T09:16:32.890921Z",
-   "name": "Test Script Generation · Insurance",
+   "composition_id": "4ce0b4a4-ef60-556c-9e16-c0ddbe6ae1b2",
+   "created_at": "2026-09-26T09:50:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
    "worker_type": "quality-engineering",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 11,
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 10,
    "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-insurance-cad626bf"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-4ce0b4a4"
    },
    "bounded_context": {
     "key": "qe-testcases-to-executed-scripts",
     "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Generate Test Scripts + Execution",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "exclusions": 4
    },
    "runtime": {
@@ -2511,27 +2624,27 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
    "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
+    "verdict": "MET",
+    "finished_at": "2026-09-29T09:50:00.000000Z",
+    "last_run_at": "2026-09-29T09:50:00.000000Z",
+    "runs": 1
    },
    "learning": {
-    "memories": 0,
+    "memories": 1,
     "recent_delta": 0,
     "contradictions": 0,
-    "runs": 0,
-    "last_at": null
+    "runs": 1,
+    "last_at": "2026-09-29T09:50:00.000000Z"
    },
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -2547,17 +2660,135 @@
    }
   },
   {
-   "composition_id": "ec1e1206-0ff7-4a90-9bfa-7540ad9f8664",
-   "created_at": "2026-09-16T06:45:06.713775Z",
+   "composition_id": "404a014a-0fa2-5dc7-8874-02c843a42e1b",
+   "created_at": "2026-09-25T09:05:00.000000Z",
+   "name": "Integration modernisation · Insurance claims",
+   "worker_type": "modernization",
+   "owner": "Ravi Prakash",
+   "owner_subject": "d178450c-fcf9-5f35-9a9e-b4280797824c",
+   "revision": 9,
+   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/insurance-claims/tibco-bw-to-spring-boot-services/integration-modernisation--insurance-claims-404a014a"
+   },
+   "bounded_context": {
+    "key": "tibco-bw-to-spring-boot-services",
+    "label": "Converts Integration Service to Target Code",
+    "statement": "Converts Integration Service to Target Code",
+    "exclusions": 6
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "NOT_MET",
+    "finished_at": "2026-09-28T09:05:00.000000Z",
+    "last_run_at": "2026-09-28T09:05:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "5f27adaa-9069-5bf3-97df-3fef2c652179",
+   "created_at": "2026-09-24T05:45:00.000000Z",
+   "name": "Test Script Generation · Insurance",
+   "worker_type": "quality-engineering",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 6,
+   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
+   "identity": {
+    "state": "ACTIVE",
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation--insurance-5f27adaa"
+   },
+   "bounded_context": {
+    "key": "qe-testcases-to-executed-scripts",
+    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
+    "exclusions": 4
+   },
+   "runtime": {
+    "serving": 0,
+    "stopped": 1,
+    "attention": 0,
+    "substrates": [
+     "TCS · AWS"
+    ],
+    "reachable_worker_id": null
+   },
+   "last_outcome": {
+    "verdict": "MET",
+    "finished_at": "2026-09-27T05:45:00.000000Z",
+    "last_run_at": "2026-09-27T05:45:00.000000Z",
+    "runs": 1
+   },
+   "learning": {
+    "memories": 0,
+    "recent_delta": 0,
+    "contradictions": 0,
+    "runs": 1,
+    "last_at": null
+   },
+   "brain": {
+    "state": "CONFIGURED",
+    "engine": "GBrain",
+    "composed_engine_version": "0.60.27.0",
+    "durability": "EPHEMERAL",
+    "observed_at": null
+   },
+   "sentinel": {
+    "state": "CONFIGURED",
+    "worker_runtime": "NOT_RUNNING",
+    "last_action": null,
+    "observed_at": null
+   },
+   "routing": {
+    "mode": "pinned",
+    "router": null
+   }
+  },
+  {
+   "composition_id": "511a847f-926b-53a6-a969-09a033ce32dc",
+   "created_at": "2026-09-23T12:15:00.000000Z",
    "name": "Integration modernisation · Payments",
    "worker_type": "modernization",
-   "owner": "Account not in People",
-   "owner_subject": "d0fe0ec1-d733-4236-971c-60ea7cf13921",
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
    "revision": 12,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-8bdea61c"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-511a847f"
    },
    "bounded_context": {
     "key": "tibco-bw-to-spring-boot-services",
@@ -2568,29 +2799,29 @@
    "runtime": {
     "serving": 0,
     "stopped": 1,
-    "attention": 0,
+    "attention": 1,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
    "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
+    "verdict": "NOT_MET",
+    "finished_at": "2026-09-26T12:15:00.000000Z",
+    "last_run_at": "2026-09-26T12:15:00.000000Z",
+    "runs": 1
    },
    "learning": {
     "memories": 0,
     "recent_delta": 0,
     "contradictions": 0,
-    "runs": 0,
+    "runs": 1,
     "last_at": null
    },
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -2606,22 +2837,22 @@
    }
   },
   {
-   "composition_id": "ba82ac6f-3f45-4d27-a83b-d80ce4163845",
-   "created_at": "2026-09-16T06:27:37.234297Z",
-   "name": "Test Script Generation · Insurance",
+   "composition_id": "3c7fc83d-388b-53b6-9c19-3d4e30cce3be",
+   "created_at": "2026-09-22T04:35:00.000000Z",
+   "name": "Test Script Generation and Execution · Insurance",
    "worker_type": "quality-engineering",
-   "owner": "Account not in People",
-   "owner_subject": "d0fe0ec1-d733-4236-971c-60ea7cf13921",
-   "revision": 11,
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 10,
    "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-insurance-b751da94"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/quality-engineering/qe-test-script-generation/insurance/qe-testcases-to-executed-scripts/test-script-generation-and-execution--insurance-3c7fc83d"
    },
    "bounded_context": {
     "key": "qe-testcases-to-executed-scripts",
     "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Generate Test Scripts + Execution",
+    "statement": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "exclusions": 4
    },
    "runtime": {
@@ -2629,7 +2860,7 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
@@ -2649,7 +2880,7 @@
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },
@@ -2665,17 +2896,17 @@
    }
   },
   {
-   "composition_id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
-   "created_at": "2026-09-16T06:08:23.636745Z",
+   "composition_id": "ec6e5c52-14bb-5b7d-9ff1-41ebe8b45412",
+   "created_at": "2026-09-20T11:00:00.000000Z",
    "name": "Integration modernisation · Payments",
    "worker_type": "modernization",
-   "owner": "Ancy P S",
-   "owner_subject": "f0f0a27c-6290-49a5-b723-58713e9cf70f",
-   "revision": 12,
+   "owner": "Anna Pereira",
+   "owner_subject": "da3dc8d6-cf94-59ad-957b-c2dba4c567ca",
+   "revision": 11,
    "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
    "identity": {
     "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-4ed89987"
+    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation--payments-ec6e5c52"
    },
    "bounded_context": {
     "key": "tibco-bw-to-spring-boot-services",
@@ -2688,7 +2919,7 @@
     "stopped": 1,
     "attention": 0,
     "substrates": [
-     "ECS"
+     "TCS · AWS"
     ],
     "reachable_worker_id": null
    },
@@ -2708,237 +2939,7 @@
    "brain": {
     "state": "CONFIGURED",
     "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "2a56255a-c88d-4175-9756-c4e613bcc3df",
-   "created_at": "2026-09-16T05:59:27.031956Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "Account not in People",
-   "owner_subject": "d0fe0ec1-d733-4236-971c-60ea7cf13921",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "ACTIVE",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-e7b26a8f"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Converts Integration Service to Target Code",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 1,
-    "attention": 0,
-    "substrates": [
-     "ECS"
-    ],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "0887d74e-d9ce-4873-9cce-65d4954de4c1",
-   "created_at": "2026-09-16T05:10:18.672307Z",
-   "name": "Test Script Generation",
-   "worker_type": "quality-engineering",
-   "owner": "Satya Mittapalli",
-   "owner_subject": "a7f057e1-0a79-4b34-962d-4392f101441e",
-   "revision": 11,
-   "outcome": "Produce a working automation script for every supplied test case, execute the suite against the deployed application, and report pass, fail or skipped per scenario with the evidence each verdict rests on.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/test-script-generation-e1e34a39"
-   },
-   "bounded_context": {
-    "key": "qe-testcases-to-executed-scripts",
-    "label": "Test Automation Script Generation + Test Suite Execution + Reporting",
-    "statement": "Test automation from written test cases",
-    "exclusions": 4
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "c90d4faa-7ccd-493f-b277-c312faa77fc8",
-   "created_at": "2026-09-16T05:03:27.784040Z",
-   "name": "Integration modernisation",
-   "worker_type": "modernization",
-   "owner": "Satya Mittapalli",
-   "owner_subject": "a7f057e1-0a79-4b34-962d-4392f101441e",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/integration-modernisation-05dff744"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Service orchestration modernisation",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
-    "durability": "EPHEMERAL",
-    "observed_at": null
-   },
-   "sentinel": {
-    "state": "CONFIGURED",
-    "worker_runtime": "NOT_RUNNING",
-    "last_action": null,
-    "observed_at": null
-   },
-   "routing": {
-    "mode": "pinned",
-    "router": null
-   }
-  },
-  {
-   "composition_id": "212463b9-fb65-4713-8e05-b006928e1f56",
-   "created_at": "2026-09-16T03:43:36.259825Z",
-   "name": "Integration modernisation · Payments",
-   "worker_type": "modernization",
-   "owner": "Account not in People",
-   "owner_subject": "d0fe0ec1-d733-4236-971c-60ea7cf13921",
-   "revision": 11,
-   "outcome": "Convert the supplied legacy source into a compiling, testable target-language service that preserves the behaviour and integration contract of the source.",
-   "identity": {
-    "state": "PROVISIONED",
-    "spiffe_id": "spiffe://tcs.aiworker/worker/modernization/integration-modernization/payments/tibco-bw-to-spring-boot-services/integration-modernisation-payments-d8df8a4d"
-   },
-   "bounded_context": {
-    "key": "tibco-bw-to-spring-boot-services",
-    "label": "Converts Integration Service to Target Code",
-    "statement": "Service orchestration modernisation",
-    "exclusions": 6
-   },
-   "runtime": {
-    "serving": 0,
-    "stopped": 0,
-    "attention": 0,
-    "substrates": [],
-    "reachable_worker_id": null
-   },
-   "last_outcome": {
-    "verdict": null,
-    "finished_at": null,
-    "last_run_at": null,
-    "runs": 0
-   },
-   "learning": {
-    "memories": 0,
-    "recent_delta": 0,
-    "contradictions": 0,
-    "runs": 0,
-    "last_at": null
-   },
-   "brain": {
-    "state": "CONFIGURED",
-    "engine": "GBrain",
-    "composed_engine_version": "0.48.1.0",
+    "composed_engine_version": "0.60.27.0",
     "durability": "EPHEMERAL",
     "observed_at": null
    },

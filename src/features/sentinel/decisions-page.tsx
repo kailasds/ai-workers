@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PlatformFlow } from './platform-figures'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router'
 import { ChevronDown, ChevronRight, FileSearch, Fingerprint, Lightbulb, Search, ShieldCheck, ShieldX, SlidersHorizontal, Users } from 'lucide-react'
 import { toast } from 'sonner'
@@ -192,6 +193,7 @@ export function SentinelDecisionsPage() {
         )}
       </Panel>
       {filtered.length > 0 && <Pager page={paged.page} pageSize={paged.size} total={paged.total} onPage={paged.setPage} order={get('sort') === 'oldest' ? 'ranked' : 'time'} label="Decisions" />}
+      <PlatformFlow />
     </SentinelLayout>
   )
 }

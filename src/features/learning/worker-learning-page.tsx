@@ -1,23 +1,24 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { Archive, BrainCircuit, ChevronDown, Hourglass } from 'lucide-react'
+import { Archive, BrainCircuit, ChevronDown, Hourglass, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PageContainer } from '@/components/platform/page-container'
 import { PageHeader } from '@/components/platform/page-header'
-import { runtimeStatus, RuntimeStatusDot } from '@/components/platform/runtime-status'
 import { EmptyState } from '@/components/platform/states'
 import { Panel } from '@/components/platform/panel'
 import { SummaryBanner } from '@/components/platform/summary-banner'
 import { formatCount } from '@/lib/format'
-import { domainLabel } from '@/lib/vocabulary'
-import { useDemo } from '@/features/sentinel/demo/store'
-import { domainOfWorker, inPeriod, itemsOf, PERIODS, WORKER_BY_ID_SAFE, workerLabel, workerScope } from './model'
+import { inPeriod, itemsOf, PERIODS, WORKER_BY_ID_SAFE, workerLabel } from './model'
 import { inStage, LIFECYCLE } from './journey'
 import { EvolutionPanel } from './growth'
 import { KindTabs, StageTabs, useStage } from './lifecycle'
 import { ItemList, PeriodSelect } from './ui'
 import { pendingChanges, useReviews } from './reviews'
 import { usePeriod, withPeriod } from './nav'
+import { useResource } from '@/hooks/use-resource'
+import { getLearningSummary } from '@/lib/api/learning'
+import { SentinelSettings, WhatItKnows } from './worker-detail'
+import { LearningSoFar, WhatItHasLearned, type SoFarTab } from './learning-so-far'
 
 /**
  * One Worker's learning: the same lifecycle as the platform, scoped to this Worker and ending in
@@ -28,10 +29,15 @@ export function WorkerLearningPage() {
   const { id = '' } = useParams()
   const [period, setPeriod] = usePeriod()
   const worker = WORKER_BY_ID_SAFE(id)
-  const stopped = useDemo().workers[id]?.status === 'stopped'
   const [showEarlier, setShowEarlier] = useState(false)
   const { stage, kind, setStage, setKind } = useStage(null)
   const reviews = useReviews()
+  const [soFar, setSoFar] = useState<SoFarTab>('overview')
+  const openSoFar = (t: SoFarTab) => { setSoFar(t); document.getElementById('learning-so-far')?.scrollIntoView({ behavior: 'smooth' }) }
+  const summary = useResource('learning-summary', (signal) => getLearningSummary({ signal }))
+  const detail = summary.data?.details[id] ?? null
+  // Wait for the summary before choosing a layout, so the page never flashes the other one.
+  const deciding = !summary.data && !summary.error
   const crumbs = [{ label: 'Learning', to: withPeriod('/learning', period) }, { label: worker ? workerLabel(id) : 'Worker not found' }]
 
   if (!worker) {
@@ -54,25 +60,26 @@ export function WorkerLearningPage() {
   const fresh = narrow(allFresh)
   const earlier = narrow(scoped.filter((i) => !isNew(i)))
   const periodLabel = PERIODS.find((p) => p.value === period)!.label.toLowerCase()
-  const domain = domainOfWorker(id)
 
   return (
     <PageContainer>
       <PageHeader
         crumbs={crumbs}
         title={workerLabel(id)}
-        meta={
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body text-muted-foreground">
-            <span>{workerScope(id)}{domain && ` · ${domainLabel(domain)}`} · revision {worker.revision}</span>
-            <span aria-hidden="true">·</span>
-            {stopped ? <span className="inline-flex items-center gap-1.5 text-meta text-destructive"><span aria-hidden="true" className="size-2 rounded-full bg-destructive" />Stopped by admin</span> : <RuntimeStatusDot status={runtimeStatus(worker.runtime)} />}
-          </p>
-        }
         utilities={<PeriodSelect value={period} onChange={setPeriod} />}
-        actions={<Button asChild variant="outline"><Link to={`/workers/${id}`}>Open Worker</Link></Button>}
+        actions={<>{detail && <Button><RefreshCw aria-hidden="true" />Learn from recent runs</Button>}<Button asChild variant="outline"><Link to={`/workers/${id}`}>Open Worker</Link></Button></>}
       />
 
-      {items.length === 0 ? (
+      {detail && (
+        <>
+          <WhatItKnows id={id} detail={detail} onOpen={openSoFar} />
+          <SentinelSettings detail={detail} />
+          <LearningSoFar detail={detail} tab={soFar} onTab={setSoFar} />
+          <WhatItHasLearned detail={detail} onAll={() => openSoFar('knowledge')} />
+        </>
+      )}
+
+      {detail || deciding ? null : items.length === 0 ? (
         <EmptyState
           icon={BrainCircuit}
           title="This Worker hasn’t learned anything yet"

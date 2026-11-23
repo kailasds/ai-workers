@@ -1,7 +1,7 @@
+import { useNavigate } from 'react-router'
 import { useMemo, useState } from 'react'
 import { BookText, Briefcase, Building2, CircleCheck, CircleDashed, Globe2, Landmark, Languages, Layers, Plug, SearchX, Sigma, Tag } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { DetailSheet } from '@/components/platform/detail-sheet'
 import { Paged } from '@/components/platform/section-pager'
 import { IconTile, Panel } from '@/components/platform/panel'
 import { EmptyState } from '@/components/platform/states'
@@ -31,7 +31,7 @@ export function LanguagesTab({ domains }: { domains: DslDomain[] }) {
   const [area, setArea] = useState<string>(ALL)
   const [avail, setAvail] = useState<string>(ALL)
   const [q, setQ] = useState('')
-  const [open, setOpen] = useState<DslDomain | null>(null)
+  const navigate = useNavigate()
 
   const areas = useMemo(() => {
     const map = new Map<string, number>()
@@ -81,7 +81,7 @@ export function LanguagesTab({ domains }: { domains: DslDomain[] }) {
                 <LibraryRow
                   key={d.domain_id}
                   label={`Open ${d.name}`}
-                  onOpen={() => setOpen(d)}
+                  onOpen={() => navigate(`/knowledge/languages/${encodeURIComponent(d.domain_id)}`)}
                   icon={<IconTile icon={BookText} hue="blue" size="sm" />}
                   title={d.name}
                   aside={
@@ -96,8 +96,13 @@ export function LanguagesTab({ domains }: { domains: DslDomain[] }) {
         )}
       </Panel>
 
-      <DetailSheet open={open !== null} onClose={() => setOpen(null)} title={open?.name} description={open?.path.split(' > ').join(' › ')} width="2xl">
-        {open && (
+    </>
+  )
+}
+
+/** One item's detail, shown on its own page (`/knowledge/languages/:id`). */
+export function LanguageItem({ open }: { open: DslDomain }) {
+  return (
           <>
             <SheetHero
               icon={BookText}
@@ -132,8 +137,5 @@ export function LanguagesTab({ domains }: { domains: DslDomain[] }) {
             )}
             <DemoNote>Full rule graph isn’t available in this demo.</DemoNote>
           </>
-        )}
-      </DetailSheet>
-    </>
   )
 }
