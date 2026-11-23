@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { ChevronsUpDown, Compass, Hexagon, LogOut, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -133,23 +133,33 @@ function UserMenu({ onOpenCommand, onOpenGuide }: { onOpenCommand: () => void; o
   )
 }
 
-/** Home's own tabs, where the sidebar stays open. */
+/** Home's own tabs. */
 const HOME_PATHS = ['/workers', '/packaging', '/customer-delivery']
 
 /**
- * The sidebar opens on Home and folds to icons everywhere else, for more room. It is set once per
- * page change, so opening or closing it by hand holds until the next page.
+ * The sidebar starts open. The first time the reader leaves Home it folds to icons, once; after
+ * that it is never changed for them, so coming back to Home keeps it folded and a manual
+ * open or close always holds.
  */
-function useSidebarByPage(pathname: string) {
+function useCollapseOnceOffHome(pathname: string) {
   const { setOpen, isMobile } = useSidebar()
+  const done = useRef(false)
+  const setOpenRef = useRef(setOpen)
   useEffect(() => {
-    if (!isMobile) setOpen(HOME_PATHS.includes(pathname.replace(/\/$/, '') || '/'))
-  }, [pathname, isMobile, setOpen])
+    setOpenRef.current = setOpen
+  })
+  useEffect(() => {
+    if (done.current || isMobile) return
+    if (!HOME_PATHS.includes(pathname.replace(/\/$/, '') || '/')) {
+      done.current = true
+      setOpenRef.current(false)
+    }
+  }, [pathname, isMobile])
 }
 
 export function AppSidebar({ onOpenCommand, onOpenGuide }: { onOpenCommand: () => void; onOpenGuide: () => void }) {
   const { pathname } = useLocation()
-  useSidebarByPage(pathname)
+  useCollapseOnceOffHome(pathname)
   return (
     <Sidebar collapsible="icon" variant="inset" className="border-none">
       <SidebarHeader className="flex-row items-center justify-between gap-2 px-5 pt-6 pb-4 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-3 group-data-[collapsible=icon]:px-2">
