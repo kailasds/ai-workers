@@ -37,7 +37,7 @@ export interface SkillChangeRow {
   recorded_at: string
 }
 
-export type LearnedKind = 'fact' | 'technique' | 'pattern' | 'model_choice' | 'enterprise_context' | 'application_context'
+export type LearnedKind = 'fact' | 'technique' | 'pattern' | 'model_choice' | 'enterprise_context' | 'application_context' | 'experience' | 'skill_change'
 
 /** One learned item as the Worker's learning graph shows it, with its detail panel. */
 export interface LearnedItem {
@@ -79,6 +79,8 @@ export interface SkillPipeline {
 }
 
 export interface WorkerLearningDetail {
+  /** Built in the console from the Worker's learning items, not read from the summary: no lessons, context or Sentinel settings. */
+  derived?: boolean
   skill_pipeline?: SkillPipeline[]
   items: LearnedItem[]
   rules: { title: string; source: string }[]

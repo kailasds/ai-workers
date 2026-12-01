@@ -11,7 +11,9 @@ import {
   Columns3,
   FileText,
   GitFork,
+  GitPullRequestArrow,
   GraduationCap,
+  History,
   Layers,
   Hourglass,
   List,
@@ -51,9 +53,11 @@ const KIND: Record<LearnedKind, { label: string; plural: string; icon: LucideIco
   pattern: { label: 'Pattern', plural: 'Patterns', icon: Network, hue: 'teal', about: 'A way of working that kept succeeding' },
   enterprise_context: { label: 'Enterprise context', plural: 'Enterprise context', icon: Building2, hue: 'amber', about: 'What the company supplied about itself: its rules, terms and processes' },
   model_choice: { label: 'Model choice', plural: 'Model choices', icon: Route, hue: 'cyan', about: 'Which model handles which kind of step' },
+  experience: { label: 'Experience', plural: 'Experiences', icon: History, hue: 'cyan', about: 'What happened on one run, saved so later runs can draw on it' },
+  skill_change: { label: 'Skill change', plural: 'Skill changes', icon: GitPullRequestArrow, hue: 'amber', about: 'A change the Worker proposes to one of its Skills' },
   application_context: { label: 'Application context', plural: 'Application context', icon: BookOpen, hue: 'rose', about: 'What was supplied about one application, built on the Enterprise context' },
 }
-const KIND_ORDER: LearnedKind[] = ['fact', 'model_choice', 'technique', 'application_context', 'enterprise_context', 'pattern']
+const KIND_ORDER: LearnedKind[] = ['fact', 'experience', 'model_choice', 'technique', 'application_context', 'enterprise_context', 'pattern', 'skill_change']
 
 const STATE: Record<LearnedItem['state'], { label: string; tone: 'success' | 'neutral' | 'warning'; ring: string }> = {
   approved: { label: 'Approved', tone: 'success', ring: 'border-solid' },
@@ -349,14 +353,15 @@ export function LearningSoFar({ detail, tab, onTab }: { detail: WorkerLearningDe
   const items = useMemo(
     () => [
       { value: 'overview', label: 'Learned items', icon: Columns3, count: detail.items.length },
-      { value: 'lessons', label: 'Lessons', icon: GraduationCap, count: lessons },
+      ...(lessons > 0 || !detail.derived ? [{ value: 'lessons', label: 'Lessons', icon: GraduationCap, count: lessons }] : []),
       ...(skills > 0 ? [{ value: 'skills', label: 'Skills', icon: Wrench, count: skills }] : []),
-      { value: 'context', label: 'Context', icon: BookOpen },
+      // A Worker without a learning record has no context versions to show.
+      ...(detail.derived ? [] : [{ value: 'context', label: 'Context', icon: BookOpen }]),
     ],
-    [lessons, skills, detail.items.length],
+    [lessons, skills, detail.items.length, detail.derived],
   )
   // "knowledge" is kept for old callers: learned items now live in the overview.
-  const current = tab === 'knowledge' || (tab === 'skills' && skills === 0) ? 'overview' : tab
+  const current = tab === 'knowledge' || (tab === 'skills' && skills === 0) || (detail.derived && (tab === 'context' || (tab === 'lessons' && lessons === 0))) ? 'overview' : tab
   return (
     <section id="learning-so-far" aria-labelledby="so-far-title" className="scroll-mt-24 overflow-hidden rounded-xl border bg-card">
       <h2 id="so-far-title" className="flex items-center gap-3 border-b px-5 py-3.5 text-item">

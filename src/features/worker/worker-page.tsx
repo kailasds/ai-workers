@@ -211,7 +211,7 @@ export function WorkerPage() {
           onChange={setView}
           items={[
             { value: 'knowledge', label: 'What it knows', icon: Brain },
-            { value: 'learning', label: 'What it is learning', icon: Sprout, count: learning?.skill_pipeline?.length },
+            { value: 'learning', label: 'What it is learning', icon: Sprout, count: learning?.skill_pipeline?.length || undefined },
             { value: 'brain', label: 'How it learns', icon: RefreshCw },
           ]}
         />

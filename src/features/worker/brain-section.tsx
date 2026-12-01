@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import {
   ArrowRight,
@@ -38,14 +38,20 @@ import { cn } from '@/lib/utils'
 import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
 import { ItemSheet } from '../learning/learning-so-far'
 import { BrainMap, countStates } from '../learning/brain-map'
+import { detailFromItems } from '../learning/detail-from-items'
 import { MemoryRecordsCard } from './operations'
 
 type Tone = 'success' | 'warning' | 'danger' | 'info' | 'neutral'
 
-/** This Worker's learning record from the learning summary; null while loading or when it has none. */
+/**
+ * This Worker's learning: its record from the learning summary when there is one, otherwise built
+ * from its learning items. Null while loading, or when the Worker has learned nothing at all.
+ */
 export function useLearningDetail(id: string): WorkerLearningDetail | null {
   const summary = useResource('learning-summary', (signal) => getLearningSummary({ signal }))
-  return summary.data?.details[id] ?? null
+  const derived = useMemo(() => detailFromItems(id), [id])
+  if (!summary.data && !summary.error) return null
+  return summary.data?.details[id] ?? derived
 }
 
 // ── Skill pipeline ──────────────────────────────────────────────────────────
@@ -221,10 +227,10 @@ type LearnedTab = 'lessons' | 'knowledge' | 'models' | 'changes'
 
 /** Everything the Worker drew from its runs, one kind per tab, a status on every row. */
 function Learned({ detail }: { detail: WorkerLearningDetail }) {
-  const [tab, setTab] = useState<LearnedTab>('lessons')
+  const [picked, setTab] = useState<LearnedTab | null>(null)
   const [item, setItem] = useState<LearnedItem | null>(null)
   const lessons = groupLessons(detail.lessons)
-  const knowledge = detail.items.filter((i) => i.kind === 'fact' || i.kind === 'technique' || i.kind === 'pattern')
+  const knowledge = detail.items.filter((i) => i.kind === 'fact' || i.kind === 'technique' || i.kind === 'pattern' || i.kind === 'experience')
   const models = detail.items.filter((i) => i.kind === 'model_choice')
   const changeMap = new Map<string, { skill: string; section: string; change: string; runs: number; copies: number; at: string }>()
   for (const c of detail.skill_changes.rows) {
@@ -233,6 +239,14 @@ function Learned({ detail }: { detail: WorkerLearningDetail }) {
     changeMap.set(k, prev ? { ...prev, copies: prev.copies + 1 } : { skill: c.skill, section: c.section, change: c.change, runs: c.runs, copies: 1, at: c.recorded_at })
   }
   const changes = [...changeMap.values()]
+  // Only kinds this Worker has learned get a tab; the first one opens.
+  const tabs = [
+    { value: 'lessons', label: 'Lessons', icon: ListChecks, count: lessons.length },
+    { value: 'knowledge', label: 'Knowledge', icon: Layers, count: knowledge.length },
+    { value: 'models', label: 'Model choices', icon: Bot, count: models.length },
+    { value: 'changes', label: 'Skill changes', icon: GitPullRequestArrow, count: changes.length },
+  ].filter((t) => t.count > 0)
+  const tab: LearnedTab = picked && tabs.some((t) => t.value === picked) ? picked : ((tabs[0]?.value as LearnedTab | undefined) ?? 'knowledge')
 
   const itemRow = (icon: LucideIcon) => (i: LearnedItem) => {
     const Icon = icon
@@ -256,12 +270,7 @@ function Learned({ detail }: { detail: WorkerLearningDetail }) {
         variant="sub"
         value={tab}
         onChange={(v) => setTab(v as LearnedTab)}
-        items={[
-          { value: 'lessons', label: 'Lessons', icon: ListChecks, count: lessons.length },
-          { value: 'knowledge', label: 'Knowledge', icon: Layers, count: knowledge.length },
-          { value: 'models', label: 'Model choices', icon: Bot, count: models.length },
-          { value: 'changes', label: 'Skill changes', icon: GitPullRequestArrow, count: changes.length },
-        ]}
+        items={tabs}
       />
       {tab === 'lessons' && (
         <Rows
@@ -396,7 +405,7 @@ export function HowItLearnsView({ ws, detail }: { ws: WorkerWorkspace; detail: W
           <FactList>
             <Fact label="Memory engine">{w.brain.engine ? `${w.brain.engine} ${w.brain.composed_engine_version ?? ''}` : 'No memory engine'}</Fact>
             <Fact label="Durability">{ws.brain ? ws.brain.durability.detail : (DURABILITY[w.brain.durability] ?? w.brain.durability)}</Fact>
-            {detail && <Fact label="Agreeing runs needed">{detail.skill_changes.observations_needed}</Fact>}
+            {detail && detail.skill_changes.observations_needed > 0 && <Fact label="Agreeing runs needed">{detail.skill_changes.observations_needed}</Fact>}
             {sentinel.length > 0 && (
               <Fact label="Sentinel approval">
                 {reported.length === 0 ? (

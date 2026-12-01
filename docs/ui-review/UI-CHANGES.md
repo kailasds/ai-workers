@@ -250,6 +250,27 @@ Files: `learning/learning-so-far.tsx`; `learning/learning-canvas.tsx` deleted.
 Files: `learning/brain-map.tsx` (new), `worker/brain-section.tsx`, `learning/learning-so-far.tsx`,
 `learning/worker-learning-page.tsx` (scroll to the board), `index.css` (`.brain-flow`).
 
+### Every Worker gets the brain
+
+![](after/14b-learning-so-far-any-worker.png)
+
+Only one Worker has a record in the learning summary, but all 25 Workers that have run have learning
+items. `learning/detail-from-items.ts` turns those items into the same shape, so the brain map, the
+board and the Brain tab read the same way for every one of them.
+
+- States: agreed → Approved, proposed → Waiting for Sentinel, gathering and recorded → Gathering
+  evidence. Kinds: run experiences, facts, techniques and patterns; a proposed Skill change becomes
+  a Skill in progress (and raises the attention strip).
+- What the items do not carry stays out instead of showing zeros: no Lessons or Context tab, no
+  "Agreeing runs needed" row, and What it learned shows only the kinds the Worker has.
+- On the Learning page these Workers keep the banner (with Review Skill changes) and Evolution; the
+  stage tabs and item lists are replaced by the brain board.
+- Workers with no learning items at all keep the "Nothing learned yet" view.
+
+Files: `learning/detail-from-items.ts` (new), `learning/worker-learning-page.tsx`,
+`learning/learning-so-far.tsx` (Experience and Skill change kinds), `worker/brain-section.tsx`,
+`worker/worker-page.tsx`, `lib/api/learning.ts` (`derived`, new kinds).
+
 ## 8. Worker › Runtimes
 
 | Before | After |

@@ -1,24 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import { Archive, BrainCircuit, ChevronDown, Hourglass, RefreshCw } from 'lucide-react'
+import { BrainCircuit, Hourglass, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PageContainer } from '@/components/platform/page-container'
 import { PageHeader } from '@/components/platform/page-header'
 import { EmptyState } from '@/components/platform/states'
-import { Panel } from '@/components/platform/panel'
 import { SummaryBanner } from '@/components/platform/summary-banner'
 import { formatCount } from '@/lib/format'
 import { inPeriod, itemsOf, PERIODS, WORKER_BY_ID_SAFE, workerLabel } from './model'
 import { inStage, LIFECYCLE } from './journey'
 import { EvolutionPanel } from './growth'
-import { KindTabs, StageTabs, useStage } from './lifecycle'
-import { ItemList, PeriodSelect } from './ui'
+import { PeriodSelect } from './ui'
 import { pendingChanges, useReviews } from './reviews'
 import { usePeriod, withPeriod } from './nav'
 import { useResource } from '@/hooks/use-resource'
 import { getLearningSummary } from '@/lib/api/learning'
 import { SentinelSettings, WhatItKnows } from './worker-detail'
 import { LearningSoFar, WhatItHasLearned, type SoFarTab } from './learning-so-far'
+import { detailFromItems } from './detail-from-items'
 
 /**
  * One Worker's learning: the same lifecycle as the platform, scoped to this Worker and ending in
@@ -29,20 +28,21 @@ export function WorkerLearningPage() {
   const { id = '' } = useParams()
   const [period, setPeriod] = usePeriod()
   const worker = WORKER_BY_ID_SAFE(id)
-  const [showEarlier, setShowEarlier] = useState(false)
-  const { stage, kind, setStage, setKind } = useStage(null)
   const reviews = useReviews()
   const [soFar, setSoFar] = useState<SoFarTab>('overview')
   const openSoFar = (t: SoFarTab) => { setSoFar(t); document.getElementById('learning-so-far')?.scrollIntoView({ behavior: 'smooth' }) }
   const summary = useResource('learning-summary', (signal) => getLearningSummary({ signal }))
   const detail = summary.data?.details[id] ?? null
+  // Workers without a learning record still get the brain board, built from their learning items.
+  const derived = useMemo(() => detailFromItems(id), [id])
   // Wait for the summary before choosing a layout, so the page never flashes the other one.
   const deciding = !summary.data && !summary.error
+  const board = detail ?? (deciding ? null : derived)
   const { hash } = useLocation()
   // A link from the Worker's brain lands on the board, not the top of the page.
   useEffect(() => {
-    if (detail && hash === '#learning-so-far') document.getElementById('learning-so-far')?.scrollIntoView({ block: 'start' })
-  }, [detail, hash])
+    if (board && hash === '#learning-so-far') document.getElementById('learning-so-far')?.scrollIntoView({ block: 'start' })
+  }, [board, hash])
   const crumbs = [{ label: 'Learning', to: withPeriod('/learning', period) }, { label: worker ? workerLabel(id) : 'Worker not found' }]
 
   if (!worker) {
@@ -55,15 +55,11 @@ export function WorkerLearningPage() {
   }
 
   const items = itemsOf(id)
-  const scoped = stage ? inStage(items, stage) : items
-  const narrow = (list: typeof items) => (kind ? list.filter((i) => i.category === kind) : list)
   // A proposal nobody has reviewed counts as new whatever the period, and leads the list.
   const isNew = (i: (typeof items)[number]) => inPeriod(i, period) || (i.state === 'proposed' && !reviews[i.id])
   const lead = (list: typeof items) => [...list].sort((a, b) => Number(b.state === 'proposed' && !reviews[b.id]) - Number(a.state === 'proposed' && !reviews[a.id]))
   const pending = items.filter((i) => i.state === 'proposed' && !reviews[i.id])
-  const allFresh = lead(scoped.filter(isNew))
-  const fresh = narrow(allFresh)
-  const earlier = narrow(scoped.filter((i) => !isNew(i)))
+  const allFresh = lead(items.filter(isNew))
   const periodLabel = PERIODS.find((p) => p.value === period)!.label.toLowerCase()
 
   return (
@@ -108,25 +104,8 @@ export function WorkerLearningPage() {
             }
           />
 
-          <Panel id="new" flush>
-            <StageTabs items={items.filter(isNew)} value={stage} onChange={setStage} withAll pending={pending} />
-            {stage === 'knowledge' && <div className="border-b px-5 py-2.5"><KindTabs items={allFresh} stage={stage} kind={kind} onChange={setKind} /></div>}
-            <ItemList key={`${stage}|${kind}|${period}`} items={fresh} prefix="n" label="New learning" showWorker={false} from={{ label: workerLabel(id), to: withPeriod(`/learning/workers/${id}`, period) }} empty={<>Nothing new{stage || kind ? ' here' : ''} in the {periodLabel}.{period !== 'all' && <> <button type="button" className="text-primary-strong underline-offset-4 hover:underline" onClick={() => setPeriod('all')}>Show all learning</button></>}</>} />
-          </Panel>
-
-          {earlier.length > 0 && (
-            <Panel
-              id="earlier"
-              title="Previously recorded"
-              icon={Archive}
-              hue="blue"
-              count={earlier.length}
-              flush
-              aside={<Button variant="ghost" size="sm" onClick={() => setShowEarlier((v) => !v)} aria-expanded={showEarlier} aria-controls="earlier-list">{showEarlier ? 'Hide' : 'Show'}<ChevronDown className={showEarlier ? 'rotate-180' : undefined} aria-hidden="true" /></Button>}
-            >
-              {showEarlier && <div id="earlier-list"><ItemList key={`${stage}|${kind}|${period}`} items={earlier} prefix="e" label="Previously recorded learning" showWorker={false} from={{ label: workerLabel(id), to: withPeriod(`/learning/workers/${id}`, period) }} empty="Nothing earlier." /></div>}
-            </Panel>
-          )}
+          {/* The same brain board as Workers with a learning record, built from its learning items. */}
+          {derived && <LearningSoFar detail={derived} tab={soFar} onTab={setSoFar} />}
 
           <EvolutionPanel workerId={id} />
         </>
