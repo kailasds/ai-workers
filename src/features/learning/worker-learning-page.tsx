@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router'
 import { Archive, BrainCircuit, ChevronDown, Hourglass, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PageContainer } from '@/components/platform/page-container'
@@ -38,6 +38,11 @@ export function WorkerLearningPage() {
   const detail = summary.data?.details[id] ?? null
   // Wait for the summary before choosing a layout, so the page never flashes the other one.
   const deciding = !summary.data && !summary.error
+  const { hash } = useLocation()
+  // A link from the Worker's brain lands on the board, not the top of the page.
+  useEffect(() => {
+    if (detail && hash === '#learning-so-far') document.getElementById('learning-so-far')?.scrollIntoView({ block: 'start' })
+  }, [detail, hash])
   const crumbs = [{ label: 'Learning', to: withPeriod('/learning', period) }, { label: worker ? workerLabel(id) : 'Worker not found' }]
 
   if (!worker) {

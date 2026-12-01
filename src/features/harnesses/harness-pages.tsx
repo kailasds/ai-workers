@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
-import { BadgeCheck, BookOpen, Cable, ChevronDown, ChevronRight, CircleCheck, CircleMinus, CircleX, FileSearch, Hammer, ListChecks, Search, Send, ShieldCheck } from 'lucide-react'
+import { BadgeCheck, BookOpen, Boxes, Cable, ChevronDown, ChevronRight, CircleCheck, CircleMinus, CircleX, FileSearch, Hammer, ListChecks, Search, Send, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from '@/components/ui/skeleton'
@@ -11,6 +11,7 @@ import { PageContainer } from '@/components/platform/page-container'
 import { PageHeader } from '@/components/platform/page-header'
 import { Pager } from '@/components/platform/pager'
 import { SectionNav } from '@/components/platform/section-nav'
+import { TabBar } from '@/components/platform/tab-bar'
 import { EmptyState, ErrorState, LoadingRegion } from '@/components/platform/states'
 import { StatusBadge } from '@/components/platform/status-badge'
 import { formatDay } from '@/lib/format'
@@ -24,10 +25,10 @@ import { ListPager, useListPage } from '@/components/platform/list-pager'
 import { ROW_PAGE } from '@/lib/list-sizes'
 
 const VIEWS = [
-  { value: 'catalogue', label: 'Catalogue', to: '/harnesses' },
-  { value: 'certify', label: 'Certification guide', to: '/harnesses/certify' },
-  { value: 'conformance', label: 'Conformance', to: '/harnesses/conformance' },
-  { value: 'sdk', label: 'SDK reference', to: '/harnesses/sdk/overview' },
+  { value: 'catalogue', label: 'Catalogue', to: '/harnesses', icon: Boxes },
+  { value: 'certify', label: 'Certification guide', to: '/harnesses/certify', icon: BadgeCheck },
+  { value: 'conformance', label: 'Conformance', to: '/harnesses/conformance', icon: ListChecks },
+  { value: 'sdk', label: 'SDK reference', to: '/harnesses/sdk/overview', icon: BookOpen },
 ]
 
 // Harnesses is its own main menu: one header, its sections as pills; a detail page adds a breadcrumb.
@@ -36,7 +37,8 @@ function Layout({ view, children, title = 'Harnesses', crumbs }: { view: string;
   return (
     <PageContainer>
       <PageHeader crumbs={crumbs} title={title} />
-      {view && <SectionNav variant="pills" value={view} onChange={(v) => navigate(VIEWS.find((x) => x.value === v)!.to)} items={VIEWS} />}
+      {/* Page areas read as tabs (the shared TabBar), not a segmented pill control. */}
+      {view && <TabBar label="Harnesses" value={view} onChange={(v) => navigate(VIEWS.find((x) => x.value === v)!.to)} items={VIEWS} />}
       {children}
     </PageContainer>
   )
@@ -350,7 +352,7 @@ export function SdkPage() {
         <nav aria-label="SDK reference" className="hidden flex-col gap-4 md:flex">
           {data.groups.map((g) => (
             <div key={g}>
-              <p className="text-overline text-muted-foreground uppercase">{g}</p>
+              <p className="text-overline text-muted-foreground">{g}</p>
               <ul className="mt-1">
                 {pages.filter((p) => p.group === g).map((p) => (
                   <li key={p.key}><Link to={`/harnesses/sdk/${p.key}`} aria-current={p.key === page ? 'page' : undefined} className={p.key === page ? 'block rounded-md bg-accent px-2 py-1.5 text-body font-medium' : 'block rounded-md px-2 py-1.5 text-body text-muted-foreground hover:bg-muted/60 hover:text-foreground'}>{p.title}</Link></li>

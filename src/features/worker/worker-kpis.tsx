@@ -13,7 +13,8 @@ function Kpi({ icon: Icon, hue, label, value, caption }: { icon: LucideIcon; hue
       </dt>
       <dd>
         <span className="block text-stat tabular-nums">{value}</span>
-        {caption && <span className="mt-0.5 block truncate text-meta text-muted-foreground">{caption}</span>}
+        {/* Every card keeps the caption line so the row lines up, even when a card has no caption. */}
+        <span className="mt-0.5 block truncate text-meta text-muted-foreground">{caption ?? ' '}</span>
       </dd>
     </div>
   )
@@ -33,12 +34,12 @@ export function WorkerKpis({ ws, ops = null }: { ws: WorkerWorkspace; ops?: Work
   const dash = <span className="text-muted-foreground">–</span>
   return (
     <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-      <Kpi icon={Activity} hue="cyan" label="Runs" value={formatCount(runs)} caption={m?.last_run_at ? 'Completed so far' : 'No runs yet'} />
+      <Kpi icon={Activity} hue="cyan" label="Completed runs" value={runs === 0 ? dash : formatCount(runs)} caption={runs === 0 ? 'No runs yet' : ws.runs.length > runs ? `of ${formatCount(ws.runs.length)} started` : undefined} />
       <Kpi icon={ClipboardCheck} hue="teal" label="DoD met" value={met === null || runs === 0 ? dash : ops ? formatCount(met) : formatPercent(met / runs)} caption={met === null ? 'Not reported' : `${formatCount(met)} of ${formatCount(runs)} runs`} />
       <Kpi icon={BrainCircuit} hue="violet" label="Memory" value={formatCount(w.learning.memories)} caption={ops ? `${formatCount(ops.kpis.learning_items)} learning items · ${formatCount(ops.kpis.approved)} approved` : w.learning.contradictions > 0 ? `${w.learning.contradictions} contradictions` : 'Saved from runs'} />
       <Kpi icon={Server} hue="blue" label="Runtimes" value={formatCount(live.length)} caption={`${formatCount(running)} running`} />
       <Kpi icon={GitBranch} hue="amber" label="Versions" value={formatCount(ops ? w.revision : ws.versions.length)} caption={ops ? `${formatCount(ops.kpis.packaged_versions)} packaged` : `${formatCount(delivered)} delivered`} />
-      <Kpi icon={Building2} hue="rose" label="Customers" value={formatCount(customers)} caption={customers === 0 ? 'None yet' : 'With a version'} />
+      <Kpi icon={Building2} hue="rose" label="Customers" value={formatCount(customers)} caption={customers > 0 && delivered > 0 ? `${formatCount(delivered)} ${delivered === 1 ? 'version' : 'versions'} delivered` : undefined} />
     </dl>
   )
 }

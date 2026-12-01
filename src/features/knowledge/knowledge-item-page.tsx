@@ -6,6 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { PageContainer } from '@/components/platform/page-container'
 import { PageHeader } from '@/components/platform/page-header'
 import { EmptyState, ErrorState, LoadingRegion } from '@/components/platform/states'
+import { StatusBadge } from '@/components/platform/status-badge'
 import { useResource } from '@/hooks/use-resource'
 import { getDodRubrics, getDslDomains, getEvaluations, getSkillLibrary } from '@/lib/api/catalog'
 import { DodItem } from './dod-tab'
@@ -21,7 +22,9 @@ const TAB_LABEL: Record<string, string> = { skills: 'Skills', languages: 'DSL', 
 
 interface Resolved {
   title: string
-  meta?: string
+  meta?: React.ReactNode
+  /** The item lays out its own columns at the page width (no centred card). */
+  wide?: boolean
   body: React.ReactNode
   actions?: React.ReactNode
 }
@@ -32,7 +35,14 @@ async function resolve(view: string, id: string, signal: AbortSignal): Promise<R
     return s
       ? {
           title: s.title,
-          meta: human(s.category),
+          // The category is in the Details panel; under the title goes the one state worth seeing.
+          meta: (
+            <span className="flex flex-wrap items-center gap-2">
+              <StatusBadge tone={['live', 'active', 'published'].includes(s.status.toLowerCase()) ? 'success' : 'neutral'}>v{s.version} · {human(s.status)}</StatusBadge>
+              {s.assigned_agent_keys.length === 0 && <StatusBadge tone="warning">Not yet loadable</StatusBadge>}
+            </span>
+          ),
+          wide: true,
           body: <SkillDetail skill={s} />,
           actions: <Button asChild variant="outline"><Link to={`/knowledge/capture?revise=${s.name}`}><PencilLine aria-hidden="true" />Revise this Skill</Link></Button>,
         }
@@ -69,7 +79,7 @@ export function KnowledgeItemPage() {
       ) : !data ? (
         <EmptyState icon={FileSearch} title="Nothing in the library has this id" action={<Button asChild variant="outline"><Link to={`/knowledge/${view}`}>Back to {TAB_LABEL[view] ?? 'the library'}</Link></Button>} />
       ) : (
-        <Card className="mx-auto w-full max-w-4xl gap-6 p-6">{data.body}</Card>
+        data.wide ? data.body : <Card className="mx-auto w-full max-w-4xl gap-6 p-6">{data.body}</Card>
       )}
     </PageContainer>
   )

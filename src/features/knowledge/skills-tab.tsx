@@ -1,74 +1,93 @@
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router'
-import { ArrowRightLeft, Bot, Brain, ClipboardCheck, Code2, FileCheck2, FolderTree, GitBranch, KeyRound, Layers, SearchX, ShieldCheck, Tags, TriangleAlert, UserRound, Wrench } from 'lucide-react'
+import { Link, useNavigate } from 'react-router'
+import { ArrowRightLeft, Bot, Brain, ClipboardCheck, Code2, FileCheck2, FileText, FolderTree, GitBranch, Info, KeyRound, Layers, SearchX, ShieldCheck, Tags, TriangleAlert, UserRound, Wrench, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Paged } from '@/components/platform/section-pager'
 import { IconTile, Panel } from '@/components/platform/panel'
+import { CopyValue } from '@/components/platform/copy-value'
+import { Markdown } from '@/components/platform/markdown'
 import { EmptyState } from '@/components/platform/states'
+import { ROW_PAGE } from '@/lib/list-sizes'
 import { StatusBadge } from '@/components/platform/status-badge'
 import { TabBar } from '@/components/platform/tab-bar'
 import type { KnowledgeSkill, SkillLibrary } from '@/lib/types/catalog'
-import { ALL, DemoNote, FactGrid, FiltersButton, human, LIBRARY_PAGE, LibraryRow, Mono, SearchBox, SheetHero, SheetSection } from './list-parts'
+import { ALL, FiltersButton, human, LIBRARY_PAGE, LibraryRow, Mono, SearchBox } from './list-parts'
 
 const GROUP_ICON: Record<string, typeof Brain> = { engineering: Code2, security: ShieldCheck, compliance: ClipboardCheck, domain: FolderTree }
 const isDod = (s: KnowledgeSkill) => s.skill_type === 'definition_of_done'
 const workers = (n: number) => (n === 0 ? 'No Workers' : `${n} ${n === 1 ? 'Worker' : 'Workers'}`)
 
+/**
+ * A Skill on its own page, in two columns. The main column is what the Skill says: its
+ * description, then its files (SKILL.md first) rendered as text, full height, no inner scroll box.
+ * The side panel holds the facts as one list, then tags, the key and the EVALs that check it.
+ * Replaces six bordered one-fact tiles and stacked sections with large gaps.
+ */
 export function SkillDetail({ skill }: { skill: KnowledgeSkill }) {
   const loadable = skill.assigned_agent_keys.length > 0
+  const agents = skill.assigned_agent_keys.length
+  const files = [...(skill.package ?? [])].sort((a, b) => Number(b.path.endsWith('SKILL.md')) - Number(a.path.endsWith('SKILL.md')))
+  const converts = skill.source_technology || skill.target_technology ? `${skill.source_technology ?? 'Any source'} → ${skill.target_technology ?? 'Any target'}` : null
+  const facts: { icon: LucideIcon; label: string; value: React.ReactNode }[] = [
+    { icon: Layers, label: 'Kind', value: isDod(skill) ? 'Definition of Done' : 'Capability' },
+    { icon: FolderTree, label: 'Category', value: human(skill.category) },
+    { icon: UserRound, label: 'Carried by', value: skill.worker_count > 0 ? <Link to={`/workers?q=${encodeURIComponent(skill.title)}`} className="text-primary-strong underline-offset-4 hover:underline">{workers(skill.worker_count)}</Link> : 'No Workers' },
+    { icon: Bot, label: 'Loadable by', value: loadable ? `${agents} ${agents === 1 ? 'Agent' : 'Agents'}` : 'Not loadable yet' },
+    { icon: GitBranch, label: 'Provenance', value: skill.license && skill.license.toLowerCase().startsWith(skill.provenance.toLowerCase()) ? skill.license : [skill.provenance === 'internal' ? 'Internal' : 'External', skill.license].filter(Boolean).join(' · ') },
+    ...(converts ? [{ icon: ArrowRightLeft, label: 'Converts', value: converts }] : []),
+  ]
   return (
-    <>
-      <SheetHero
-        icon={isDod(skill) ? ClipboardCheck : Brain}
-        hue={isDod(skill) ? 'amber' : 'violet'}
-        text={skill.description}
-        badges={
-          <>
-            <StatusBadge tone={['live', 'active', 'published'].includes(skill.status.toLowerCase()) ? 'success' : 'neutral'}>v{skill.version} · {human(skill.status)}</StatusBadge>
-            {!loadable && <StatusBadge tone="warning">Not yet loadable</StatusBadge>}
-          </>
-        }
-      />
-      <FactGrid
-        facts={[
-          { icon: Layers, label: 'Kind', value: isDod(skill) ? 'Definition of Done' : 'Capability' },
-          { icon: FolderTree, label: 'Category', value: human(skill.category) },
-          { icon: UserRound, label: 'Carried by', value: workers(skill.worker_count) },
-          { icon: Bot, label: 'Loadable by', value: loadable ? `${skill.assigned_agent_keys.length} Agents` : 'Not loadable yet' },
-          { icon: GitBranch, label: 'Provenance', value: [skill.provenance === 'internal' ? 'Internal' : 'External', skill.license].filter((x, i, a) => x && a.indexOf(x) === i).join(' · ') },
-          ...(skill.source_technology || skill.target_technology ? [{ icon: ArrowRightLeft, label: 'Converts', value: `${skill.source_technology ?? '?'} → ${skill.target_technology ?? '?'}` }] : []),
-        ]}
-      />
-      {skill.tags.length > 0 && (
-        <SheetSection icon={Tags} title="Tags">
-          <div className="flex flex-wrap gap-2">{skill.tags.map((t) => <span key={t} className="rounded-full bg-chip-neutral px-2.5 py-0.5 text-meta">{t}</span>)}</div>
-        </SheetSection>
-      )}
-      {skill.recommended_evaluation_ids.length > 0 && (
-        <SheetSection icon={FileCheck2} title="Checked by EVALs">
-          <ul className="divide-y rounded-block border">
-            {skill.recommended_evaluation_ids.slice(0, 5).map((id) => (
-              <li key={id} className="flex items-center gap-3 px-4 py-2.5"><FileCheck2 className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" /><Mono>{id}</Mono></li>
+    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="flex min-w-0 flex-col gap-5">
+        <section aria-label="About this Skill" className="flex items-start gap-4 rounded-xl border bg-card p-5">
+          <IconTile icon={isDod(skill) ? ClipboardCheck : Brain} hue={isDod(skill) ? 'amber' : 'violet'} />
+          <p className="min-w-0 flex-1 self-center text-body text-pretty">{skill.description}</p>
+        </section>
+        {files.length > 0 ? (
+          files.map((f) => (
+            <Panel key={f.path} id={`file-${f.path}`} title={f.path} icon={FileText} hue="blue" aside={<span className="text-meta text-muted-foreground">{human(f.role)} · {f.format}</span>}>
+              {f.format.toLowerCase().includes('markdown') || f.path.endsWith('.md') ? <Markdown source={f.content} /> : <pre className="overflow-x-auto font-mono text-meta whitespace-pre-wrap">{f.content}</pre>}
+            </Panel>
+          ))
+        ) : (
+          <EmptyState icon={FileText} title="No files sent for this Skill" description="The library did not include its files." />
+        )}
+      </div>
+
+      <aside className="flex flex-col gap-5 xl:sticky xl:top-6">
+        <Panel id="skill-facts" title="Details" icon={Info} hue="blue">
+          <dl className="flex flex-col gap-3.5">
+            {facts.map((f) => (
+              <div key={f.label} className="flex items-center gap-3">
+                <f.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <dt className="w-24 shrink-0 text-meta text-muted-foreground">{f.label}</dt>
+                <dd className="min-w-0 flex-1 text-body break-words">{f.value}</dd>
+              </div>
             ))}
-          </ul>
-        </SheetSection>
-      )}
-      <SheetSection icon={KeyRound} title="Key">
-        <Mono>{skill.name}</Mono>
-      </SheetSection>
-      {skill.package?.length ? (
-        <SheetSection icon={FileCheck2} title={`Package · ${skill.package.length}`}>
-          {skill.package.map((f) => (
-            <figure key={f.path} className="overflow-hidden rounded-block border">
-              <figcaption className="border-b bg-muted/50 px-3 py-2 text-meta"><span className="font-medium">{f.path}</span> · {f.role} · {f.format}</figcaption>
-              <pre className="max-h-96 overflow-auto p-3 font-mono text-meta whitespace-pre-wrap">{f.content}</pre>
-            </figure>
-          ))}
-        </SheetSection>
-      ) : (
-        <DemoNote>Full Skill content isn’t available in this demo.</DemoNote>
-      )}
-    </>
+            <div className="flex items-center gap-3 border-t pt-3.5">
+              <KeyRound className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <dt className="w-24 shrink-0 text-meta text-muted-foreground">Key</dt>
+              <dd className="min-w-0 flex-1"><CopyValue value={skill.name} label="Skill key" /></dd>
+            </div>
+          </dl>
+          {skill.tags.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-1.5 border-t pt-4">
+              <Tags className="mr-1 size-4 self-center text-muted-foreground" aria-label="Tags" />
+              {skill.tags.map((t) => <span key={t} className="rounded-full bg-chip-neutral px-2.5 py-0.5 text-meta">{t}</span>)}
+            </div>
+          )}
+        </Panel>
+        {skill.recommended_evaluation_ids.length > 0 && (
+          <Panel id="skill-evals" title="Checked by EVALs" icon={FileCheck2} hue="amber" count={skill.recommended_evaluation_ids.length} flush>
+            <ul className="divide-y">
+              {skill.recommended_evaluation_ids.slice(0, ROW_PAGE).map((id) => (
+                <li key={id} className="flex items-center gap-3 px-5 py-3"><FileCheck2 className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" /><Mono>{id}</Mono></li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+      </aside>
+    </div>
   )
 }
 

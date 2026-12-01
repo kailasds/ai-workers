@@ -18,6 +18,35 @@ export const WORKER_VIEWS: { value: WorkerView; label: string }[] = [
 
 const DEFAULT_VIEW: WorkerView = 'package'
 
+/**
+ * The six tabs a person sees. The ten views above stay addressable (old links work), but each now
+ * lives inside one section: Brain holds what it knows, what it learned and its memory; Runs holds
+ * meetings; Versions and customers holds deliveries.
+ */
+export type WorkerSection = 'package' | 'runs' | 'brain' | 'sentinel' | 'runtimes' | 'versions'
+
+export const WORKER_SECTIONS: { value: WorkerSection; label: string; view: WorkerView }[] = [
+  { value: 'package', label: 'Overview', view: 'package' },
+  { value: 'runs', label: 'Runs', view: 'runs' },
+  { value: 'brain', label: 'Brain', view: 'knowledge' },
+  { value: 'sentinel', label: 'Sentinel', view: 'sentinel' },
+  { value: 'runtimes', label: 'Runtimes', view: 'runtimes' },
+  { value: 'versions', label: 'Versions and customers', view: 'versions' },
+]
+
+export const SECTION_OF: Record<WorkerView, WorkerSection> = {
+  package: 'package',
+  runs: 'runs',
+  meetings: 'runs',
+  brain: 'brain',
+  knowledge: 'brain',
+  learning: 'brain',
+  sentinel: 'sentinel',
+  runtimes: 'runtimes',
+  versions: 'versions',
+  delivery: 'versions',
+}
+
 // Older links keep working: the legacy view keys fold into the current sections.
 const LEGACY: Record<string, WorkerView> = {
   overview: 'package',

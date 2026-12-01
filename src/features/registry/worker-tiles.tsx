@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { Link } from 'react-router'
 import { contextHue, contextIcon, HUE, Tag, workerTypeMeta } from '@/components/platform/hue'
-import { UserRound, type LucideIcon } from 'lucide-react'
+import { CirclePlay, UserRound, type LucideIcon } from 'lucide-react'
 import { PRESENCE, runtimeStatus, RuntimeStatusDot } from '@/components/platform/runtime-status'
 import { useDemo } from '@/features/sentinel/demo/store'
 import { contextOf, identityOfContext } from '@/features/compose/compose-model'
@@ -88,13 +88,21 @@ export function WorkerCard({ worker, isNew, from }: { worker: PortfolioWorker; i
 
       <p className="line-clamp-2 border-t pt-4 text-meta text-muted-foreground" title={worker.outcome}>{worker.outcome}</p>
 
-      <dl className="mt-auto grid grid-cols-3 gap-2">
-        <Figure label="Runs">{formatCount(o.runs)}</Figure>
-        <Figure label="Memory">{formatCount(worker.learning.memories)}</Figure>
-        <Figure label="Outcome">
-          <span className={ran ? VERDICT_TEXT[o.verdict!] : 'text-muted-foreground'}>{ran ? VERDICT_SHORT[o.verdict!] : 'None'}</span>
-        </Figure>
-      </dl>
+      {o.runs > 0 ? (
+        <dl className="mt-auto grid grid-cols-3 gap-2">
+          <Figure label="Runs">{formatCount(o.runs)}</Figure>
+          <Figure label="Memory">{formatCount(worker.learning.memories)}</Figure>
+          <Figure label="Last outcome">
+            <span className={ran ? VERDICT_TEXT[o.verdict!] : 'text-muted-foreground'}>{ran ? VERDICT_SHORT[o.verdict!] : 'Pending'}</span>
+          </Figure>
+        </dl>
+      ) : (
+        // A Worker that never ran has nothing to measure: one line, not three zero tiles.
+        <p className="mt-auto flex items-center justify-center gap-2 rounded-block bg-muted px-3 py-[1.375rem] text-meta text-muted-foreground group-hover:bg-card">
+          <CirclePlay className="size-4" aria-hidden="true" />
+          No runs yet
+        </p>
+      )}
     </Link>
   )
 }

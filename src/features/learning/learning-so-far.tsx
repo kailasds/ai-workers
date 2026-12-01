@@ -1,17 +1,20 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Fragment, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import {
+  ArrowLeft,
   ArrowUpRight,
   BookOpen,
   Building2,
   ChevronRight,
+  CircleCheck,
   CircleDashed,
+  Columns3,
   FileText,
   GitFork,
   GraduationCap,
   Layers,
-  LayoutGrid,
-  ListChecks,
+  Hourglass,
+  List,
   Network,
   Route,
   Scale,
@@ -20,18 +23,14 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
-import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { CopyValue } from '@/components/platform/copy-value'
 import { DetailSheet } from '@/components/platform/detail-sheet'
-import { HUE, type Hue } from '@/components/platform/hue'
+import { HUE, HueTile, type Hue } from '@/components/platform/hue'
 import { InfoTip } from '@/components/platform/info-tip'
 import { ListPager, useListPage } from '@/components/platform/list-pager'
-import { Pager } from '@/components/platform/pager'
 import { ROW_PAGE } from '@/lib/list-sizes'
 import { Panel } from '@/components/platform/panel'
 import { EmptyState } from '@/components/platform/states'
@@ -41,10 +40,10 @@ import { formatCount, formatDay } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { LearnedItem, LearnedKind, WorkerLearningDetail } from '@/lib/api/learning'
 import { LessonsPanel } from './worker-detail'
-import { LearningCanvas } from './learning-canvas'
+import { BrainMap, countStates } from './brain-map'
 
-// "Learning so far" for one Worker: every learned item on a graph (or side by side), with the
-// detail panel the console opens for each; then lessons, Skills, knowledge and context.
+// "Learning so far" for one Worker: every learned item on a board by state (or a list), with the
+// detail panel the console opens for each; then lessons, Skills in use and context.
 
 const KIND: Record<LearnedKind, { label: string; plural: string; icon: LucideIcon; hue: Hue; about: string }> = {
   fact: { label: 'Fact', plural: 'Facts', icon: FileText, hue: 'blue', about: 'Something true about the domain, used on every run' },
@@ -65,7 +64,7 @@ const STATE: Record<LearnedItem['state'], { label: string; tone: 'success' | 'ne
 const runs = (i: LearnedItem) => (i.source_runs === null ? 'Supplied' : `${i.source_runs} source ${i.source_runs === 1 ? 'run' : 'runs'}`)
 
 /** The detail panel for one learned item. */
-function ItemSheet({ item, onClose }: { item: LearnedItem | null; onClose: () => void }) {
+export function ItemSheet({ item, onClose }: { item: LearnedItem | null; onClose: () => void }) {
   return (
     <DetailSheet mode="panel" open={item !== null} onClose={onClose} title={item?.title ?? ''} description={item ? KIND[item.kind].label : undefined}>
       {item && (
@@ -112,164 +111,162 @@ function ItemSheet({ item, onClose }: { item: LearnedItem | null; onClose: () =>
 
 
 
-/** One kind in the side-by-side view, seven items a page. */
-function KindColumn({ kind, items, onOpen }: { kind: LearnedKind; items: LearnedItem[]; onOpen: (i: LearnedItem) => void }) {
-  const pg = useListPage(items, ROW_PAGE)
+/**
+ * The journey a learned item takes, laid out like the brain map: what it knows (approved, the left
+ * brain) on the left, what it is still learning (the right brain) on the right, so learning moves
+ * right to left. The columns are the states, so no state filter is needed.
+ */
+const COLUMNS: { state: LearnedItem['state']; label: string; icon: LucideIcon; side: 'Left brain' | 'Right brain'; about: string }[] = [
+  { state: 'approved', label: 'Approved', icon: CircleCheck, side: 'Left brain', about: 'Sentinel approved it, and the Worker uses it in its runs.' },
+  { state: 'waiting', label: 'Waiting for Sentinel', icon: Hourglass, side: 'Right brain', about: 'Confirmed by enough runs. Sentinel decides whether the Worker may use it.' },
+  { state: 'gathering', label: 'Gathering evidence', icon: CircleDashed, side: 'Right brain', about: 'Seen in runs, but not yet confirmed by enough certified runs. It does not change how the Worker runs.' },
+]
+
+/** Items with the same kind, state and title read as one card with a count, not N identical cards. */
+interface Card { key: string; kind: LearnedKind; title: string; items: LearnedItem[]; runs: number | null; latest: string }
+
+function groupCards(items: LearnedItem[]): Card[] {
+  const by = new Map<string, LearnedItem[]>()
+  for (const i of items) {
+    const k = `${i.kind}|${i.state}|${i.title}`
+    by.set(k, [...(by.get(k) ?? []), i])
+  }
+  return [...by.entries()]
+    .map(([key, list]) => {
+      const sorted = [...list].sort((a, b) => b.latest.localeCompare(a.latest))
+      const counted = list.filter((i) => i.source_runs !== null)
+      return { key, kind: list[0].kind, title: list[0].title, items: sorted, runs: counted.length ? counted.reduce((n, i) => n + (i.source_runs ?? 0), 0) : null, latest: sorted[0].latest }
+    })
+    .sort((a, b) => b.items.length - a.items.length || b.latest.localeCompare(a.latest))
+}
+
+const cardRuns = (c: Card) => (c.runs === null ? 'Supplied' : `${formatCount(c.runs)} source ${c.runs === 1 ? 'run' : 'runs'}`)
+
+function Column({ col, items, focused, onOpen }: { col: (typeof COLUMNS)[number]; items: LearnedItem[]; focused: boolean; onOpen: (i: LearnedItem) => void }) {
+  const cards = groupCards(items)
+  const pg = useListPage(cards, ROW_PAGE)
   return (
-    <section className="flex flex-col gap-1 overflow-hidden rounded-xl bg-muted/40 p-3">
-      <h3 className="flex items-center gap-2 px-1 text-item">{KIND[kind].plural}<span className="rounded-full bg-chip-neutral px-2 text-meta tabular-nums">{items.length}</span></h3>
-      {pg.visible.map((i) => (
-        <button key={i.id} type="button" onClick={() => onOpen(i)} className="flex items-center gap-2 rounded-block bg-card px-3 py-2 text-left text-meta outline-none hover:bg-primary-soft/50 focus-visible:ring-2 focus-visible:ring-ring">
-          <span className={cn('size-2.5 shrink-0 rounded-full border-2 border-foreground/60', STATE[i.state].ring)} />
-          <span className="min-w-0 flex-1 truncate" title={i.title}>{i.title}</span>
-          <span className="shrink-0 text-muted-foreground">{runs(i)}</span>
-        </button>
-      ))}
-      <ListPager p={pg} label={KIND[kind].plural} className="-mx-3 -mb-3 mt-1 bg-card px-3" />
+    <section id={`column-${col.state}`} aria-label={col.label} className={cn('flex min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-muted/30 transition-shadow', focused && 'border-primary ring-2 ring-primary/25')}>
+      <h3 className="flex items-center gap-2 border-b bg-card px-4 py-3 text-item">
+        <col.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        {col.label}
+        <span className="rounded-full bg-chip-neutral px-2 text-meta tabular-nums">{formatCount(items.length)}</span>
+        <span className="ml-auto flex items-center gap-1.5">
+          <span className="hidden text-meta text-muted-foreground xl:inline">{col.side}</span>
+          <InfoTip label={`About ${col.label}`}>{col.about}</InfoTip>
+        </span>
+      </h3>
+      {cards.length === 0 ? (
+        <p className="flex items-center gap-2 px-4 py-4 text-meta text-muted-foreground"><col.icon className="size-4" aria-hidden="true" />Nothing here</p>
+      ) : (
+        <ul className="flex flex-1 flex-col gap-2 p-3">
+          {pg.visible.map((c) => (
+            <li key={c.key}>
+              <button type="button" onClick={() => onOpen(c.items[0])} className="flex w-full items-center gap-3 rounded-block border bg-card px-3 py-2.5 text-left outline-none hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-ring">
+                <HueTile hue={KIND[c.kind].hue} icon={KIND[c.kind].icon} size="sm" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-body" title={c.title}>{c.title}</span>
+                  <span className="block truncate text-meta text-muted-foreground">{KIND[c.kind].label} · {cardRuns(c)}</span>
+                </span>
+                {c.items.length > 1 && <span title={`${c.items.length} items with this title`} className="shrink-0 rounded-full bg-chip-neutral px-2 text-meta tabular-nums">×{c.items.length}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <ListPager p={pg} label={col.label} className="border-t bg-card px-3" />
     </section>
   )
 }
 
-function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i: LearnedItem) => void }) {
-  const [layout, setLayout] = useState<'graph' | 'side'>('graph')
-  const [state, setState] = useState<'all' | LearnedItem['state']>('all')
-  const [kinds, setKinds] = useState<Set<LearnedKind>>(new Set())
-  const [q, setQ] = useState('')
-  const all = detail.items
-  const term = q.trim().toLowerCase()
-  const matches = (i: LearnedItem) => (state === 'all' || i.state === state) && (kinds.size === 0 || kinds.has(i.kind)) && (!term || i.title.toLowerCase().includes(term))
-  const rows = all.filter(matches)
-  const byState = all.filter((i) => state === 'all' || i.state === state)
-  const count = (s: LearnedItem['state']) => all.filter((i) => i.state === s).length
-  const toggle = (k: LearnedKind) => setKinds((ks) => { const n = new Set(ks); if (n.has(k)) n.delete(k); else n.add(k); return n })
-
+/** The same items as rows, seven a page, newest first. */
+function ItemRows({ rows, onOpen }: { rows: LearnedItem[]; onOpen: (i: LearnedItem) => void }) {
+  const sorted = [...rows].sort((a, b) => b.latest.localeCompare(a.latest))
+  const pg = useListPage(sorted, ROW_PAGE)
   return (
-    <div className="flex flex-col">
-      <div className="flex items-center gap-2 border-b bg-muted/60 pr-4">
-        <TabBar
-          variant="sub"
-          className="min-w-0 flex-1 border-b-0 bg-transparent"
-          label="State"
-          value={state}
-          onChange={(v) => setState(v as typeof state)}
-          items={[
-            { value: 'all', label: 'All', icon: ListChecks, count: all.length },
-            { value: 'approved', label: 'Approved', icon: Scale, count: count('approved') },
-            { value: 'gathering', label: 'Gathering evidence', icon: CircleDashed, count: count('gathering') },
-            { value: 'waiting', label: 'Waiting for Sentinel', icon: GraduationCap, count: count('waiting') },
-          ]}
-        />
-        <InputGroup className="h-8 w-44 shrink-0">
-          <InputGroupAddon><Search aria-hidden="true" /></InputGroupAddon>
-          <InputGroupInput placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search learning items" />
-        </InputGroup>
-        <ToggleGroup type="single" variant="outline" size="sm" value={layout} onValueChange={(v) => v && setLayout(v as 'graph' | 'side')} aria-label="Layout" className="shrink-0">
-          <ToggleGroupItem value="graph" aria-label="Graph" title="Graph"><GitFork aria-hidden="true" /></ToggleGroupItem>
-          <ToggleGroupItem value="side" aria-label="Side by side" title="Side by side"><LayoutGrid aria-hidden="true" /></ToggleGroupItem>
-        </ToggleGroup>
-      </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-5 py-3">
-        {KIND_ORDER.map((k) => {
-          const n = byState.filter((i) => i.kind === k).length
-          const on = kinds.has(k)
-          const Icon = KIND[k].icon
+    <>
+      <ul className="divide-y">
+        {pg.visible.map((i) => {
+          const k = KIND[i.kind]
           return (
-            <span key={k} className="inline-flex items-center">
-              <button type="button" aria-pressed={on} onClick={() => toggle(k)} className={cn('inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-meta outline-none focus-visible:ring-2 focus-visible:ring-ring', on ? 'border-primary bg-primary-soft text-primary' : 'hover:bg-muted')}>
-                <Icon className="size-3.5" aria-hidden="true" />{KIND[k].plural}<span className="rounded-full bg-chip-neutral px-1.5 tabular-nums text-foreground">{n}</span>
+            <li key={i.id}>
+              <button type="button" onClick={() => onOpen(i)} className="flex h-12 w-full items-center gap-3 px-5 text-left outline-none hover:bg-muted/50 focus-visible:bg-muted/50">
+                <k.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate text-body" title={i.title}>{i.title}</span>
+                <span className="hidden w-28 shrink-0 text-meta text-muted-foreground sm:block">{k.label}</span>
+                <span className="hidden w-24 shrink-0 text-right text-meta text-muted-foreground tabular-nums sm:block">{runs(i)}</span>
+                <StatusBadge tone={STATE[i.state].tone} className="shrink-0 justify-center md:w-44">{STATE[i.state].label}</StatusBadge>
+                <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               </button>
-              <InfoTip label={`About ${KIND[k].plural}`}>{KIND[k].about}</InfoTip>
-            </span>
+            </li>
           )
         })}
-      </div>
-      {layout === 'graph' ? (
-        <LearningCanvas items={all} matches={matches} kinds={KIND} order={KIND_ORDER} onOpen={onOpen} />
-      ) : rows.length === 0 ? (
-        <EmptyState className="m-5" icon={Search} title="No item matches" />
-      ) : (
-        <div className="grid gap-4 p-5 md:grid-cols-2 xl:grid-cols-3">
-          {KIND_ORDER.filter((k) => rows.some((i) => i.kind === k)).map((k) => (
-            <KindColumn key={k} kind={k} items={rows.filter((i) => i.kind === k)} onOpen={onOpen} />
-          ))}
-        </div>
-      )}
-    </div>
+      </ul>
+      <ListPager p={pg} label="Learning items" order="time" />
+    </>
   )
 }
 
-const LIST_PAGE = ROW_PAGE
-const KNOWLEDGE_VIEWS = [
-  { value: 'facts', label: 'Facts', kinds: ['fact', 'technique', 'pattern'] as LearnedKind[] },
-  { value: 'models', label: 'Model choices', kinds: ['model_choice'] as LearnedKind[] },
-  { value: 'files', label: 'Knowledge files', kinds: ['enterprise_context', 'application_context'] as LearnedKind[] },
-]
-
-function Knowledge({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i: LearnedItem) => void }) {
-  const [view, setView] = useState('facts')
-  const [state, setState] = useState('all')
+/**
+ * Everything learned, as a board by state (or a list). One filter row: kind and search. Kinds with
+ * nothing learned are not offered.
+ */
+function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i: LearnedItem) => void }) {
+  const [layout, setLayout] = useState<'board' | 'list'>('board')
+  const [params, setParams] = useSearchParams()
+  const raw = params.get('focus')
+  const focus = COLUMNS.some((c) => c.state === raw) ? (raw as LearnedItem['state']) : null
+  const setFocus = (st: LearnedItem['state']) => {
+    setLayout('board')
+    setParams((p) => { const n = new URLSearchParams(p); if (focus === st) n.delete('focus'); else n.set('focus', st); return n }, { replace: true, preventScrollReset: true })
+  }
+  const [kind, setKind] = useState<'all' | LearnedKind>('all')
   const [q, setQ] = useState('')
-  const [replaced, setReplaced] = useState(false)
-  const [removed, setRemoved] = useState(false)
-  const [page, setPage] = useState(1)
-  const kinds = KNOWLEDGE_VIEWS.find((v) => v.value === view)!.kinds
-  const rows = detail.items.filter((i) => kinds.includes(i.kind) && (state === 'all' || i.state === state) && (!q.trim() || i.title.toLowerCase().includes(q.trim().toLowerCase())))
-  const reset = () => setPage(1)
+  const all = detail.items
+  const term = q.trim().toLowerCase()
+  const rows = all.filter((i) => (kind === 'all' || i.kind === kind) && (!term || i.title.toLowerCase().includes(term)))
+  const kinds = KIND_ORDER.filter((k) => all.some((i) => i.kind === k))
+  const reset = `${kind}|${term}`
+
   return (
     <div className="flex flex-col">
       <div className="flex flex-wrap items-center gap-3 border-b px-5 py-3">
-        <ToggleGroup type="single" variant="outline" size="sm" value={view} onValueChange={(v) => { if (v) { setView(v); reset() } }} aria-label="Knowledge">
-          {KNOWLEDGE_VIEWS.map((v) => <ToggleGroupItem key={v.value} value={v.value} className="px-3">{v.label}</ToggleGroupItem>)}
-        </ToggleGroup>
-        <InputGroup className="h-8 w-full sm:w-60">
-          <InputGroupAddon><Search aria-hidden="true" /></InputGroupAddon>
-          <InputGroupInput placeholder="Search learning items" value={q} onChange={(e) => { setQ(e.target.value); reset() }} aria-label="Search learning items" />
-        </InputGroup>
-        <Select value={state} onValueChange={(v) => { setState(v); reset() }}>
-          <SelectTrigger size="sm" className="w-44" aria-label="Status"><SelectValue /></SelectTrigger>
+        <Select value={kind} onValueChange={(v) => setKind(v as typeof kind)}>
+          <SelectTrigger size="sm" className="w-52" aria-label="Kind"><SelectValue /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All statuses</SelectItem>
-            <SelectItem value="approved">Approved</SelectItem>
-            <SelectItem value="gathering">Gathering evidence</SelectItem>
-            <SelectItem value="waiting">Waiting for Sentinel</SelectItem>
+            <SelectItem value="all">All kinds · {formatCount(all.length)}</SelectItem>
+            {kinds.map((k) => <SelectItem key={k} value={k}>{KIND[k].plural} · {formatCount(all.filter((i) => i.kind === k).length)}</SelectItem>)}
           </SelectContent>
         </Select>
-        <div className="flex items-center gap-2"><Checkbox id="k-replaced" checked={replaced} onCheckedChange={(c) => setReplaced(c === true)} /><Label htmlFor="k-replaced" className="font-normal">Include replaced</Label></div>
-        <div className="flex items-center gap-2"><Checkbox id="k-removed" checked={removed} onCheckedChange={(c) => setRemoved(c === true)} /><Label htmlFor="k-removed" className="font-normal">Show removed</Label></div>
+        {kind !== 'all' && <InfoTip label={`About ${KIND[kind].plural}`}>{KIND[kind].about}</InfoTip>}
+        <InputGroup className="h-8 w-full sm:w-60">
+          <InputGroupAddon><Search aria-hidden="true" /></InputGroupAddon>
+          <InputGroupInput placeholder="Search learning items" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search learning items" />
+        </InputGroup>
+        <ToggleGroup type="single" variant="outline" size="sm" value={layout} onValueChange={(v) => v && setLayout(v as typeof layout)} aria-label="Layout" className="sm:ml-auto">
+          <ToggleGroupItem value="board" aria-label="Board by state" title="Board by state"><Columns3 aria-hidden="true" /></ToggleGroupItem>
+          <ToggleGroupItem value="list" aria-label="List" title="List"><List aria-hidden="true" /></ToggleGroupItem>
+        </ToggleGroup>
       </div>
       {rows.length === 0 ? (
-        <EmptyState className="m-5" icon={FileText} title="No learning items here" />
+        <EmptyState className="m-5" icon={Search} title="No item matches" />
+      ) : layout === 'board' ? (
+        <>
+          <div className="border-b px-5 py-5">
+            <BrainMap compact counts={countStates(rows)} focus={focus} onSelect={setFocus} />
+          </div>
+          <div className="grid items-start gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-2">
+            {COLUMNS.map((col, i) => (
+              <Fragment key={col.state}>
+                {i > 0 && <ArrowLeft className="mt-4 hidden size-5 text-muted-foreground lg:block" aria-label="moves to" />}
+                <Column key={`${col.state}|${reset}`} col={col} items={rows.filter((x) => x.state === col.state)} focused={focus === col.state} onOpen={onOpen} />
+              </Fragment>
+            ))}
+          </div>
+        </>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="pl-5">Item</TableHead>
-              <TableHead className="w-44">Status</TableHead>
-              <TableHead className="w-56">Source / evidence</TableHead>
-              <TableHead className="w-12 pr-5"><span className="sr-only">More</span></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.slice((page - 1) * LIST_PAGE, page * LIST_PAGE).map((i) => {
-              const k = KIND[i.kind]
-              return (
-                <TableRow key={i.id} className="cursor-pointer" onClick={() => onOpen(i)}>
-                  <TableCell className="max-w-0 pl-5">
-                    <span className="flex items-center gap-2">
-                      <k.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                      <span className="truncate" title={i.title}>{i.title}</span>
-                    </span>
-                  </TableCell>
-                  <TableCell><StatusBadge tone={STATE[i.state].tone} icon={null}>{STATE[i.state].label}</StatusBadge></TableCell>
-                  <TableCell className="text-meta text-muted-foreground">{i.source_label}</TableCell>
-                  <TableCell className="pr-5"><ChevronRight className="size-4 text-muted-foreground" aria-label="More" /></TableCell>
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
+        <ItemRows key={reset} rows={rows} onOpen={onOpen} />
       )}
-      {rows.length > LIST_PAGE && <div className="border-t px-5 py-3"><Pager page={page} pageSize={LIST_PAGE} total={rows.length} onPage={setPage} order="time" label="learning items" /></div>}
     </div>
   )
 }
@@ -348,30 +345,31 @@ export type SoFarTab = 'overview' | 'lessons' | 'skills' | 'knowledge' | 'contex
 export function LearningSoFar({ detail, tab, onTab }: { detail: WorkerLearningDetail; tab: SoFarTab; onTab: (t: SoFarTab) => void }) {
   const [open, setOpen] = useState<LearnedItem | null>(null)
   const lessons = detail.lessons.length
+  const skills = detail.skills_in_use.length
   const items = useMemo(
     () => [
-      { value: 'overview', label: 'Overview', icon: GitFork },
+      { value: 'overview', label: 'Learned items', icon: Columns3, count: detail.items.length },
       { value: 'lessons', label: 'Lessons', icon: GraduationCap, count: lessons },
-      { value: 'skills', label: 'Skills', icon: Wrench },
-      { value: 'knowledge', label: 'Knowledge', icon: FileText },
+      ...(skills > 0 ? [{ value: 'skills', label: 'Skills', icon: Wrench, count: skills }] : []),
       { value: 'context', label: 'Context', icon: BookOpen },
     ],
-    [lessons],
+    [lessons, skills, detail.items.length],
   )
+  // "knowledge" is kept for old callers: learned items now live in the overview.
+  const current = tab === 'knowledge' || (tab === 'skills' && skills === 0) ? 'overview' : tab
   return (
     <section id="learning-so-far" aria-labelledby="so-far-title" className="scroll-mt-24 overflow-hidden rounded-xl border bg-card">
       <h2 id="so-far-title" className="flex items-center gap-3 border-b px-5 py-3.5 text-item">
         <span aria-hidden="true" className={cn('grid size-8 place-items-center rounded-block [&>svg]:size-4', HUE.cyan.soft, HUE.cyan.text)}><GitFork /></span>
         Learning so far
       </h2>
-      <TabBar label="Learning so far" value={tab} onChange={(v) => onTab(v as SoFarTab)} items={items} />
-      {tab === 'overview' && <Overview detail={detail} onOpen={setOpen} />}
-      {tab === 'lessons' && <div className="p-5"><LessonsPanel detail={detail} /></div>}
-      {tab === 'skills' && (detail.skills_in_use.length === 0 ? <EmptyState className="m-5" icon={Wrench} title="No Skills yet" /> : (
+      <TabBar label="Learning so far" value={current} onChange={(v) => onTab(v as SoFarTab)} items={items} />
+      {current === 'overview' && <Overview detail={detail} onOpen={setOpen} />}
+      {current === 'lessons' && <div className="p-5"><LessonsPanel detail={detail} /></div>}
+      {current === 'skills' && (detail.skills_in_use.length === 0 ? <EmptyState className="m-5" icon={Wrench} title="No Skills yet" /> : (
         <ul className="divide-y">{detail.skills_in_use.map((s) => <li key={s.key} className="flex items-center gap-3 px-5 py-3"><Wrench className="size-4 text-muted-foreground" aria-hidden="true" /><Link to={`/knowledge/skills?skill=${s.key}`} className="text-body">{s.title}</Link></li>)}</ul>
       ))}
-      {tab === 'knowledge' && <Knowledge detail={detail} onOpen={setOpen} />}
-      {tab === 'context' && <Context detail={detail} />}
+      {current === 'context' && <Context detail={detail} />}
       <ItemSheet item={open} onClose={() => setOpen(null)} />
     </section>
   )

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
-import { UserRound, Plus, RefreshCw, Search, SearchX, SlidersHorizontal } from 'lucide-react'
+import { Clock, UserRound, Plus, RefreshCw, Search, SearchX, SlidersHorizontal } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -11,16 +11,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton'
 import { Pager } from '@/components/platform/pager'
 import { EmptyState, ErrorState, LoadingRegion } from '@/components/platform/states'
-import { FreshnessBadge } from '@/components/platform/status-badge'
+import { InfoTip } from '@/components/platform/info-tip'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { useResource } from '@/hooks/use-resource'
 import { getWorkerTypes } from '@/lib/api/catalog'
-import { getWorkerPortfolio } from '@/lib/api/workers'
+import { listDrafts } from '@/lib/api/compose'
+import { getRuntimeRecords, getWorkerPortfolio } from '@/lib/api/workers'
 import { formatCount } from '@/lib/format'
 import { filterWorkers, matchesFacet, newestId, RUNTIME_FACETS, SORTS, sortWorkers, type RuntimeFacet } from './registry-model'
 import { useRegistryParams } from './use-registry-params'
 import { CARD_PAGE, ROW_PAGE } from '@/lib/list-sizes'
-import { TypeShowcase, type TypeGroup } from './type-showcase'
+import { NextStep } from './next-step'
+import type { TypeGroup } from './type-showcase'
 import { WorkerGrid } from './worker-tiles'
 
 const ALL = '__all'
@@ -56,6 +58,8 @@ export function RegistryPage() {
   const { pathname, search } = useLocation()
   const portfolio = useResource(`portfolio:${p.scenario}`, (signal) => getWorkerPortfolio({ signal, scenario: p.scenario }))
   const types = useResource('worker-types', (signal) => getWorkerTypes({ signal }))
+  const drafts = useResource('drafts', (signal) => listDrafts({ signal }))
+  const records = useResource('runtime-records', (signal) => getRuntimeRecords({ signal }))
 
   const data = portfolio.data
   const workers = useMemo(() => data?.workers ?? [], [data])
@@ -112,7 +116,7 @@ export function RegistryPage() {
             />
           ) : (
             <>
-              <TypeShowcase groups={showcase} active={type} onSelect={chooseType} />
+              <NextStep drafts={drafts.data} records={records.data} workers={workers} />
 
               {/* The heading on the left; search, Worker type and Filters on the right of the same row. */}
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -204,7 +208,13 @@ export function RegistryPage() {
                   </Popover>
                   {filtering && <Button variant="link" size="xs" className="h-auto px-1 text-meta" onClick={clearAll}>Clear</Button>}
                   <div className="flex shrink-0 items-center gap-3">
-                    {data.freshness.state !== 'CURRENT' && <FreshnessBadge state={data.freshness.state} />}
+                    {data.freshness.state !== 'CURRENT' && (
+                      <span className="flex items-center gap-1 text-meta text-muted-foreground">
+                        <Clock className="size-3.5" aria-hidden="true" />
+                        Runtime status {data.freshness.state === 'UNAVAILABLE' ? 'not reported' : 'delayed'}
+                        <InfoTip>The console did not report a current runtime status. Cards show the last status it did report; refresh to read again.</InfoTip>
+                      </span>
+                    )}
                     <Button variant="ghost" size="icon" aria-label="Refresh" onClick={portfolio.refresh}>
                       <RefreshCw className={portfolio.pending && data ? 'animate-spin' : undefined} aria-hidden="true" />
                     </Button>

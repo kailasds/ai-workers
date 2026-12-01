@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { PackageOpen, Search, Send } from 'lucide-react'
+import { GitBranch, Package, PackageOpen, Search, Send } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
@@ -9,8 +9,10 @@ import { Spinner } from '@/components/ui/spinner'
 import { CopyValue } from '@/components/platform/copy-value'
 import { DetailSheet } from '@/components/platform/detail-sheet'
 import { Fact, FactList } from '@/components/platform/fact-list'
-import { PackageMedia, ProductCard } from '@/components/platform/product-card'
-import { SectionNav } from '@/components/platform/section-nav'
+import { InfoTip } from '@/components/platform/info-tip'
+import { ListPager, useListPage } from '@/components/platform/list-pager'
+import { NotMeasured, ProductCard } from '@/components/platform/product-card'
+import { TabBar } from '@/components/platform/tab-bar'
 import { EmptyState, ErrorState, LoadingRegion } from '@/components/platform/states'
 import { StatusBadge } from '@/components/platform/status-badge'
 import { Timestamp } from '@/components/platform/timestamp'
@@ -20,12 +22,13 @@ import { USE_MOCK } from '@/lib/api/client'
 import { listDrafts, type Draft } from '@/lib/api/compose'
 import { acknowledgeDelivery, getCustomerPackages } from '@/lib/api/workers'
 import { formatCount, formatRelative } from '@/lib/format'
+import { CARD_PAGE } from '@/lib/list-sizes'
 import type { CustomerPackage } from '@/lib/types/worker'
 import { CustomerPackageStateBadge } from '../registry/customer-packages'
 
 // Ranking by what a Worker has learned: an ordering, not a Learning score.
 const rank = (d: Draft) => (d.maturity ? d.maturity.skill_changes * 1000 + d.maturity.claims * 100 + d.maturity.memories : 0)
-const GRID = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+const GRID = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
 const kb = (bytes: number | null) => (bytes === null ? 'Not reported' : `${(bytes / 1024).toFixed(0)} KB`)
 
 function PreparedDetail({ pkg, onChanged }: { pkg: CustomerPackage; onChanged: (p: CustomerPackage) => void }) {
@@ -100,106 +103,126 @@ export function DeliveryPage() {
   const [open, setOpen] = useState<CustomerPackage | null>(null)
 
   const delivered = new Set((packages.data ?? []).map((p) => p.composition_id))
+  // A newer revision that is not sealed needs a decision first, so it sorts to the top.
+  const stale = (d: Draft) => d.package!.composition_revision < d.revision
   const toPrepare = useMemo(
     () =>
       (drafts.data ?? [])
         .filter((d) => d.status === 'ACTIVE' && d.package?.status === 'DRAFT_READY' && !delivered.has(d.composition_id))
-        .filter((d) => !q.trim() || d.name.toLowerCase().includes(q.trim().toLowerCase()))
-        .sort((a, b) => rank(b) - rank(a) || (b.maturity?.runs ?? 0) - (a.maturity?.runs ?? 0)),
+        .filter((d) => !q.trim() || `${d.name} ${d.composition_id}`.toLowerCase().includes(q.trim().toLowerCase()))
+        .sort((a, b) => Number(stale(b)) - Number(stale(a)) || rank(b) - rank(a) || (b.maturity?.runs ?? 0) - (a.maturity?.runs ?? 0)),
     [drafts.data, packages.data, q], // eslint-disable-line react-hooks/exhaustive-deps
   )
   const prepared = (packages.data ?? []).filter((p) => !q.trim() || `${p.worker_name} ${p.destination_label ?? ''}`.toLowerCase().includes(q.trim().toLowerCase()))
   const eligibilityKnown = Boolean(packages.data)
+  const prepPage = useListPage(toPrepare, CARD_PAGE)
+  const donePage = useListPage(prepared, CARD_PAGE)
+  // Zero runs means "never ran", which is not a measured zero.
+  const fig = (n: number | undefined | null, ran: boolean) => (!ran || n === null || n === undefined ? <NotMeasured reason={ran ? 'Not reported' : 'No runs yet'} /> : formatCount(n))
 
   return (
-    <div className="flex flex-col gap-5">
-      <SectionNav variant="pills" value={view} onChange={(v) => setParams(v === 'delivered' ? { view: 'delivered' } : {})} items={[{ value: 'prepare', label: 'To prepare', count: drafts.data && packages.data ? toPrepare.length : null }, { value: 'delivered', label: 'Prepared packages', count: packages.data?.length }]} />
-      <InputGroup className="sm:max-w-sm">
-        <InputGroupAddon><Search aria-hidden="true" /></InputGroupAddon>
-        <InputGroupInput type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={view === 'prepare' ? 'Search Worker' : 'Search Worker or customer'} aria-label="Search" />
-      </InputGroup>
+    <section aria-label="Customer delivery" className="overflow-hidden rounded-xl border bg-card">
+      <div className="flex flex-col gap-3 border-b pr-4 lg:flex-row lg:items-center lg:justify-between">
+        <TabBar
+          label="Customer delivery"
+          className="border-b-0"
+          value={view}
+          onChange={(v) => setParams(v === 'delivered' ? { view: 'delivered' } : {}, { replace: true, preventScrollReset: true })}
+          items={[
+            { value: 'prepare', label: 'To prepare', icon: PackageOpen, count: drafts.data && packages.data ? toPrepare.length : undefined },
+            { value: 'delivered', label: 'Prepared packages', icon: Send, count: packages.data?.length },
+          ]}
+        />
+        <InputGroup className="mx-4 mb-3 w-auto lg:mx-0 lg:mb-0 lg:w-72">
+          <InputGroupAddon><Search aria-hidden="true" /></InputGroupAddon>
+          <InputGroupInput type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={view === 'prepare' ? 'Search Worker or id' : 'Search Worker or customer'} aria-label="Search" />
+        </InputGroup>
+      </div>
 
-      {view === 'prepare' ? (
-        drafts.error ? (
-          <ErrorState title="Workers with a Package could not be read." message={drafts.error.message} onRetry={drafts.refresh} />
-        ) : !drafts.data ? (
-          <LoadingRegion label="Reading packaged Workers…" className={GRID}>{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-80 rounded-xl bg-track" />)}</LoadingRegion>
-        ) : toPrepare.length === 0 ? (
-          <EmptyState icon={PackageOpen} title="Nothing waiting to be prepared" description="Workers show up here once their Package is built." action={<Button asChild variant="outline"><Link to="/packaging">Go to Packaging</Link></Button>} />
+      <div className="bg-muted/50 p-5">
+        {view === 'prepare' ? (
+          drafts.error ? (
+            <ErrorState title="Workers with a Package could not be read." message={drafts.error.message} onRetry={drafts.refresh} />
+          ) : !drafts.data ? (
+            <LoadingRegion label="Reading packaged Workers…" className={GRID}>{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-56 rounded-xl bg-track" />)}</LoadingRegion>
+          ) : toPrepare.length === 0 ? (
+            <EmptyState icon={PackageOpen} title="Nothing waiting to be prepared" action={<Button asChild variant="outline"><Link to="/packaging">Go to Packaging</Link></Button>} />
+          ) : (
+            <ul className={GRID}>
+              {prepPage.visible.map((d) => {
+                const m = d.maturity
+                const ran = Boolean(m && m.runs > 0)
+                return (
+                  <li key={d.composition_id}>
+                    <ProductCard
+                      hue="teal"
+                      icon={Package}
+                      status={stale(d) ? <StatusBadge tone="warning">r{d.revision} not sealed</StatusBadge> : undefined}
+                      title={d.name}
+                      meta={<>r{d.package!.composition_revision} · <span className="font-mono text-[0.75rem]">{d.package!.id.slice(0, 8)}</span> · sealed {formatRelative(d.package!.created_at)}</>}
+                      about={d.contents?.context_label ?? d.identity.bounded_scope}
+                      href={`/workers/${d.composition_id}?view=delivery`}
+                      kpis={[
+                        { label: 'Runs', value: ran ? formatCount(m!.runs) : <NotMeasured reason="No runs yet" /> },
+                        { label: 'Met DoD', value: fig(m?.runs_met, ran) },
+                        { label: 'Memory', value: fig(m?.memories, ran) },
+                      ]}
+                      footer={
+                        <div className="flex w-full items-center justify-end gap-2">
+                          {eligibilityKnown ? (
+                            <Button asChild size="sm"><Link to={`/customer-delivery/prepare/${d.package!.id}`}><Send aria-hidden="true" />Prepare delivery</Link></Button>
+                          ) : (
+                            <Button size="sm" disabled title="Reading delivery records…"><Send aria-hidden="true" />Prepare delivery</Button>
+                          )}
+                        </div>
+                      }
+                    />
+                  </li>
+                )
+              })}
+            </ul>
+          )
+        ) : packages.error ? (
+          <ErrorState title="Delivery records could not be read." message={packages.error.message} onRetry={packages.refresh} />
+        ) : !packages.data ? (
+          <LoadingRegion label="Reading delivery records…" className={GRID}>{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-56 rounded-xl bg-track" />)}</LoadingRegion>
+        ) : prepared.length === 0 ? (
+          <EmptyState icon={PackageOpen} title="No customer Packages prepared" />
         ) : (
           <ul className={GRID}>
-            {toPrepare.map((d) => {
-              const m = d.maturity
-              const stale = d.package!.composition_revision < d.revision
-              const dim = (n: number | undefined) => (n ? formatCount(n) : <span className="text-muted-foreground">0</span>)
-              return (
-                <li key={d.composition_id}>
-                  <ProductCard
-                    hue="teal"
-                    media={<PackageMedia hue="teal" sealed label={`Revision ${d.package!.composition_revision}`} sublabel={d.package!.id.slice(0, 8)} />}
-                    status={stale ? <StatusBadge tone="warning">Revision {d.revision} not sealed</StatusBadge> : <StatusBadge tone="neutral" icon={null}>Ready to prepare</StatusBadge>}
-                    eyebrow={d.contents?.context_label ?? d.identity.bounded_scope}
-                    title={d.name}
-                    href={`/workers/${d.composition_id}?view=delivery`}
-                    kpis={[
-                      { label: 'Runs', value: dim(m?.runs) },
-                      { label: 'Met', value: dim(m?.runs_met) },
-                      { label: 'Memory', value: dim(m?.memories) },
-                    ]}
-                    footer={
-                      <>
-                        <span className="min-w-0 flex-1 truncate text-meta text-muted-foreground">Sealed {formatRelative(d.package!.created_at)}</span>
-                        {eligibilityKnown ? (
-                          <Button asChild size="sm"><Link to={`/customer-delivery/prepare/${d.package!.id}`}><Send aria-hidden="true" />Prepare delivery</Link></Button>
-                        ) : (
-                          <Button size="sm" disabled title="Reading delivery records…"><Send aria-hidden="true" />Prepare delivery</Button>
-                        )}
-                      </>
-                    }
-                  />
-                </li>
-              )
-            })}
+            {donePage.visible.map((p) => (
+              <li key={p.delivery_id}>
+                <ProductCard
+                  hue="teal"
+                  icon={Send}
+                  status={<CustomerPackageStateBadge state={p.state} />}
+                  title={p.worker_name}
+                  meta={<>For {p.destination_label ?? 'a customer not named'} · {p.version}</>}
+                  onOpen={() => setOpen(p)}
+                  kpis={[
+                    { label: 'Size', value: p.size_bytes === null ? <NotMeasured reason="Not reported" /> : kb(p.size_bytes) },
+                    { label: 'Verified', value: `${p.contents.filter((c) => c.integrity === 'VERIFIED').length} of ${p.contents.length}` },
+                    { label: 'Last evidence', value: p.last_evidence_at ? formatRelative(p.last_evidence_at) : <NotMeasured reason="Not observed" /> },
+                  ]}
+                  footer={<div className="flex w-full items-center justify-end"><Button size="sm" variant="secondary" onClick={() => setOpen(p)}>Details</Button></div>}
+                />
+              </li>
+            ))}
           </ul>
-        )
-      ) : packages.error ? (
-        <ErrorState title="Delivery records could not be read." message={packages.error.message} onRetry={packages.refresh} />
-      ) : !packages.data ? (
-        <LoadingRegion label="Reading delivery records…" className={GRID}>{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-80 rounded-xl bg-track" />)}</LoadingRegion>
-      ) : prepared.length === 0 ? (
-        <EmptyState icon={PackageOpen} title="No customer Packages prepared" description="Prepared Packages show up here." />
-      ) : (
-        <ul className={GRID}>
-          {prepared.map((p) => (
-            <li key={p.delivery_id}>
-              <ProductCard
-                hue="teal"
-                media={<PackageMedia hue="teal" sealed label={`To ${p.destination_label ?? 'customer'}`} sublabel={p.version} />}
-                status={<CustomerPackageStateBadge state={p.state} />}
-                eyebrow={p.destination_label ?? 'Customer not named'}
-                title={p.worker_name}
-                onOpen={() => setOpen(p)}
-                kpis={[
-                  { label: 'Version', value: p.version },
-                  { label: 'Size', value: p.size_bytes === null ? <span className="text-muted-foreground">–</span> : kb(p.size_bytes) },
-                  { label: 'Contents', value: `${p.contents.filter((c) => c.integrity === 'VERIFIED').length}/${p.contents.length}` },
-                ]}
-                footer={
-                  <>
-                    <span className="min-w-0 flex-1 truncate text-meta text-muted-foreground">Last evidence {p.last_evidence_at ? formatRelative(p.last_evidence_at) : 'not observed'}</span>
-                    <Button size="sm" variant="secondary" onClick={() => setOpen(p)}>Details</Button>
-                  </>
-                }
-              />
-            </li>
-          ))}
-        </ul>
+        )}
+      </div>
+      <ListPager p={view === 'prepare' ? prepPage : donePage} label="Packages" />
+      {source.data && (
+        <p className="flex items-center gap-1.5 border-t px-5 py-3 text-meta text-muted-foreground">
+          <GitBranch className="size-3.5" aria-hidden="true" />
+          Source publication: {source.data.available ? 'available' : 'unavailable'}
+          <InfoTip>{source.data.detail}</InfoTip>
+        </p>
       )}
-      {source.data && <p className="text-meta text-muted-foreground">Source publication: {source.data.available ? source.data.detail : `unavailable · ${source.data.detail}`}</p>}
 
       <DetailSheet open={open !== null} onClose={() => setOpen(null)} title={open?.worker_name} description={open ? `For ${open.destination_label ?? 'a customer not named'} · Package ${open.version}` : undefined} width="lg">
         {open && <PreparedDetail pkg={open} onChanged={(p) => { setOpen(p); packages.refresh() }} />}
       </DetailSheet>
-    </div>
+    </section>
   )
 }

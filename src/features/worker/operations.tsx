@@ -6,6 +6,7 @@ import {
   CalendarClock,
   CalendarX,
   ChevronDown,
+  CirclePause,
   CircleDollarSign,
   Coins,
   FileCode2,
@@ -17,6 +18,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Sprout,
   Timer,
   type LucideIcon,
 } from 'lucide-react'
@@ -61,12 +63,16 @@ export function SpendingLimitCard({ ops }: { ops: WorkerOperations }) {
         <h2 className="flex min-w-0 flex-1 items-center gap-1.5 text-section">Spending limit<InfoTip label="About the spending limit">{s.applies}. Earlier learning across the platform, not attributed to a Worker: {formatUsd(s.unattributed_learning_usd)} ({s.unattributed_note}).</InfoTip></h2>
         <Button variant="outline" size="sm">Change</Button>
       </div>
-      <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <dl className="grid gap-3 sm:grid-cols-3">
         <Tile icon={CircleDollarSign} hue="blue" label="Per month" value={formatUsd(s.per_month_usd)} caption={s.source} />
-        <Tile icon={Coins} hue="amber" label="This month" value={`≥ ${formatUsd(s.spent_this_month_usd_at_least)}`} caption={`Each run capped at ${formatUsd(s.per_run_cap_usd)}`} />
-        <Tile icon={Sparkles} hue="violet" label="Learning this month" value={formatUsd(s.learning_this_month_usd)} />
-        <Tile icon={CalendarClock} hue="teal" label="Set by" value={s.set_by} caption={<>Since <Timestamp iso={s.since} /></>} />
+        <Tile icon={Coins} hue="amber" label="This month" value={s.spent_this_month_usd_at_least > 0 ? `≥ ${formatUsd(s.spent_this_month_usd_at_least)}` : <span className="text-body text-muted-foreground">Not measured</span>} caption={`Each run capped at ${formatUsd(s.per_run_cap_usd)}`} />
+        <Tile icon={Sparkles} hue="violet" label="Learning this month" value={s.learning_this_month_usd > 0 ? formatUsd(s.learning_this_month_usd) : <span className="text-body text-muted-foreground">Not measured</span>} />
       </dl>
+      {/* Who set it is a fact, not a figure: one line, not a stat-sized name. */}
+      <p className="flex items-center gap-2 text-meta text-muted-foreground">
+        <CalendarClock className="size-4" aria-hidden="true" />
+        Set by <span className="max-w-64 truncate text-foreground" title={s.set_by}>{s.set_by}</span> · since <Timestamp iso={s.since} />
+      </p>
     </Card>
   )
 }
@@ -120,7 +126,7 @@ export function DeploymentCard({ ops }: { ops: WorkerOperations }) {
 }
 
 /** Runtimes tab: sample inputs the selected runtime can run, each with its own Run button. */
-export function SamplesCard({ ops }: { ops: WorkerOperations }) {
+export function SamplesCard({ ops, running = true }: { ops: WorkerOperations; running?: boolean }) {
   const pg = useListPage(ops.samples, ROW_PAGE)
   if (ops.samples.length === 0) return null
   return (
@@ -130,7 +136,7 @@ export function SamplesCard({ ops }: { ops: WorkerOperations }) {
           <IconTile icon={Play} size="sm" />
           <CardTitle>Run sample</CardTitle>
         </div>
-        <CardAction><StatusBadge tone="success">Running · Healthy</StatusBadge></CardAction>
+        <CardAction>{running ? <StatusBadge tone="success">Runtime running</StatusBadge> : <StatusBadge tone="neutral" icon={CirclePause}>Needs a running runtime</StatusBadge>}</CardAction>
       </CardHeader>
       <ul className="divide-y">
         {pg.visible.map((s) => (
@@ -140,7 +146,7 @@ export function SamplesCard({ ops }: { ops: WorkerOperations }) {
               <p className="flex items-center gap-1.5 text-item">{s.title}<InfoTip label={`About ${s.title}`}>{s.summary}</InfoTip></p>
               <p className="text-meta text-muted-foreground">{s.conversion} · {s.size_kb} KB</p>
             </div>
-            <Button variant="outline" size="sm"><Play aria-hidden="true" />Run sample</Button>
+            <Button variant="outline" size="sm" disabled={!running} title={running ? undefined : 'Start or resume a runtime first'}><Play aria-hidden="true" />Run sample</Button>
           </li>
         ))}
       </ul>
@@ -170,6 +176,37 @@ const VERDICT: Record<MemoryItem['verdict'], { label: string; tone: 'success' | 
 const MEMORY_PAGE = ROW_PAGE
 
 /** Brain activity tab: recorded knowledge by kind, then each memory record and the run it came from. */
+/** "0.57", "85%", ">= 0.8", "true" → a comparable number (percent as a ratio). */
+function asNumber(v: string, ratio: boolean) {
+  const t = v.replace('>=', '').trim()
+  if (t === 'true') return 1
+  if (t === 'false') return 0
+  const n = Number.parseFloat(t)
+  if (Number.isNaN(n)) return null
+  return t.endsWith('%') || (ratio && n > 1) ? n / 100 : n
+}
+
+/**
+ * The row's own headline. The backend gives every record of a kind the same template sentence,
+ * so the row says what differs: which checks the run missed, or that all passed.
+ */
+function memoryHeadline(i: MemoryItem) {
+  if (!i.criteria || i.criteria.length === 0) {
+    // No per-check results: keep what follows the template's "A run converting X …" opening.
+    const after = i.text.split(': ')[1]
+    if (after) return `Missed ${after.replace(/\.$/, '')}`
+    const m = i.text.match(/^A run (?:converting .+? )?((?:did not meet|met|could not be judged).*)$/)
+    return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : i.text
+  }
+  const missed = i.criteria.filter((c) => {
+    const target = asNumber(c.target, false)
+    const measured = asNumber(c.measured, c.target.trim().endsWith('%'))
+    return target !== null && measured !== null && measured < target
+  })
+  if (missed.length === 0) return i.verdict === 'MET' ? `All ${i.criteria.length} checks passed` : i.text
+  return `Missed ${missed[0].label}${missed.length > 1 ? ` and ${missed.length - 1} more` : ''}`
+}
+
 export function MemoryRecordsCard({ ops }: { ops: WorkerOperations }) {
   const m = ops.memory
   const [kind, setKind] = useState<string>('all')
@@ -178,7 +215,6 @@ export function MemoryRecordsCard({ ops }: { ops: WorkerOperations }) {
   const [page, setPage] = useState(1)
   const rows = m.items.filter((i) => (kind === 'all' || i.kind === kind) && (!contradictions || i.contradiction))
   const visible = rows.slice((page - 1) * MEMORY_PAGE, page * MEMORY_PAGE)
-  const max = Math.max(1, m.kinds.episodic, m.kinds.semantic, m.kinds.procedural ?? 0)
   const kinds: { key: 'episodic' | 'semantic' | 'procedural'; label: string; hint: string; icon: LucideIcon }[] = [
     { key: 'episodic', label: 'Episodic', hint: 'Something that happened on one run', icon: CalendarClock },
     { key: 'semantic', label: 'Semantic', hint: 'A fact it now holds about the domain', icon: Layers },
@@ -189,35 +225,26 @@ export function MemoryRecordsCard({ ops }: { ops: WorkerOperations }) {
       <CardHeader className="border-b py-5">
         <div className="flex items-center gap-3">
           <IconTile icon={BrainCircuit} size="sm" />
-          <CardTitle>Learning items</CardTitle>
+          <CardTitle>Memory records</CardTitle>
         </div>
         <CardAction className="text-meta text-muted-foreground tabular-nums">{formatCount(m.items.length)} records</CardAction>
       </CardHeader>
-      <div className="flex flex-col gap-3 border-b px-5 py-4">
+      {/* Three counts read at a glance as chips; bars for 18 against 0 said nothing more. */}
+      <div className="flex flex-wrap items-center gap-2 border-b px-5 py-4">
         {kinds.map((k) => {
           const n = m.kinds[k.key]
           return (
-            <div key={k.key} className="grid items-center gap-3 sm:grid-cols-[14rem_minmax(0,1fr)_3rem]">
-              <span className="flex items-center gap-2 text-body" title={k.hint}>
-                <k.icon className="size-4 text-muted-foreground" aria-hidden="true" />
-                {k.label}
-              </span>
-              {n === null ? (
-                <span className="text-meta text-muted-foreground sm:col-span-2">Not captured: this Worker’s memory policy does not keep it</span>
-              ) : (
-                <>
-                  <span className="h-2.5 overflow-hidden rounded-full bg-track" role="img" aria-label={`${n} ${k.label}`}>
-                    <span className="block h-full rounded-full bg-primary" style={{ width: `${(n / max) * 100}%` }} />
-                  </span>
-                  <span className="text-right text-body tabular-nums">{formatCount(n)}</span>
-                </>
-              )}
-            </div>
+            <span key={k.key} title={k.hint} className="inline-flex h-8 items-center gap-2 rounded-full bg-muted px-3 text-body">
+              <k.icon className="size-4 text-muted-foreground" aria-hidden="true" />
+              {k.label}
+              {n === null ? <span className="text-meta text-muted-foreground">not kept</span> : <span className="font-medium tabular-nums">{formatCount(n)}</span>}
+            </span>
           )
         })}
-        <p className="text-meta text-muted-foreground tabular-nums">
-          <span className="text-foreground">{formatCount(m.missed_bar)}</span> from a run that missed its bar · <span className="text-foreground">{formatCount(m.awaiting_evidence)}</span> from a run awaiting evidence
-        </p>
+        <span className="ml-auto flex items-center gap-1 text-meta text-muted-foreground tabular-nums">
+          {formatCount(m.missed_bar)} from runs that missed · {formatCount(m.awaiting_evidence)} awaiting evidence
+          <InfoTip>Procedural memory is kept only when the Worker's memory policy allows it.</InfoTip>
+        </span>
       </div>
       <div className="flex flex-wrap items-center gap-4 border-b px-5 py-3">
         <Select value={kind} onValueChange={(v) => { setKind(v); setPage(1) }}>
@@ -240,7 +267,7 @@ export function MemoryRecordsCard({ ops }: { ops: WorkerOperations }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="pl-5">What it learned</TableHead>
+              <TableHead className="pl-5">What the run showed</TableHead>
               <TableHead>From the run</TableHead>
               <TableHead>Verdict</TableHead>
               <TableHead className="w-10 pr-5"><span className="sr-only">Evidence</span></TableHead>
@@ -255,7 +282,7 @@ export function MemoryRecordsCard({ ops }: { ops: WorkerOperations }) {
                     <TableCell className="max-w-0 pl-5">
                       <span className="flex items-center gap-2">
                         <CalendarClock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                        <span className="truncate" title={i.text}>{i.text}</span>
+                        <span className="truncate" title={i.text}>{memoryHeadline(i)}</span>
                       </span>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
@@ -271,6 +298,7 @@ export function MemoryRecordsCard({ ops }: { ops: WorkerOperations }) {
                   {expanded && (
                     <TableRow className="bg-muted/40 hover:bg-muted/40">
                       <TableCell colSpan={4} className="px-5 py-4 whitespace-normal">
+                        <p className="mb-3 text-body">{i.text}</p>
                         {i.criteria ? (
                           <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
                             {i.criteria.map((c) => (
@@ -286,7 +314,7 @@ export function MemoryRecordsCard({ ops }: { ops: WorkerOperations }) {
                         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-muted-foreground">
                           <span className="flex items-center gap-1.5">Run ID <CopyValue value={i.run_ref} label="run ID" /></span>
                           <span>Recall weight {i.recall_weight.toFixed(2)}</span>
-                          <span>{i.scope}</span>
+                          {i.scope && <span>{i.scope}</span>}
                           <span>Kept <Timestamp iso={i.kept_at} /></span>
                         </p>
                       </TableCell>
@@ -340,12 +368,23 @@ export function LearningSummary({ ops, ws }: { ops: WorkerOperations; ws: Worker
   ]
   return (
     <div className="flex flex-col gap-5">
+      {l.learned + l.approved + l.gathering + l.waiting === 0 ? (
+        // Four zero cards say less than one line saying why there is nothing yet.
+        <div role="status" className="flex items-center gap-3 rounded-xl border bg-card px-5 py-4">
+          <IconTile icon={Sprout} size="sm" tone="warning" />
+          <p className="min-w-0 flex-1 text-body">
+            Nothing learned yet. {ops.kpis.dod_met === 0 ? `None of its ${formatCount(ops.kpis.completed_runs)} completed runs met the Definition of Done, and learning starts from runs that do.` : 'Its runs have not yet agreed on anything worth keeping.'}
+          </p>
+          <InfoTip>A learning item is proposed once enough runs that met their Definition of Done agree on it. Sentinel then reviews it before it is approved.</InfoTip>
+        </div>
+      ) : (
       <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Tile icon={Sparkles} hue="violet" label="Learned" value={formatCount(l.learned)} />
         <Tile icon={ShieldCheck} hue="teal" label="Approved" value={formatCount(l.approved)} />
         <Tile icon={Layers} hue="blue" label="Gathering" value={formatCount(l.gathering)} />
         <Tile icon={Timer} hue="amber" label="Waiting for Sentinel" value={formatCount(l.waiting)} />
       </dl>
+      )}
       <Card className="gap-0 py-0 [--card-spacing:--spacing(5)]">
         <CardHeader className="border-b py-5">
           <div className="flex items-center gap-3">

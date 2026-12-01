@@ -1,61 +1,27 @@
 import { Link } from 'react-router'
 import type { LucideIcon } from 'lucide-react'
-import { HUE, type Hue } from '@/components/platform/hue'
+import { HueTile, type Hue } from '@/components/platform/hue'
+import { InfoTip } from '@/components/platform/info-tip'
 import { cn } from '@/lib/utils'
 
-// One product card for everything the platform makes and ships (Workers, Packages, customer
-// deliveries): a media panel in the item's hue, a name, a few tags, a strip of figures and a
-// footer action. The name is a stretched link, so the whole card opens it while footer actions
-// stay their own buttons.
+// One card for everything the platform seals and ships (Packages, customer deliveries). With real
+// data many cards carry the same Worker name, so the card leads with what tells them apart: the
+// name, then an identifier line (revision · short id · when). The kind of work goes behind an i
+// button instead of a coloured line above the name. The name is a stretched link, so the whole
+// card opens it while footer actions stay their own buttons.
 
 export interface ProductKpi {
   label: string
   value: React.ReactNode
 }
 
-/** A solid hue tile on the item's soft hue: the media for things that are not boxes. */
-export function IconMedia({ hue, icon: Icon }: { hue: Hue; icon: LucideIcon }) {
-  return (
-    <span aria-hidden="true" className={cn('grid size-16 place-items-center rounded-2xl shadow-[0_8px_24px_-12px_var(--foreground)] [&>svg]:size-8', HUE[hue].solid)}>
-      <Icon />
-    </span>
-  )
-}
-
-/**
- * A Package drawn as a box: sealed (lid, tape and a shipping label with its version) or open
- * (a dashed outline, nothing sealed yet). Purely visual; the words are on the card.
- */
-export function PackageMedia({ hue, sealed, label, sublabel }: { hue: Hue; sealed: boolean; label: string; sublabel?: string }) {
-  if (!sealed)
-    return (
-      <span aria-hidden="true" className={cn('relative grid h-24 w-32 place-items-center rounded-lg border-2 border-dashed bg-card/70', HUE[hue].text)} style={{ borderColor: 'currentColor' }}>
-        <span className="absolute -top-3 left-3 right-3 h-3 rounded-t-md border-2 border-b-0 border-dashed" style={{ borderColor: 'currentColor' }} />
-        <span className="rounded bg-card px-1.5 py-0.5 font-mono text-[0.6875rem] text-foreground">{label}</span>
-      </span>
-    )
-  return (
-    <span aria-hidden="true" className={cn('relative block h-24 w-32 rounded-lg shadow-[0_10px_24px_-14px_var(--foreground)]', HUE[hue].solid)}>
-      {/* lid */}
-      <span className="absolute inset-x-0 top-0 h-6 rounded-t-lg bg-foreground/15" />
-      {/* tape */}
-      <span className="absolute inset-y-0 left-1/2 w-5 -translate-x-1/2 bg-card/30" />
-      {/* shipping label */}
-      <span className="absolute bottom-2.5 left-2.5 flex flex-col rounded bg-card px-1.5 py-1 leading-none text-foreground">
-        <span className="max-w-[6.25rem] truncate text-[0.6875rem] font-medium">{label}</span>
-        {sublabel && <span className="mt-0.5 font-mono text-[0.625rem] text-muted-foreground">{sublabel}</span>}
-      </span>
-    </span>
-  )
-}
-
 export function ProductCard({
   hue,
-  media,
-  badge,
+  icon,
   status,
-  eyebrow,
   title,
+  meta,
+  about,
   href,
   linkState,
   onOpen,
@@ -65,14 +31,14 @@ export function ProductCard({
   className,
 }: {
   hue: Hue
-  media: React.ReactNode
-  /** Top-left of the media panel, e.g. "New". */
-  badge?: React.ReactNode
-  /** Top-right of the media panel: the item's state. */
+  icon: LucideIcon
+  /** Right of the name. Leave it out when the section heading already says the state. */
   status?: React.ReactNode
-  /** A short line above the name: the context or the customer. */
-  eyebrow?: React.ReactNode
   title: string
+  /** The identifier line under the name: revision, short id, age. Tells same-named cards apart. */
+  meta?: React.ReactNode
+  /** What the Worker does, shown behind the i button. */
+  about?: string | null
   href?: string
   linkState?: unknown
   onOpen?: () => void
@@ -83,24 +49,24 @@ export function ProductCard({
 }) {
   const stretch = 'rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl after:content-[""] focus-visible:after:ring-3 focus-visible:after:ring-ring/50'
   return (
-    <article className={cn('group relative flex h-full flex-col overflow-hidden rounded-xl bg-card text-card-foreground hover:ring-1 hover:ring-primary/30', className)}>
-      <div className={cn('relative grid h-40 place-items-center', HUE[hue].soft)}>
-        {media}
-        {badge && <span className="absolute top-3 left-3">{badge}</span>}
-        {status && <span className="absolute top-3 right-3 inline-flex h-7 items-center rounded-full bg-card p-0.5">{status}</span>}
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="min-w-0">
-          {eyebrow && <p className={cn('truncate text-meta font-medium', HUE[hue].text)}>{eyebrow}</p>}
-          <h4 className="mt-0.5 line-clamp-2 text-item text-balance">
-            {href ? (
-              <Link to={href} state={linkState} className={cn(stretch, 'group-hover:underline group-hover:underline-offset-4')}>{title}</Link>
-            ) : onOpen ? (
-              <button type="button" onClick={onOpen} className={cn(stretch, 'text-left group-hover:underline group-hover:underline-offset-4')}>{title}</button>
-            ) : (
-              title
-            )}
-          </h4>
+    <article className={cn('group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground hover:border-primary/40', className)}>
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <div className="flex items-center gap-3">
+          <HueTile hue={hue} icon={icon} />
+          <div className="min-w-0 flex-1">
+            <h4 className="flex min-w-0 items-center gap-1 text-item">
+              {href ? (
+                <Link to={href} state={linkState} title={title} className={cn(stretch, 'truncate group-hover:underline group-hover:underline-offset-4')}>{title}</Link>
+              ) : onOpen ? (
+                <button type="button" onClick={onOpen} title={title} className={cn(stretch, 'truncate text-left group-hover:underline group-hover:underline-offset-4')}>{title}</button>
+              ) : (
+                <span className="truncate">{title}</span>
+              )}
+              {about && <span className="relative z-10"><InfoTip label="What this Worker does">{about}</InfoTip></span>}
+            </h4>
+            {meta && <p className="mt-0.5 truncate text-meta text-muted-foreground tabular-nums">{meta}</p>}
+          </div>
+          {status && <span className="relative z-10 shrink-0">{status}</span>}
         </div>
         {tags && <div className="flex flex-wrap gap-1.5">{tags}</div>}
         {kpis && kpis.length > 0 && (
@@ -114,7 +80,12 @@ export function ProductCard({
           </dl>
         )}
       </div>
-      {footer && <div className="relative z-10 flex items-center gap-2 border-t px-4 py-3">{footer}</div>}
+      {footer && <div className="relative z-10 flex items-center gap-2 border-t px-5 py-3">{footer}</div>}
     </article>
   )
+}
+
+/** A figure on a card that was never measured: a dash with the reason on hover, never 0. */
+export function NotMeasured({ reason = 'Not measured' }: { reason?: string }) {
+  return <span className="text-muted-foreground" title={reason}>—<span className="sr-only">{reason}</span></span>
 }

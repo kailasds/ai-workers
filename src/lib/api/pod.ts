@@ -8,12 +8,20 @@ import { mockRead } from './mock/read'
 
 export interface PodMessage {
   id: string
+  /**
+   * What the line is. `event` is a run starting or finishing, shown as a compact system line;
+   * `proposal` carries work the Worker offers to start. Missing means an ordinary message.
+   */
+  kind?: 'message' | 'event' | 'proposal'
   author: string
   author_kind: 'worker' | 'person'
   channel: string
   at: string
   text: string
   unread?: boolean
+  event?: { run_ref: string; tone: 'info' | 'success' | 'danger' }
+  /** `cost_limit_usd` null means the Worker sets no per-run limit (not "not reported"). */
+  proposal?: { title: string; cost_limit_usd: number | null; state: 'proposed' | 'approved' | 'declined' | 'expired' }
 }
 
 export interface PodDecision {
@@ -29,7 +37,7 @@ export interface Pod {
   kind: 'my_workers' | 'pod'
   worker_id: string
   worker_name: string
-  worker_state: 'RUNNING' | 'STOPPED' | 'NOT_DEPLOYED'
+  worker_state: 'RUNNING' | 'STOPPED' | 'NOT_DEPLOYED' | 'TERMINATED'
   owner: string
   unread: number
   decisions_open: number

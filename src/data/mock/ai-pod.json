@@ -1,77 +1,148 @@
 {
- "schema_version": "ai-pod-v1",
- "generated_at": "2026-11-22T07:48:00Z",
- "notifications": 3,
- "pods": [
-  {
-   "id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
-   "kind": "my_workers",
-   "worker_id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
-   "worker_name": "Integration modernisation · Payments",
-   "worker_state": "RUNNING",
-   "owner": "AI Worker Administrator",
-   "unread": 3,
-   "decisions_open": 0,
-   "my_role": "Platform administrator",
-   "members": [
+  "schema_version": "ai-pod-v1",
+  "generated_at": "2026-11-22T07:48:00Z",
+  "notifications": 3,
+  "pods": [
     {
-     "name": "AI Worker Administrator",
-     "role": "Platform administrator",
-     "kind": "person"
-    },
-    {
-     "name": "Integration modernisation · Payments",
-     "role": "Running",
-     "kind": "worker"
+      "id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
+      "kind": "my_workers",
+      "worker_id": "063dc05d-bc2a-48c0-a3b7-e0d26ccccf7e",
+      "worker_name": "Integration modernisation · Payments",
+      "worker_state": "RUNNING",
+      "owner": "AI Worker Administrator",
+      "unread": 5,
+      "decisions_open": 0,
+      "my_role": "Platform administrator",
+      "members": [
+        {
+          "name": "AI Worker Administrator",
+          "role": "Platform administrator",
+          "kind": "person"
+        },
+        {
+          "name": "Integration modernisation · Payments",
+          "role": "Running",
+          "kind": "worker"
+        }
+      ],
+      "channels": [
+        {
+          "name": "Console",
+          "state": "on"
+        },
+        {
+          "name": "Teams",
+          "state": "not_reported"
+        }
+      ],
+      "chat_channel": "off",
+      "message_limit": 4000,
+      "input_limit": null,
+      "conversation": "One thread",
+      "started_at": null,
+      "posting": "Available",
+      "decisions_mode": "Can answer",
+      "messages": [
+        {
+          "id": "m1",
+          "author": "Integration modernisation · Payments",
+          "author_kind": "worker",
+          "channel": "Console",
+          "at": "2026-11-17T19:50:00Z",
+          "unread": true,
+          "text": "I'm Integration modernisation · Payments, a modernisation Worker, set up and ready.\nI can: lib to springboot modernization, Java spring boot code quality checklist, Java spring boot services, Java springboot best practices, Mulesoft to springboot modernization.\nI report to 16e6d63e-b62e-46cd-8191-e5eb31eca918. To give me work, message me here with what you need; I'll say what I'll run and its cost limit before I start.",
+          "kind": "message"
+        },
+        {
+          "id": "m2",
+          "author": "Integration modernisation · Payments",
+          "author_kind": "worker",
+          "channel": "Console",
+          "at": "2026-11-19T04:38:00Z",
+          "unread": true,
+          "text": "I haven't run anything yet, and nothing is running now.\nI could:\n1. take on a task you give me here\n2. answer questions about my Enterprise context and Application context",
+          "kind": "message"
+        },
+        {
+          "id": "m3",
+          "author": "Integration modernisation · Payments",
+          "author_kind": "worker",
+          "channel": "Console",
+          "at": "2026-11-19T17:30:00Z",
+          "unread": true,
+          "text": "Today I ran nothing.\nI learned nothing new today.\nNext: nothing is scheduled; tell me what to pick up.",
+          "kind": "message"
+        },
+        {
+          "id": "m4",
+          "kind": "message",
+          "author": "AI Worker Administrator",
+          "author_kind": "person",
+          "channel": "Console",
+          "at": "2026-11-20T09:12:00Z",
+          "unread": false,
+          "text": "Convert the card-authorisation TIBCO process to a Spring Boot service and run the golden cases against it. Propose it as work for me to start."
+        },
+        {
+          "id": "m5",
+          "kind": "proposal",
+          "author": "Integration modernisation · Payments",
+          "author_kind": "worker",
+          "channel": "Console",
+          "at": "2026-11-20T09:13:00Z",
+          "unread": false,
+          "text": "This is in scope. I'll propose it for you to start. If the first attempt does not meet its Definition of Done, I may try once more on a stronger model.",
+          "proposal": {
+            "title": "Convert card-authorisation process to Spring Boot",
+            "cost_limit_usd": null,
+            "state": "approved"
+          }
+        },
+        {
+          "id": "m6",
+          "kind": "event",
+          "author": "Integration modernisation · Payments",
+          "author_kind": "worker",
+          "channel": "Console",
+          "at": "2026-11-20T09:14:00Z",
+          "unread": false,
+          "text": "Run started",
+          "event": {
+            "run_ref": "r-20261120t091400-4b1e",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "m7",
+          "kind": "event",
+          "author": "Integration modernisation · Payments",
+          "author_kind": "worker",
+          "channel": "Console",
+          "at": "2026-11-20T09:31:00Z",
+          "unread": true,
+          "text": "Run finished: did not meet its Definition of Done · cost $3.20",
+          "event": {
+            "run_ref": "r-20261120t091400-4b1e",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "m8",
+          "kind": "proposal",
+          "author": "Integration modernisation · Payments",
+          "author_kind": "worker",
+          "channel": "Console",
+          "at": "2026-11-20T09:32:00Z",
+          "unread": true,
+          "text": "The run missed Functional Equivalence (0.57 of 0.85). I can retry on a stronger model with the same inputs.",
+          "proposal": {
+            "title": "Retry card-authorisation conversion on a stronger model",
+            "cost_limit_usd": 12.5,
+            "state": "proposed"
+          }
+        }
+      ],
+      "decisions": []
     }
-   ],
-   "channels": [
-    {
-     "name": "Console",
-     "state": "on"
-    },
-    {
-     "name": "Teams",
-     "state": "not_reported"
-    }
-   ],
-   "chat_channel": "off",
-   "message_limit": 4000,
-   "input_limit": null,
-   "conversation": "One thread",
-   "started_at": null,
-   "posting": "Available",
-   "decisions_mode": "Can answer",
-   "messages": [
-    {
-     "id": "m1",
-     "author": "Integration modernisation · Payments",
-     "author_kind": "worker",
-     "channel": "Console",
-     "at": "2026-11-17T19:50:00Z",
-     "unread": true,
-     "text": "I'm Integration modernisation · Payments, a modernisation Worker, set up and ready.\nI can: lib to springboot modernization, Java spring boot code quality checklist, Java spring boot services, Java springboot best practices, Mulesoft to springboot modernization.\nI report to 16e6d63e-b62e-46cd-8191-e5eb31eca918. To give me work, message me here with what you need; I'll say what I'll run and its cost limit before I start."
-    },
-    {
-     "id": "m2",
-     "author": "Integration modernisation · Payments",
-     "author_kind": "worker",
-     "channel": "Console",
-     "at": "2026-11-19T04:38:00Z",
-     "unread": true,
-     "text": "I haven't run anything yet, and nothing is running now.\nI could:\n1. take on a task you give me here\n2. answer questions about my Enterprise context and Application context"
-    },
-    {
-     "id": "m3",
-     "author": "Integration modernisation · Payments",
-     "author_kind": "worker",
-     "channel": "Console",
-     "at": "2026-11-19T17:30:00Z",
-     "unread": true,
-     "text": "Today I ran nothing.\nI learned nothing new today.\nNext: nothing is scheduled; tell me what to pick up."
-    }
-   ],
-   "decisions": []
-  }
- ]
+  ]
 }

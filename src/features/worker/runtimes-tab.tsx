@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { Server } from 'lucide-react'
+import { CirclePause, CirclePlay, CircleX, Copy, Ellipsis, PowerOff, RotateCcw, Server, Settings2, type LucideIcon } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { CopyValue } from '@/components/platform/copy-value'
+import { IconTile } from '@/components/platform/icon-tile'
+import { InfoTip } from '@/components/platform/info-tip'
+import { TabBar } from '@/components/platform/tab-bar'
 import { EmptyState } from '@/components/platform/states'
 import { RuntimeStateBadges, STOP_REASON } from '@/components/platform/status-badge'
 import { Timestamp } from '@/components/platform/timestamp'
@@ -83,63 +85,111 @@ function DeployDialog({ op, workerName, onClose }: { op: Op | null; workerName: 
   )
 }
 
+const STATE_TABS: { value: RuntimeRecord['state'] | 'ACTIVE'; label: string; icon: LucideIcon }[] = [
+  { value: 'ACTIVE', label: 'Running', icon: CirclePlay },
+  { value: 'FAILED', label: 'Failed', icon: CircleX },
+  { value: 'STOPPED', label: 'Stopped', icon: CirclePause },
+  { value: 'TERMINATED', label: 'Terminated', icon: PowerOff },
+]
+const inState = (r: RuntimeRecord, t: string) => (t === 'ACTIVE' ? r.state === 'RUNNING' || r.state === 'DEPLOYING' : r.state === t)
+
+function shortImage(image: string | null | undefined) {
+  if (!image) return null
+  return image.includes('sha256:') ? `sha256:${image.split('sha256:')[1].slice(0, 8)}…${image.slice(-4)}` : image
+}
+
+/**
+ * Runtimes as one card: a tab per state (only states that hold runtimes), rows with an icon, the
+ * provider and slot, one main action and a menu for the rest. Created, last reported, image and
+ * package revision sit behind the row's i button instead of two lines of meta on every row.
+ */
 export function RuntimesTab({ ws, ops = null }: { ws: WorkerWorkspace; ops?: WorkerOperations | null }) {
   const [op, setOp] = useState<Op | null>(null)
-  // Live runtimes first (running, then stopped), then the terminated ones, newest first within each.
-  const RANK: Record<RuntimeRecord['state'], number> = { RUNNING: 0, DEPLOYING: 1, STOPPED: 2, FAILED: 3, TERMINATED: 4 }
-  const runtimes = [...ws.runtimes].sort((a, b) => RANK[a.state] - RANK[b.state] || b.created_at.localeCompare(a.created_at))
-  const pg = useListPage(runtimes, ROW_PAGE)
-  const count = (s: RuntimeRecord['state']) => runtimes.filter((r) => r.state === s).length
+  const [chosen, setChosen] = useState<string | null>(null)
+  const runtimes = [...ws.runtimes].sort((a, b) => b.created_at.localeCompare(a.created_at))
+  const counts: Record<string, number> = Object.fromEntries(STATE_TABS.map((t) => [t.value, runtimes.filter((r) => inState(r, t.value)).length]))
+  const shown = STATE_TABS.filter((t) => counts[t.value] > 0)
+  const tab = chosen && counts[chosen] > 0 ? chosen : (shown[0]?.value ?? 'ACTIVE')
+  const rows = runtimes.filter((r) => inState(r, tab))
+  const pg = useListPage(rows, ROW_PAGE)
+  const running = counts.ACTIVE > 0
+  const name = (r: RuntimeRecord) => `${ops?.runtimes[r.id]?.provider ?? (r.target === 'ECS' ? 'ECS' : r.target === 'AZURE' ? 'Azure' : 'Local')} · slot ${r.runtime_slot}`
 
   return (
     <div className="flex flex-col gap-5">
-    {ops && <SpendingLimitCard ops={ops} />}
-    <Card className="gap-0 py-0 [--card-spacing:--spacing(5)]">
-      <CardHeader className="border-b py-5">
-        <CardTitle>Runtimes</CardTitle>
-        {ops?.serving && <CardAction className="text-meta text-muted-foreground">Serving · observed <Timestamp iso={ops.serving.observed_at} /></CardAction>}
-      </CardHeader>
-      {runtimes.length === 0 ? (
-        <EmptyState className="m-5" icon={Server} title="Not deployed yet" description="Deploy it from Packaging once its Package is built." />
-      ) : (
-        <ul className="divide-y">
-          {pg.visible.map((r) => (
-            <li key={r.id} className="grid gap-3 px-5 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
-              <div className="flex min-w-0 flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-item">{ops?.runtimes[r.id]?.provider ?? (r.target === 'ECS' ? 'ECS' : r.target === 'AZURE' ? 'Azure' : 'Local')}{!ops && ` · slot ${r.runtime_slot}`}</span>
-                  <RuntimeStateBadges runtime={r} />
-                </div>
-                <p className="text-meta text-muted-foreground">
-                  {r.stop_reason && <>{STOP_REASON[r.stop_reason]} · </>}
-                  Created <Timestamp iso={r.created_at} /> · last seen <Timestamp iso={r.observed_at} />
-                  {r.state === 'RUNNING' && r.expires_at && <> · stops automatically <Timestamp iso={r.expires_at} /></>}
-                  {r.restart_count > 0 && ` · ${r.restart_count} restarts`}
-                  {ops?.runtimes[r.id] && <> · Package revision {ops.runtimes[r.id].package_revision}{r.desktop_enabled && ' · With desktop'}{ops.runtimes[r.id].agents && ` · ${ops.runtimes[r.id].agents} agents`}{ops.runtimes[r.id].model && ` · ${ops.runtimes[r.id].model}`}</>}
-                </p>
-                <span className="flex items-center gap-1.5 text-meta text-muted-foreground">
-                  Image <CopyValue value={r.image} display={r.image.includes('sha256:') ? `sha256:${r.image.split('sha256:')[1].slice(0, 8)}…${r.image.slice(-4)}` : r.image} label="image digest" />
-                </span>
-              </div>
-              <div className="flex gap-2 md:justify-end">
-                {r.state !== 'TERMINATED' && <Button asChild variant="ghost" size="sm"><Link to={`/workers/${r.composition_id}/runtimes/${r.id}/configuration`}>Configure</Link></Button>}
-                {canResume(r) && <Button variant="outline" size="sm" onClick={() => setOp({ kind: 'resume', runtime: r })}>Resume</Button>}
-                {canRedeploy(r) && <Button variant="outline" size="sm" onClick={() => setOp({ kind: 'redeploy', runtime: r })}>Deploy again</Button>}
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-      <ListPager p={pg} label="runtimes" />
-      {runtimes.length > 0 && (
-        <CardFooter className="px-5 py-3 text-meta text-muted-foreground tabular-nums">
-          {count('RUNNING')} running · {count('DEPLOYING')} deploying · {count('STOPPED')} stopped · {count('FAILED')} failed · {count('TERMINATED')} terminated
-        </CardFooter>
-      )}
-      <DeployDialog op={op} workerName={ws.worker.name} onClose={() => setOp(null)} />
-    </Card>
-    {ops && <DeploymentCard ops={ops} />}
-    {ops && <SamplesCard ops={ops} />}
+      {ops && <SpendingLimitCard ops={ops} />}
+      <section aria-labelledby="runtimes-title" className="overflow-hidden rounded-xl border bg-card">
+        <header className="flex items-center gap-3 px-5 pt-4">
+          <IconTile icon={Server} size="sm" />
+          <h2 id="runtimes-title" className="text-section">Runtimes</h2>
+          {ops?.serving && <span className="ml-auto text-meta text-muted-foreground">Observed <Timestamp iso={ops.serving.observed_at} /></span>}
+        </header>
+        {runtimes.length === 0 ? (
+          <EmptyState className="m-5" icon={Server} title="Not deployed yet" description="Deploy it from Packaging once its Package is built." />
+        ) : (
+          <>
+            <TabBar label="Runtime state" value={tab} onChange={setChosen} items={shown.map((t) => ({ value: t.value, label: t.label, icon: t.icon, count: counts[t.value], alert: t.value === 'FAILED' }))} />
+            <ul className="divide-y">
+              {pg.visible.map((r) => {
+                const extra = ops?.runtimes[r.id]
+                const image = shortImage(r.image)
+                const primary: Op['kind'] | null = canResume(r) ? 'resume' : canRedeploy(r) ? 'redeploy' : null
+                const configurable = r.state !== 'TERMINATED'
+                const menu = (configurable && primary !== null) || (primary === 'resume' && canRedeploy(r)) || Boolean(image)
+                return (
+                  <li key={r.id} className="flex items-center gap-3 px-5 py-3">
+                    <IconTile icon={Server} size="sm" tone="neutral" />
+                    <div className="min-w-0 flex-1">
+                      <p className="flex min-w-0 items-center gap-1.5 text-item">
+                        <span className="truncate">{name(r)}</span>
+                        <InfoTip label={`About ${name(r)}`}>
+                          {r.stop_reason ? `${STOP_REASON[r.stop_reason]}. ` : ''}Created {new Date(r.created_at).toLocaleString()}. Last reported {new Date(r.observed_at).toLocaleString()}.
+                          {extra ? ` Package revision ${extra.package_revision}.` : ''}
+                          {r.desktop_enabled ? ' With desktop.' : ''}
+                          {extra?.agents ? ` ${extra.agents} agents.` : ''}
+                          {extra?.model ? ` ${extra.model}.` : ''}
+                          {` Image ${image ?? 'not reported'}.`}
+                          {r.restart_count > 0 ? ` ${r.restart_count} restarts.` : ''}
+                        </InfoTip>
+                      </p>
+                      <p className="truncate text-meta text-muted-foreground tabular-nums">
+                        {extra ? `Package r${extra.package_revision} · ` : ''}created <Timestamp iso={r.created_at} />
+                      </p>
+                    </div>
+                    <RuntimeStateBadges runtime={r} />
+                    <div className="flex w-40 shrink-0 items-center justify-end gap-1">
+                      {primary ? (
+                        <Button variant="outline" size="sm" onClick={() => setOp({ kind: primary, runtime: r })}>{primary === 'resume' ? 'Resume' : 'Deploy again'}</Button>
+                      ) : configurable ? (
+                        <Button asChild variant="outline" size="sm"><Link to={`/workers/${r.composition_id}/runtimes/${r.id}/configuration`}>Configure</Link></Button>
+                      ) : null}
+                      {menu && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon-sm" aria-label={`More for ${name(r)}`}><Ellipsis aria-hidden="true" /></Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            {configurable && primary && (
+                              <DropdownMenuItem asChild><Link to={`/workers/${r.composition_id}/runtimes/${r.id}/configuration`}><Settings2 aria-hidden="true" />Configure</Link></DropdownMenuItem>
+                            )}
+                            {primary === 'resume' && canRedeploy(r) && <DropdownMenuItem onSelect={() => setOp({ kind: 'redeploy', runtime: r })}><RotateCcw aria-hidden="true" />Deploy again</DropdownMenuItem>}
+                            {image && <DropdownMenuItem onSelect={() => void navigator.clipboard?.writeText(r.image)}><Copy aria-hidden="true" />Copy image digest</DropdownMenuItem>}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+            <ListPager p={pg} label="runtimes" />
+          </>
+        )}
+        <DeployDialog op={op} workerName={ws.worker.name} onClose={() => setOp(null)} />
+      </section>
+      {/* The deployment's agents only mean something while a runtime is running. */}
+      {ops && running && <DeploymentCard ops={ops} />}
+      {ops && <SamplesCard ops={ops} running={running} />}
     </div>
   )
 }

@@ -5,8 +5,8 @@
  "fleet": {
   "skill_changes": 14,
   "approved": 75,
-  "gathering": 104,
-  "waiting": 2,
+  "gathering": 97,
+  "waiting": 9,
   "learned": 181,
   "learned_knowledge": 84,
   "workers": 35,
@@ -28,7 +28,7 @@
   "fc9e6504-c542-5823-b4c7-b78e461668b7": {
    "new": 14,
    "learned": 32,
-   "sentinel": 0,
+   "sentinel": 7,
    "stopped_as_of": "2026-10-28T04:30:00Z"
   },
   "90b57f2e-ea6e-5614-a5af-e61f5237d08c": {
@@ -145,7 +145,7 @@
    "learned": {
     "facts": 24,
     "facts_approved": 4,
-    "facts_gathering": 20,
+    "facts_gathering": 14,
     "fact_kinds": {
      "Fact": 22,
      "Pattern": 1,
@@ -157,13 +157,13 @@
     "skills_in_use": 0,
     "model_choices": 5,
     "model_choices_approved": 4,
-    "model_choices_gathering": 1
+    "model_choices_gathering": 0
    },
    "graph": {
     "learned": 32,
     "approved": 11,
-    "gathering": 21,
-    "waiting": 0,
+    "gathering": 14,
+    "waiting": 7,
     "source_runs": 30,
     "kinds": {
      "Facts": 22,
@@ -674,12 +674,12 @@
     {
      "id": "fact:fact/77",
      "kind": "fact",
-     "state": "gathering",
+     "state": "waiting",
      "title": "Generation failed at the Scripts executed step",
-     "source_runs": 1,
+     "source_runs": 3,
      "latest": "2026-10-25T05:01:00Z",
-     "evidence": "1 run, not yet confirmed",
-     "source_label": "Memory · 1 run",
+     "evidence": "3 certified runs agree · waiting for Sentinel",
+     "source_label": "Memory · 3 runs",
      "what": "A lesson from a run that missed its checks at the Scripts executed step.",
      "where": "Memory · from 1 run at the Scripts executed step · latest Oct 25, 10:31 AM",
      "runs": [
@@ -690,8 +690,8 @@
       }
      ],
      "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
-     "next": "A later certified run at this step, over the same inputs.",
-     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+     "next": "Sentinel reviews it against the replayed runs and approves or declines it.",
+     "applied": "Not applied yet: the Worker uses it only once Sentinel approves it."
     },
     {
      "id": "fact:fact/78",
@@ -718,12 +718,12 @@
     {
      "id": "fact:fact/79",
      "kind": "fact",
-     "state": "gathering",
+     "state": "waiting",
      "title": "Generation failed at the Scripts executed step",
-     "source_runs": 1,
+     "source_runs": 3,
      "latest": "2026-10-24T05:03:00Z",
-     "evidence": "1 run, not yet confirmed",
-     "source_label": "Memory · 1 run",
+     "evidence": "3 certified runs agree · waiting for Sentinel",
+     "source_label": "Memory · 3 runs",
      "what": "A lesson from a run that missed its checks at the Scripts executed step.",
      "where": "Memory · from 1 run at the Scripts executed step · latest Oct 24, 10:33 AM",
      "runs": [
@@ -734,18 +734,18 @@
       }
      ],
      "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
-     "next": "A later certified run at this step, over the same inputs.",
-     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+     "next": "Sentinel reviews it against the replayed runs and approves or declines it.",
+     "applied": "Not applied yet: the Worker uses it only once Sentinel approves it."
     },
     {
      "id": "fact:fact/80",
      "kind": "fact",
-     "state": "gathering",
+     "state": "waiting",
      "title": "Generation failed at the Scripts executed step",
-     "source_runs": 1,
+     "source_runs": 3,
      "latest": "2026-10-23T05:07:00Z",
-     "evidence": "1 run, not yet confirmed",
-     "source_label": "Memory · 1 run",
+     "evidence": "3 certified runs agree · waiting for Sentinel",
+     "source_label": "Memory · 3 runs",
      "what": "A lesson from a run that missed its checks at the Scripts executed step.",
      "where": "Memory · from 1 run at the Scripts executed step · latest Oct 23, 10:37 AM",
      "runs": [
@@ -756,8 +756,8 @@
       }
      ],
      "changed": "At the Scripts executed step, a run generating the script from the survey and regenerating the script on Gemini 3.6 Flash (mid tier) missed Test Script to Test Case Traceability (measured 0%, needs 100%) and 4 other checks.",
-     "next": "A later certified run at this step, over the same inputs.",
-     "applied": "Not applied: a lesson is shown to people and does not change a run until a later run confirms it."
+     "next": "Sentinel reviews it against the replayed runs and approves or declines it.",
+     "applied": "Not applied yet: the Worker uses it only once Sentinel approves it."
     },
     {
      "id": "fact:fact/81",
@@ -872,12 +872,12 @@
     {
      "id": "fact:fact/77",
      "kind": "fact",
-     "state": "gathering",
+     "state": "waiting",
      "title": "Scripts drift from the cases' intended steps",
-     "source_runs": 1,
+     "source_runs": 3,
      "latest": "2026-10-20T05:09:00Z",
-     "evidence": "1 run, not yet confirmed",
-     "source_label": "Memory · 1 run",
+     "evidence": "3 certified runs agree · waiting for Sentinel",
+     "source_label": "Memory · 3 runs",
      "what": "Generated scripts took steps the test cases did not ask for.",
      "where": "Memory · from 1 run at the Scripts executed step · latest Oct 20, 10:39 AM",
      "runs": [
@@ -888,8 +888,8 @@
       }
      ],
      "changed": "Scripts added navigation steps the supplied cases did not contain, so “Scripts do what their test cases say” fell short.",
-     "next": "A later certified run at this step, over the same inputs.",
-     "applied": "Not applied until a later run confirms it."
+     "next": "Sentinel reviews it against the replayed runs and approves or declines it.",
+     "applied": "Not applied yet: the Worker uses it only once Sentinel approves it."
     },
     {
      "id": "fact:fact/78",
@@ -916,12 +916,12 @@
     {
      "id": "fact:fact/79",
      "kind": "fact",
-     "state": "gathering",
+     "state": "waiting",
      "title": "Test Script to Test Case Traceability fell short",
-     "source_runs": 1,
+     "source_runs": 3,
      "latest": "2026-10-19T05:01:00Z",
-     "evidence": "1 run, not yet confirmed",
-     "source_label": "Memory · 1 run",
+     "evidence": "3 certified runs agree · waiting for Sentinel",
+     "source_label": "Memory · 3 runs",
      "what": "A run whose scripts did not trace back to every test case.",
      "where": "Memory · from 1 run · latest Oct 19, 10:31 AM",
      "runs": [
@@ -932,18 +932,18 @@
       }
      ],
      "changed": "Traceability measured below its 100% bar.",
-     "next": "A later certified run at this step, over the same inputs.",
-     "applied": "Not applied until a later run confirms it."
+     "next": "Sentinel reviews it against the replayed runs and approves or declines it.",
+     "applied": "Not applied yet: the Worker uses it only once Sentinel approves it."
     },
     {
      "id": "fact:fact/80",
      "kind": "fact",
-     "state": "gathering",
+     "state": "waiting",
      "title": "Test Script to Test Case Traceability fell short",
-     "source_runs": 1,
+     "source_runs": 3,
      "latest": "2026-10-18T13:19:00Z",
-     "evidence": "1 run, not yet confirmed",
-     "source_label": "Memory · 1 run",
+     "evidence": "3 certified runs agree · waiting for Sentinel",
+     "source_label": "Memory · 3 runs",
      "what": "A run whose scripts did not trace back to every test case.",
      "where": "Memory · from 1 run · latest Oct 18, 6:49 PM",
      "runs": [
@@ -954,8 +954,8 @@
       }
      ],
      "changed": "Traceability measured below its 100% bar.",
-     "next": "A later certified run at this step, over the same inputs.",
-     "applied": "Not applied until a later run confirms it."
+     "next": "Sentinel reviews it against the replayed runs and approves or declines it.",
+     "applied": "Not applied yet: the Worker uses it only once Sentinel approves it."
     },
     {
      "id": "fact:fact/81",
@@ -1153,12 +1153,12 @@
     {
      "id": "routing:routing/qe/89",
      "kind": "model_choice",
-     "state": "gathering",
+     "state": "waiting",
      "title": "Quality engineering · Scripts executed → Claude Sonnet 5",
-     "source_runs": 1,
+     "source_runs": 3,
      "latest": "2026-10-17T10:10:00Z",
-     "evidence": "1 run, not yet confirmed",
-     "source_label": "Runtime · 1 run",
+     "evidence": "3 certified runs agree · waiting for Sentinel",
+     "source_label": "Memory · 3 runs",
      "what": "Which model tier the Worker uses for one class of work, learned from how its runs went.",
      "where": "Memory · from 1 run · latest Oct 17, 3:40 PM",
      "runs": [
@@ -1169,8 +1169,8 @@
       }
      ],
      "changed": "Scripts executed on Claude Sonnet 5 met their checks.",
-     "next": "A later certified run at this step.",
-     "applied": "Runs follow the composed routing until this route is adopted."
+     "next": "Sentinel reviews it against the replayed runs and approves or declines it.",
+     "applied": "Not applied yet: the Worker uses it only once Sentinel approves it."
     },
     {
      "id": "context:enterprise/90",
@@ -1235,7 +1235,169 @@
      "source": "Application context, version 7"
     }
    ],
-   "skills_in_use": []
+   "skills_in_use": [],
+   "skill_pipeline": [
+    {
+     "id": "sp-reuse-120",
+     "skill": "qe-testcase-script-reuse-and-recovery",
+     "version": "1.2.0",
+     "stage": "sentinel",
+     "state": "waiting",
+     "reason": "Sentinel is waiting for a replay of the revised draft before it decides.",
+     "attempts": 1,
+     "updated_at": "2026-10-28T09:12:00Z",
+     "steps": [
+      {
+       "stage": "noticed",
+       "at": "unknown"
+      },
+      {
+       "stage": "due",
+       "at": "unknown"
+      },
+      {
+       "stage": "drafted",
+       "at": "unknown"
+      },
+      {
+       "stage": "checked",
+       "at": "2026-10-28T08:40:00Z"
+      },
+      {
+       "stage": "handed",
+       "at": "2026-10-28T09:12:00Z"
+      },
+      {
+       "stage": "sentinel",
+       "at": null
+      },
+      {
+       "stage": "in_use",
+       "at": null
+      }
+     ]
+    },
+    {
+     "id": "sp-reuse-draft",
+     "skill": "qe-testcase-script-reuse-and-recovery",
+     "version": null,
+     "stage": "drafted",
+     "state": "stopped",
+     "reason": "The revised draft still fails its checks.",
+     "attempts": 13,
+     "updated_at": "2026-10-28T05:06:00Z",
+     "steps": [
+      {
+       "stage": "noticed",
+       "at": "2026-10-20T04:30:00Z"
+      },
+      {
+       "stage": "due",
+       "at": "2026-10-21T04:30:00Z"
+      },
+      {
+       "stage": "drafted",
+       "at": "2026-10-28T05:06:00Z"
+      },
+      {
+       "stage": "checked",
+       "at": null
+      },
+      {
+       "stage": "handed",
+       "at": null
+      },
+      {
+       "stage": "sentinel",
+       "at": null
+      },
+      {
+       "stage": "in_use",
+       "at": null
+      }
+     ]
+    },
+    {
+     "id": "sp-reuse-110",
+     "skill": "qe-testcase-script-reuse-and-recovery",
+     "version": "1.1.0",
+     "stage": "sentinel",
+     "state": "declined",
+     "reason": "Sentinel declined it: traceability fell below 100% in the replay.",
+     "attempts": 1,
+     "updated_at": "2026-10-26T06:00:00Z",
+     "steps": [
+      {
+       "stage": "noticed",
+       "at": "unknown"
+      },
+      {
+       "stage": "due",
+       "at": "unknown"
+      },
+      {
+       "stage": "drafted",
+       "at": "unknown"
+      },
+      {
+       "stage": "checked",
+       "at": "unknown"
+      },
+      {
+       "stage": "handed",
+       "at": "2026-10-25T10:00:00Z"
+      },
+      {
+       "stage": "sentinel",
+       "at": "2026-10-26T06:00:00Z"
+      },
+      {
+       "stage": "in_use",
+       "at": null
+      }
+     ]
+    },
+    {
+     "id": "sp-scripts-executed",
+     "skill": "scripts-executed",
+     "version": null,
+     "stage": "due",
+     "state": "gathering",
+     "reason": "Needs 3 agreeing certified runs before a draft; has 1.",
+     "attempts": 0,
+     "updated_at": "2026-10-27T05:04:00Z",
+     "steps": [
+      {
+       "stage": "noticed",
+       "at": "2026-10-26T05:09:00Z"
+      },
+      {
+       "stage": "due",
+       "at": "2026-10-27T05:04:00Z"
+      },
+      {
+       "stage": "drafted",
+       "at": null
+      },
+      {
+       "stage": "checked",
+       "at": null
+      },
+      {
+       "stage": "handed",
+       "at": null
+      },
+      {
+       "stage": "sentinel",
+       "at": null
+      },
+      {
+       "stage": "in_use",
+       "at": null
+      }
+     ]
+    }
+   ]
   }
  }
 }

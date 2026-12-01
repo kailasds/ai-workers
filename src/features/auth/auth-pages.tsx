@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
-import { Bot } from 'lucide-react'
+import { ArrowRight, Bot, Eye, EyeOff, Lock, ShieldCheck, UserRound } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'
 import { Label } from '@/components/ui/label'
 import { Spinner } from '@/components/ui/spinner'
+import { LoginScene } from './login-scene'
 
 function PublicFrame({ title, lead, children }: { title: string; lead: string; children: React.ReactNode }) {
   return (
@@ -29,44 +31,75 @@ function PublicFrame({ title, lead, children }: { title: string; lead: string; c
   )
 }
 
-// MOCK: the real console posts credentials to its own API, which exchanges them with the
-// identity provider and sets an httpOnly cookie; the browser never holds a token. Here any
-// username with a non-empty password signs in; "locked" shows a named failure.
+/// MOCK: no backend call yet. Any username with a password signs in and opens Home. The real
+// console will post credentials to its own API, which sets an httpOnly cookie.
 export function LoginPage() {
   const navigate = useNavigate()
   const { state } = useLocation() as { state: { from?: string } | null }
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [show, setShow] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [failure, setFailure] = useState<{ title: string; detail: string } | null>(null)
+  const [tried, setTried] = useState(false)
+  const missingUser = tried && !username.trim()
+  const missingPass = tried && !password
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
+    setTried(true)
+    if (!username.trim() || !password) return
     setBusy(true)
-    setFailure(null)
-    setTimeout(() => {
-      setBusy(false)
-      if (username.trim().toLowerCase() === 'locked') {
-        setFailure({ title: 'Account locked', detail: 'Try again in 300 seconds, or contact your platform administrator.' })
-      } else if (!username.trim() || !password) {
-        setFailure({ title: 'Username or password is incorrect', detail: 'Check both fields and try again.' })
-      } else {
-        navigate(state?.from ?? '/home', { replace: true })
-        return
-      }
-      setPassword('')
-    }, 600)
+    setTimeout(() => navigate(state?.from ?? '/workers', { replace: true }), 700)
   }
+
   return (
-    <PublicFrame title="Sign in" lead="Compose · Operate · Govern">
-      {failure && <Alert variant="destructive" aria-live="polite"><AlertTitle>{failure.title}</AlertTitle><AlertDescription>{failure.detail}</AlertDescription></Alert>}
-      <form onSubmit={submit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5"><Label htmlFor="username">Username</Label><Input id="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} /></div>
-        <div className="flex flex-col gap-1.5"><Label htmlFor="password">Password</Label><Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
-        <Button type="submit" disabled={busy}>{busy && <Spinner />}Sign in</Button>
-      </form>
-      <Link to="/auth/forgot" className="text-meta underline underline-offset-4">Forgot your password?</Link>
-      <p className="border-t pt-4 text-meta text-muted-foreground">{import.meta.env.VITE_ENVIRONMENT_LABEL ?? 'Development · aiworker'}</p>
-    </PublicFrame>
+    <main className="grid min-h-svh bg-card lg:grid-cols-[1.15fr_1fr]">
+      {/* The brand panel. On phones it becomes a short header above the form. */}
+      <section className="h-24 lg:h-auto">
+        <LoginScene />
+      </section>
+
+      <section className="flex items-center justify-center px-6 py-12 sm:px-10">
+        <div className="login-rise w-full max-w-sm">
+          <h1 className="text-page">Welcome back</h1>
+          <p className="mt-2 text-body text-muted-foreground">Sign in to your AI Worker Platform account.</p>
+
+          <form onSubmit={submit} noValidate className="mt-8 flex flex-col gap-5">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="username">Username</Label>
+              <InputGroup className="h-11">
+                <InputGroupAddon><UserRound aria-hidden="true" /></InputGroupAddon>
+                <InputGroupInput id="username" autoComplete="username" autoFocus placeholder="Your username" value={username} onChange={(e) => setUsername(e.target.value)} aria-invalid={missingUser || undefined} aria-describedby={missingUser ? 'username-error' : undefined} />
+              </InputGroup>
+              {missingUser && <p id="username-error" className="text-meta text-destructive">Enter your username.</p>}
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="password">Password</Label>
+              <InputGroup className="h-11">
+                <InputGroupAddon><Lock aria-hidden="true" /></InputGroupAddon>
+                <InputGroupInput id="password" type={show ? 'text' : 'password'} autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={missingPass || undefined} aria-describedby={missingPass ? 'password-error' : undefined} />
+                <InputGroupAddon align="inline-end">
+                  <InputGroupButton size="icon-xs" onClick={() => setShow((s) => !s)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show}>
+                    {show ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                  </InputGroupButton>
+                </InputGroupAddon>
+              </InputGroup>
+              {missingPass && <p id="password-error" className="text-meta text-destructive">Enter your password.</p>}
+            </div>
+            <Button type="submit" size="lg" className="group mt-1 h-11" disabled={busy}>
+              {busy ? <Spinner /> : null}
+              {busy ? 'Signing in…' : 'Sign in'}
+              {!busy && <ArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
+            </Button>
+          </form>
+
+          <p className="mt-10 flex items-center gap-2 text-meta text-muted-foreground">
+            <ShieldCheck className="size-4" aria-hidden="true" />
+            Demo mode · nothing leaves this browser
+          </p>
+        </div>
+      </section>
+    </main>
   )
 }
 

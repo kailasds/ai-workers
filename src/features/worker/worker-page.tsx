@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
-import { ArrowLeft, ArrowRight, Ellipsis, MessageSquare, Monitor, PackageCheck, Pencil, Plus, SearchX, Send, Sprout } from 'lucide-react'
+import { Activity, ArrowLeft, Brain, Ellipsis, Fingerprint, GitBranch, LayoutDashboard, MessageSquare, Monitor, RefreshCw, PackageCheck, Pencil, SearchX, Send, Server, ShieldCheck, Sprout, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DetailSheet } from '@/components/platform/detail-sheet'
 import { PageContainer } from '@/components/platform/page-container'
-import { LINE_TAB, LINE_TABS_LIST, TabCount } from '@/components/platform/section-nav'
+import { TabBar } from '@/components/platform/tab-bar'
 import { EmptyState, ErrorState, LoadingRegion } from '@/components/platform/states'
 import { useResource } from '@/hooks/use-resource'
 import { ApiError } from '@/lib/api/client'
@@ -29,7 +28,10 @@ import { SimilarWorkers } from './similar-workers'
 import { VersionsTab } from './versions-tab'
 import { WorkerKpis } from './worker-kpis'
 import { MeetingsTab } from './operations'
-import { useWorkerParams, WORKER_VIEWS, type WorkerView } from './use-worker-params'
+import { BrainAttention, HowItLearnsView, LearningView, useLearningDetail } from './brain-section'
+import { SECTION_OF, useWorkerParams, WORKER_SECTIONS, type WorkerSection, type WorkerView } from './use-worker-params'
+
+const SECTION_ICON: Record<WorkerSection, LucideIcon> = { package: LayoutDashboard, runs: Activity, brain: Brain, sentinel: ShieldCheck, runtimes: Server, versions: GitBranch }
 
 const ORIGIN_LABEL: Record<string, string> = { '/dashboard': 'Outcomes', '/workers': 'Home', '/learning': 'Learning', '/sentinel': 'Sentinel' }
 
@@ -56,8 +58,8 @@ function Header({ ws, ops, onIdentity, onView }: { ws: WorkerWorkspace; ops: Wor
   return (
     <header className="flex flex-col gap-3">
       <BackLink />
-      <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-center 2xl:justify-between">
-        <h1 className="min-w-0 text-page text-balance">{w.name}</h1>
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <h1 className="min-w-0 truncate text-page" title={w.name}>{w.name}</h1>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           {access.reachable ? (
             <Button><Monitor aria-hidden="true" />Open console</Button>
@@ -71,27 +73,8 @@ function Header({ ws, ops, onIdentity, onView }: { ws: WorkerWorkspace; ops: Wor
               <TooltipContent id="console-reason">{access.reason}</TooltipContent>
             </Tooltip>
           )}
-          {consoles > 0 && (
-            <Button variant="outline" onClick={() => onView('runtimes')}>
-              All {consoles} {consoles === 1 ? 'console' : 'consoles'}
-              <ArrowRight aria-hidden="true" />
-            </Button>
-          )}
-          {ops?.pod && (
-            <Button asChild variant="outline">
-              <Link to={`/pod/${w.composition_id}`}>
-                <MessageSquare aria-hidden="true" />
-                Open AI Pod
-                {ops.pod.unread > 0 && <span className="grid size-5 place-items-center rounded-full bg-primary text-overline text-primary-foreground tabular-nums">{ops.pod.unread}</span>}
-              </Link>
-            </Button>
-          )}
           <Button asChild variant="outline">
             <Link to={`/compose/guided/${w.composition_id}?mode=review`}><Pencil aria-hidden="true" />Edit Worker</Link>
-          </Button>
-          <Button variant="outline" onClick={onIdentity}>
-            Identity details
-            <Plus aria-hidden="true" />
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -100,7 +83,23 @@ function Header({ ws, ops, onIdentity, onView }: { ws: WorkerWorkspace; ops: Wor
                 More
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuContent align="end" className="w-60">
+              {consoles > 0 && (
+                <DropdownMenuItem onSelect={() => onView('runtimes')}>
+                  <Server aria-hidden="true" />
+                  All {consoles} {consoles === 1 ? 'console' : 'consoles'}
+                </DropdownMenuItem>
+              )}
+              {ops?.pod && (
+                <DropdownMenuItem onSelect={() => navigate(`/pod/${w.composition_id}`)}>
+                  <MessageSquare aria-hidden="true" />
+                  Open AI Pod{ops.pod.unread > 0 ? ` · ${ops.pod.unread} unread` : ''}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onSelect={onIdentity}>
+                <Fingerprint aria-hidden="true" />
+                Identity details
+              </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => navigate(`/learning/workers/${w.composition_id}`)}>
                 <Sprout aria-hidden="true" />
                 Open in Learning
@@ -145,6 +144,7 @@ export function WorkerPage() {
   const comp = useComposition(id, scenario)
   const opsRead = useResource(`ops:${id}:${scenario}`, (signal) => getWorkerOperations(id, { signal, scenario }))
   const ops = opsRead.data ?? null
+  const learning = useLearningDetail(id)
   const [identityOpen, setIdentityOpen] = useState(false)
 
   useEffect(() => {
@@ -174,12 +174,12 @@ export function WorkerPage() {
     )
   }
 
-  const counts: Partial<Record<WorkerView, number>> = {
+  const sectionCounts: Partial<Record<WorkerSection, number>> = {
     versions: ws.versions.length,
     runs: ws.runs.length,
     runtimes: ws.runtimes.length,
-    delivery: ws.deliveries.length,
   }
+  const section = SECTION_OF[view]
   const setView = (v: string) => update({ view: v, run: null }, true)
 
   return (
@@ -187,45 +187,56 @@ export function WorkerPage() {
       <Header ws={ws} ops={ops} onIdentity={() => setIdentityOpen(true)} onView={setView} />
       <WorkerKpis ws={ws} ops={ops} />
 
-      <Tabs value={view} onValueChange={setView} className="gap-6">
-        {/* P-02: tabs on wide screens; one labelled select below 768px. */}
-        <div className="md:hidden">
-          <Select value={view} onValueChange={setView}>
-            <SelectTrigger className="w-full" aria-label="Section">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {WORKER_VIEWS.map((v) => (
-                <SelectItem key={v.value} value={v.value}>
-                  {v.label}
-                  {counts[v.value] !== undefined ? ` (${counts[v.value]})` : ''}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="no-scrollbar hidden overflow-x-auto md:block">
-          <TabsList variant="line" className={LINE_TABS_LIST} aria-label="Section">
-            {WORKER_VIEWS.map((v) => (
-              <TabsTrigger key={v.value} value={v.value} className={LINE_TAB}>
-                {v.label}
-                <TabCount n={counts[v.value]} />
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
+      {/* Six tabs; Brain and Runs switch their own parts with a sub-tab bar inside the section. */}
+      <div className="md:hidden">
+        <Select value={section} onValueChange={(v) => setView(WORKER_SECTIONS.find((x) => x.value === v)!.view)}>
+          <SelectTrigger className="w-full" aria-label="Section"><SelectValue /></SelectTrigger>
+          <SelectContent>{WORKER_SECTIONS.map((v) => <SelectItem key={v.value} value={v.value}>{v.label}</SelectItem>)}</SelectContent>
+        </Select>
+      </div>
+      <TabBar
+        label="Section"
+        className="hidden md:flex"
+        value={section}
+        onChange={(v) => setView(WORKER_SECTIONS.find((x) => x.value === v)!.view)}
+        items={WORKER_SECTIONS.map((v) => ({ value: v.value, label: v.label, icon: SECTION_ICON[v.value], count: sectionCounts[v.value] }))}
+      />
 
-        <TabsContent value="package"><PackageTab ws={ws} comp={comp} /></TabsContent>
-        <TabsContent value="versions"><VersionsTab ws={ws} /></TabsContent>
-        <TabsContent value="runs"><RunsTab ws={ws} ops={ops} selected={run} onSelect={(r) => update({ run: r }, r !== null)} /></TabsContent>
-        <TabsContent value="brain"><BrainTab ws={ws} ops={ops} /></TabsContent>
-        <TabsContent value="knowledge"><KnowledgeTab comp={comp} /></TabsContent>
-        <TabsContent value="learning"><LearningTab ws={ws} ops={ops} /></TabsContent>
-        <TabsContent value="sentinel"><SentinelTab ws={ws} ops={ops} /></TabsContent>
-        <TabsContent value="runtimes"><RuntimesTab ws={ws} ops={ops} /></TabsContent>
-        <TabsContent value="meetings"><MeetingsTab ops={ops} /></TabsContent>
-        <TabsContent value="delivery"><DeliveryTab ws={ws} ops={ops} /></TabsContent>
-      </Tabs>
+      {section === 'brain' && (
+        <TabBar
+          label="Brain"
+          variant="sub"
+          className="-mb-2 rounded-xl border"
+          value={view}
+          onChange={setView}
+          items={[
+            { value: 'knowledge', label: 'What it knows', icon: Brain },
+            { value: 'learning', label: 'What it is learning', icon: Sprout, count: learning?.skill_pipeline?.length },
+            { value: 'brain', label: 'How it learns', icon: RefreshCw },
+          ]}
+        />
+      )}
+      {section === 'runs' && ops && (
+        <TabBar label="Runs" variant="sub" className="-mb-2 rounded-xl border" value={view} onChange={setView} items={[{ value: 'runs', label: 'Runs', icon: Activity, count: ws.runs.length }, { value: 'meetings', label: 'Meetings', icon: MessageSquare }]} />
+      )}
+
+      <div>
+        {view === 'package' && <PackageTab ws={ws} comp={comp} />}
+        {(view === 'versions' || view === 'delivery') && (
+          <div className="flex flex-col gap-5">
+            <VersionsTab ws={ws} />
+            <DeliveryTab ws={ws} ops={ops} />
+          </div>
+        )}
+        {view === 'runs' && <RunsTab ws={ws} ops={ops} selected={run} onSelect={(r) => update({ run: r }, r !== null)} />}
+        {section === 'brain' && <div className="mb-5"><BrainAttention detail={learning} onReview={() => setView('learning')} /></div>}
+        {view === 'brain' && (learning ? <HowItLearnsView ws={ws} detail={learning} /> : <BrainTab ws={ws} ops={ops} />)}
+        {view === 'knowledge' && <KnowledgeTab comp={comp} />}
+        {view === 'learning' && (learning ? <LearningView workerId={id} detail={learning} ops={ops} /> : <LearningTab ws={ws} ops={ops} />)}
+        {view === 'sentinel' && <SentinelTab ws={ws} ops={ops} />}
+        {view === 'runtimes' && <RuntimesTab ws={ws} ops={ops} />}
+        {view === 'meetings' && <MeetingsTab ops={ops} />}
+      </div>
 
       {view === 'versions' && <SimilarWorkers worker={ws.worker} scenario={scenario} />}
 

@@ -59,7 +59,27 @@ export interface LearnedItem {
   applied: string
 }
 
+export type PipelineStage = 'noticed' | 'due' | 'drafted' | 'checked' | 'handed' | 'sentinel' | 'in_use'
+
+/**
+ * One Skill (or Skill version) on its way to being used: the stage it has reached, why it sits
+ * there, and when each stage was reached (`unknown` when the Worker did not report it, null when not
+ * reached). Optional in the wire format.
+ */
+export interface SkillPipeline {
+  id: string
+  skill: string
+  version: string | null
+  stage: PipelineStage
+  state: 'gathering' | 'drafting' | 'stopped' | 'waiting' | 'declined' | 'in_use'
+  reason: string
+  attempts: number
+  updated_at: string
+  steps: { stage: PipelineStage; at: string | null }[]
+}
+
 export interface WorkerLearningDetail {
+  skill_pipeline?: SkillPipeline[]
   items: LearnedItem[]
   rules: { title: string; source: string }[]
   skills_in_use: { key: string; title: string }[]

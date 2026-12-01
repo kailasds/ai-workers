@@ -2,7 +2,12 @@ import { useMemo, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import {
   Bot,
+  CircleCheck,
   CircleDot,
+  CircleX,
+  ClipboardList,
+  Coins,
+  Play,
   Gavel,
   LayoutGrid,
   List,
@@ -14,6 +19,7 @@ import {
   SearchX,
   Send,
   Settings,
+  TriangleAlert,
   UserRound,
   Users,
 } from 'lucide-react'
@@ -35,7 +41,9 @@ import { ListPager, useListPage } from '@/components/platform/list-pager'
 import { CARD_PAGE, ROW_PAGE } from '@/lib/list-sizes'
 import { ApiError } from '@/lib/api/client'
 import { getPod, listPods, sendPodMessage, type Pod, type PodMessage, type PodSummary } from '@/lib/api/pod'
-import { formatCount } from '@/lib/format'
+import { formatCount, formatUsd } from '@/lib/format'
+import { IconTile } from '@/components/platform/icon-tile'
+import { USE_MOCK } from '@/lib/api/client'
 import { initials } from '@/lib/session'
 import { cn } from '@/lib/utils'
 
@@ -43,6 +51,7 @@ const STATE_LABEL: Record<PodSummary['worker_state'], { label: string; tone: 'su
   RUNNING: { label: 'Running', tone: 'success' },
   STOPPED: { label: 'Stopped', tone: 'neutral' },
   NOT_DEPLOYED: { label: 'Not deployed', tone: 'neutral' },
+  TERMINATED: { label: 'Terminated', tone: 'neutral' },
 }
 
 function WorkerAvatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
@@ -155,8 +164,66 @@ export function PodListPage() {
   )
 }
 
-function Bubble({ m }: { m: PodMessage }) {
+/** A run starting or finishing: one centred system line with its status, linked to the run. */
+function EventLine({ m, workerId }: { m: PodMessage; workerId: string }) {
+  const tone = m.event?.tone ?? 'info'
+  const Icon = tone === 'danger' ? CircleX : tone === 'success' ? CircleCheck : Play
+  return (
+    <li className="flex items-center gap-3 text-meta text-muted-foreground">
+      <span className="h-px flex-1 bg-border" />
+      <span className="flex items-center gap-2">
+        <span className={cn('grid size-6 place-items-center rounded-full', tone === 'danger' ? 'bg-destructive/10 text-destructive' : tone === 'success' ? 'bg-success/10 text-success' : 'bg-info/10 text-info')}>
+          <Icon className="size-3.5" aria-hidden="true" />
+        </span>
+        <span className="text-foreground">{m.text}</span>
+        <Timestamp iso={m.at} />
+        {m.event && <Link to={`/workers/${workerId}?view=runs&run=${m.event.run_ref}`} className="text-primary-strong underline-offset-4 hover:underline">Open run</Link>}
+      </span>
+      <span className="h-px flex-1 bg-border" />
+    </li>
+  )
+}
+
+const PROPOSAL_STATE: Record<NonNullable<PodMessage['proposal']>['state'], { tone: 'info' | 'success' | 'neutral'; label: string }> = {
+  proposed: { tone: 'info', label: 'Waiting for you' },
+  approved: { tone: 'success', label: 'Started' },
+  declined: { tone: 'neutral', label: 'Declined' },
+  expired: { tone: 'neutral', label: 'Expired' },
+}
+
+/** Work the Worker offers to start: a title, its state, the cost limit, and Start / Decline. */
+function ProposalCard({ proposal, canAct, reason }: { proposal: NonNullable<PodMessage['proposal']>; canAct: boolean; reason: string | null }) {
+  const [note, setNote] = useState<string | null>(null)
+  const state = PROPOSAL_STATE[proposal.state]
+  const open = proposal.state === 'proposed'
+  return (
+    <div className="mt-2 flex flex-col gap-3 rounded-block border bg-muted/40 p-4 text-foreground">
+      <div className="flex items-center gap-3">
+        <IconTile icon={ClipboardList} size="sm" />
+        <p className="min-w-0 flex-1 text-item">{proposal.title}</p>
+        <StatusBadge tone={state.tone}>{state.label}</StatusBadge>
+      </div>
+      <p className="flex items-center gap-2 text-meta text-muted-foreground">
+        <Coins className="size-3.5" aria-hidden="true" />
+        {proposal.cost_limit_usd === null ? 'No per-run cost limit set' : `Cost limit ${formatUsd(proposal.cost_limit_usd)}`}
+      </p>
+      {open && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" disabled={!canAct} title={reason ?? undefined} onClick={() => setNote(USE_MOCK ? 'Starting work isn’t available in this demo. Nothing was sent.' : 'Coming soon.')}><Play aria-hidden="true" />Start</Button>
+          <Button size="sm" variant="outline" disabled={!canAct} title={reason ?? undefined} onClick={() => setNote(USE_MOCK ? 'Declining isn’t available in this demo. Nothing was sent.' : 'Coming soon.')}>Decline</Button>
+          {!canAct && reason && <span className="text-meta text-muted-foreground">{reason}</span>}
+          {note && <span role="status" className="text-meta text-muted-foreground">{note}</span>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Bubble({ m, pod }: { m: PodMessage; pod: Pod }) {
+  if (m.kind === 'event') return <EventLine m={m} workerId={pod.worker_id} />
   const mine = m.author_kind === 'person'
+  const canAct = pod.worker_state === 'RUNNING'
+  const reason = canAct ? null : `${pod.worker_name.split(' · ')[0]} is ${STATE_LABEL[pod.worker_state].label.toLowerCase()}, so it can’t start work.`
   return (
     <li className={cn('flex gap-3', mine && 'flex-row-reverse')}>
       {mine ? (
@@ -166,11 +233,14 @@ function Bubble({ m }: { m: PodMessage }) {
       )}
       <div className={cn('flex max-w-[44rem] min-w-0 flex-col gap-1', mine && 'items-end')}>
         <p className="flex flex-wrap items-center gap-x-2 text-meta text-muted-foreground">
-          <span className="font-medium text-foreground">{m.author}</span>
+          <span className="font-medium text-foreground">{mine ? 'You' : m.author}</span>
           <Timestamp iso={m.at} />
           <span className="rounded-tag bg-muted px-1.5">{m.channel}</span>
         </p>
-        <div className={cn('rounded-xl px-4 py-3 text-body whitespace-pre-line', mine ? 'bg-primary text-primary-foreground' : 'border bg-card')}>{m.text}</div>
+        <div className={cn('rounded-xl px-4 py-3 text-body whitespace-pre-line', mine ? 'bg-primary text-primary-foreground' : 'border bg-card')}>
+          {m.text}
+          {m.proposal && <ProposalCard proposal={m.proposal} canAct={canAct} reason={reason} />}
+        </div>
       </div>
     </li>
   )
@@ -200,6 +270,14 @@ function Conversation({ pod }: { pod: Pod }) {
 
   return (
     <div className="flex flex-col">
+      {pod.worker_state !== 'RUNNING' && (
+        // Say up front why nothing here can be started, instead of buttons that silently do nothing.
+        <div role="status" className="mx-5 mt-5 flex items-center gap-3 rounded-block bg-warning/10 px-4 py-3 text-body text-warning">
+          <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
+          <span className="flex-1">This Worker is {STATE_LABEL[pod.worker_state].label.toLowerCase()}. You can read its history, but it can’t start new work.</span>
+          <Button asChild variant="outline" size="sm"><Link to={`/workers/${pod.worker_id}?view=runtimes`}>Open runtimes</Link></Button>
+        </div>
+      )}
       <ol className="flex flex-col gap-5 p-5">
         <li className="text-center text-meta text-muted-foreground">Worker conversation starts here</li>
         {messages.map((m, i) => (
@@ -209,7 +287,7 @@ function Conversation({ pod }: { pod: Pod }) {
                 <span className="h-px flex-1 bg-primary/30" />New since you were away<span className="h-px flex-1 bg-primary/30" />
               </li>
             )}
-            <Bubble m={m} />
+            <Bubble m={m} pod={pod} />
           </div>
         ))}
       </ol>

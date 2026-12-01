@@ -56,7 +56,7 @@ function WorkersBand({ p }: { p: Pipeline }) {
   const completed = o?.headlines.completed_runs.value ?? null
   const dod = o?.definition_of_done
   return (
-    <KpiBand title="Overview">
+    <KpiBand title="Overview" summary={[{ label: 'Workers', value: totals?.workers }, { label: 'need attention', value: totals?.attention }, { label: 'met Definition of Done', value: dod?.met }]}>
       <Kpi label="Workers" icon={UserRound} hue="blue" value={totals?.workers} loading={pending(p.portfolio)} failed={failedRead(p.portfolio)} caption={totals ? <><span className="text-foreground">{formatCount(totals.serving)} serving</span> · {formatCount(totals.attention)} need attention</> : undefined}>
         {totals && totals.workers > 0 && (
           <div role="img" aria-label={`${totals.serving} of ${totals.workers} serving`} className="flex h-1.5 gap-px overflow-hidden rounded-full bg-track">
@@ -85,7 +85,7 @@ function PackagingBand({ p }: { p: Pipeline }) {
   const loading = pending(p.drafts) || pending(p.records)
   const failed = failedRead(p.drafts) || failedRead(p.records)
   return (
-    <KpiBand title="Overview" columns={3}>
+    <KpiBand title="Overview" columns={3} summary={[{ label: 'ready to package', value: p.toPackage }, { label: 'sealed, not running', value: sealed }, { label: 'running from a Package', value: deployed }]}>
       <Kpi label="Ready to package" icon={Package} hue="amber" value={p.toPackage} loading={loading} failed={failed} to="/packaging" caption={blocked ? `${formatCount(blocked)} blocked` : undefined} />
       <Kpi label="Sealed, not running" icon={PackageCheck} hue="blue" value={sealed} loading={loading} failed={failed} to="/packaging?queue=packaged" />
       <Kpi label="Running from a Package" icon={Rocket} hue="teal" value={deployed} loading={loading} failed={failed} to="/packaging?queue=deployed" />
@@ -97,7 +97,7 @@ function PackagingBand({ p }: { p: Pipeline }) {
 function DeliveryBand({ p }: { p: Pipeline }) {
   const acked = p.packages.data ? acknowledged(p.packages.data).length : null
   return (
-    <KpiBand title="Overview" columns={3}>
+    <KpiBand title="Overview" columns={3} summary={[{ label: 'with customers', value: p.packages.data?.filter((x) => ['SHARED', 'DOWNLOADED', 'ACKNOWLEDGED'].includes(x.state)).length }, { label: 'acknowledged', value: acked }, { label: 'waiting to prepare', value: p.toPrepare }]}>
       <Kpi label="With customers" icon={Send} hue="teal" value={p.packages.data?.filter((x) => ['SHARED', 'DOWNLOADED', 'ACKNOWLEDGED'].includes(x.state)).length} loading={pending(p.packages)} failed={failedRead(p.packages)} to="/customer-delivery?view=delivered" />
       <Kpi label="Acknowledged" icon={CircleCheck} hue="blue" value={acked} loading={pending(p.packages)} failed={failedRead(p.packages)} to="/customer-delivery?view=delivered" />
       <Kpi label="Waiting to prepare" icon={PackageOpen} hue="amber" value={p.toPrepare} loading={p.toPrepare === null && !p.drafts.error && !p.packages.error} failed={Boolean(p.drafts.error || p.packages.error)} to="/customer-delivery" />

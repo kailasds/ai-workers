@@ -1,16 +1,20 @@
 import { Link } from 'react-router'
-import { ArrowRight, UserRound, FolderOpen, Fingerprint, Workflow, type LucideIcon } from 'lucide-react'
+import { ArrowRight, UserRound, FolderOpen, Fingerprint, PencilRuler, Workflow, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { HUE, workerTypeMeta, type Hue } from '@/components/platform/hue'
+import { HUE, HueTile, workerTypeMeta, type Hue } from '@/components/platform/hue'
+import { ListPager, useListPage } from '@/components/platform/list-pager'
+import { Panel } from '@/components/platform/panel'
 import { PageContainer } from '@/components/platform/page-container'
 import { PageHeader } from '@/components/platform/page-header'
 import { ErrorState, LoadingRegion } from '@/components/platform/states'
 import { StatusBadge } from '@/components/platform/status-badge'
 import { useResource } from '@/hooks/use-resource'
 import { getWorkerTypes } from '@/lib/api/catalog'
+import { listDrafts } from '@/lib/api/compose'
 import { getWorkerPortfolio } from '@/lib/api/workers'
-import { formatCount } from '@/lib/format'
+import { formatCount, formatRelative } from '@/lib/format'
+import { ROW_PAGE } from '@/lib/list-sizes'
 import { cn } from '@/lib/utils'
 import { IDENTITIES } from './compose-model'
 
@@ -101,6 +105,39 @@ export function WorkTypePage() {
           })}
         </ul>
       )}
+
+      <RecentDrafts />
     </PageContainer>
+  )
+}
+
+/**
+ * Drafts still being composed, newest first, so someone who came back to finish one does not have
+ * to go through Saved drafts. Paged at 7; hidden when there are none.
+ */
+function RecentDrafts() {
+  const drafts = useResource('drafts', (signal) => listDrafts({ signal }))
+  const open = (drafts.data ?? []).filter((d) => d.status === 'ACTIVE' && !d.package && d.issues.length > 0).sort((a, b) => b.updated_at.localeCompare(a.updated_at))
+  const pg = useListPage(open, ROW_PAGE)
+  if (!drafts.data || open.length === 0) return null
+  return (
+    <Panel id="continue-composing" title="Continue composing" icon={PencilRuler} hue="violet" count={open.length} flush aside={<Button asChild variant="ghost" size="sm"><Link to="/compose/drafts">All drafts<ArrowRight aria-hidden="true" /></Link></Button>}>
+      <ul className="divide-y">
+        {pg.visible.map((d) => {
+          const meta = workerTypeMeta(d.worker_type)
+          return (
+            <li key={d.composition_id} className="flex items-center gap-3 px-5 py-3">
+              <HueTile hue={meta.hue} icon={meta.icon} size="sm" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-item" title={d.name}>{d.name}</p>
+                <p className="truncate text-meta text-muted-foreground tabular-nums">r{d.revision} · {d.issues.length === 1 ? '1 part open' : `${d.issues.length} parts open`} · {formatRelative(d.updated_at)}</p>
+              </div>
+              <Button asChild variant="outline" size="sm"><Link to={`/compose/guided/${d.composition_id}`}>Continue<ArrowRight aria-hidden="true" /></Link></Button>
+            </li>
+          )
+        })}
+      </ul>
+      <ListPager p={pg} label="drafts" />
+    </Panel>
   )
 }

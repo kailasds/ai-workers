@@ -1,42 +1,60 @@
-import { BookOpen, ClipboardCheck, Languages, ListChecks, type LucideIcon } from 'lucide-react'
-import { Card } from '@/components/ui/card'
+import { BookOpen, ClipboardCheck, Cog, Languages, ListChecks, Scale, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
-import { HUE, type Hue } from '@/components/platform/hue'
+import { type Hue } from '@/components/platform/hue'
+import { InfoTip } from '@/components/platform/info-tip'
+import { ListPager, useListPage } from '@/components/platform/list-pager'
+import { Panel } from '@/components/platform/panel'
 import { ErrorState, LoadingRegion } from '@/components/platform/states'
-import { cn } from '@/lib/utils'
+import { StatusBadge } from '@/components/platform/status-badge'
+import { ROW_PAGE } from '@/lib/list-sizes'
 import type { Composition } from './use-composition'
 
 interface Item {
   key: string
   title: string
-  meta?: React.ReactNode
+  icon: LucideIcon
+  /** What kind of thing the row is, in one word: Skill, Language, EVAL, Done when. */
+  kind: string
+  /** A version worth showing (not the default 1.0.0). */
+  version?: string | null
+  /** A gate: a run that misses it cannot pass. */
+  gate?: boolean
 }
 
-function Part({ title, icon: Icon, hue, items }: { title: string; icon: LucideIcon; hue: Hue; items: Item[] }) {
+/**
+ * One purpose: the rows a person reads as one list, whatever library they came from. Gates lead,
+ * versions show only when they differ from 1.0.0, and every row says what kind of thing it is.
+ */
+function Group({ id, title, icon, hue, about, items }: { id: string; title: string; icon: LucideIcon; hue: Hue; about: string; items: Item[] }) {
+  const pg = useListPage(items, ROW_PAGE)
   return (
-    <Card className="gap-4 p-5">
-      <div className="flex items-center gap-3">
-        <span aria-hidden="true" className={cn('grid size-8 shrink-0 place-items-center rounded-full [&>svg]:size-4', HUE[hue].soft, HUE[hue].text)}><Icon /></span>
-        <h2 className="min-w-0 flex-1 text-section">{title}</h2>
-        <span className="rounded-full bg-chip-neutral px-2 py-0.5 text-meta font-medium tabular-nums">{items.length}</span>
-      </div>
+    <Panel id={id} title={title} icon={icon} hue={hue} count={items.length} flush fill className="h-full" aside={<InfoTip label={`About ${title.toLowerCase()}`}>{about}</InfoTip>}>
       {items.length === 0 ? (
-        <p className="text-body text-muted-foreground">None</p>
+        <p className="px-5 py-4 text-body text-muted-foreground">None</p>
       ) : (
-        <ul className="flex flex-col gap-1.5">
-          {items.map((i) => (
-            <li key={i.key} className="flex items-center justify-between gap-3 rounded-block bg-muted px-3 py-2.5">
-              <span className="min-w-0 truncate text-body" title={i.title}>{i.title}</span>
-              {i.meta && <span className="shrink-0 text-meta text-muted-foreground">{i.meta}</span>}
+        <ul className="flex-1 divide-y">
+          {pg.visible.map((i) => (
+            <li key={i.key} className="flex h-12 items-center gap-3 px-5">
+              <i.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate text-body" title={i.title}>{i.title}</span>
+              {i.version && <span className="shrink-0 rounded-full bg-muted px-2 text-meta text-muted-foreground tabular-nums">v{i.version}</span>}
+              {i.gate ? <StatusBadge tone="info" icon={ShieldCheck}>Gate</StatusBadge> : <span className="shrink-0 text-meta text-muted-foreground">{i.kind}</span>}
             </li>
           ))}
         </ul>
       )}
-    </Card>
+      <ListPager p={pg} label={title} />
+    </Panel>
   )
 }
 
-/** What this Worker was given from the Knowledge library, read the way Compose assembles it. */
+const notDefault = (v: string) => (v === '1.0.0' ? null : v)
+const gatesFirst = (a: Item, b: Item) => Number(!!b.gate) - Number(!!a.gate)
+
+/**
+ * What this Worker was given, read by purpose rather than by library: how it does the work (Skills
+ * and domain languages) and how that work is judged (EVALs and the Definition of Done).
+ */
 export function KnowledgeTab({ comp }: { comp: Composition }) {
   const { draft, catalogs, proposal } = comp
   if (draft.error) return <ErrorState title="The composition record could not be read." message={draft.error.message} onRetry={draft.refresh} retrying={draft.pending} />
@@ -44,15 +62,21 @@ export function KnowledgeTab({ comp }: { comp: Composition }) {
   if (!proposal)
     return (
       <LoadingRegion label="Reading what this Worker knows…" className="grid gap-5 xl:grid-cols-2">
-        {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-56 rounded-xl bg-track" />)}
+        {Array.from({ length: 2 }, (_, i) => <Skeleton key={i} className="h-96 rounded-xl bg-track" />)}
       </LoadingRegion>
     )
+  const works: Item[] = [
+    ...proposal.skills.map((s) => ({ key: `s:${s.name}`, title: s.title, icon: BookOpen, kind: 'Skill', version: notDefault(s.version) })),
+    ...proposal.languages.map((l) => ({ key: `l:${l.domain_id}`, title: l.name, icon: Languages, kind: 'Language', version: notDefault(l.version) })),
+  ]
+  const judged: Item[] = [
+    ...proposal.rubrics.map((r) => ({ key: `d:${r.criterion_key}`, title: r.display_name, icon: ListChecks, kind: 'Done when', gate: r.gating_by_default })),
+    ...proposal.evals.map((e) => ({ key: `e:${e.id}`, title: e.name, icon: ClipboardCheck, kind: 'EVAL', gate: e.hard_gate })),
+  ].sort(gatesFirst)
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-2">
-      <Part title="Skills" icon={BookOpen} hue="blue" items={proposal.skills.map((s) => ({ key: s.name, title: s.title, meta: `v${s.version}` }))} />
-      <Part title="Domain languages" icon={Languages} hue="cyan" items={proposal.languages.map((l) => ({ key: l.domain_id, title: l.name, meta: `v${l.version}` }))} />
-      <Part title="EVAL Playbooks" icon={ClipboardCheck} hue="amber" items={proposal.evals.map((e) => ({ key: e.id, title: e.name, meta: e.hard_gate ? 'Hard gate' : undefined }))} />
-      <Part title="Definition of Done" icon={ListChecks} hue="violet" items={proposal.rubrics.map((r) => ({ key: r.criterion_key, title: r.display_name, meta: r.gating_by_default ? 'Gating' : 'Advisory' }))} />
+    <div className="grid gap-5 xl:grid-cols-2">
+      <Group id="knows-works" title="How it works" icon={Cog} hue="blue" items={works} about="The Skills it follows and the domain languages it speaks. Both come from the Knowledge library and are fixed for this version of the Worker." />
+      <Group id="knows-judged" title="How it is judged" icon={Scale} hue="violet" items={judged} about="The Definition of Done criteria and EVAL Playbooks every run is checked against. A gate is a check the run must pass; the others are reported but do not block it." />
     </div>
   )
 }

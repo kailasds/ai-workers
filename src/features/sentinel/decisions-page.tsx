@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { PlatformFlow } from './platform-figures'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router'
-import { ChevronDown, ChevronRight, FileSearch, Fingerprint, Lightbulb, Search, ShieldCheck, ShieldX, SlidersHorizontal, Users } from 'lucide-react'
+import { CalendarClock, ChevronDown, ChevronRight, CircleCheck, FileSearch, Fingerprint, Gavel, Hash, Lightbulb, Search, ShieldCheck, ShieldX, SlidersHorizontal, TriangleAlert, UserRound, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -14,7 +14,8 @@ import { CopyValue } from '@/components/platform/copy-value'
 import { SECTION_SIZE } from '@/components/platform/section-pager'
 import { Fact, FactList } from '@/components/platform/fact-list'
 import { Pager } from '@/components/platform/pager'
-import { Details, Panel } from '@/components/platform/panel'
+import { InfoTip } from '@/components/platform/info-tip'
+import { Panel } from '@/components/platform/panel'
 import { StatusBadge } from '@/components/platform/status-badge'
 import { Timestamp } from '@/components/platform/timestamp'
 import { usePaged } from '@/hooks/use-paged'
@@ -213,12 +214,6 @@ const APPLIED: Record<Decision['outcome'], string> = {
   failed: 'No, failed',
 }
 
-function receiptSummary(d: Decision) {
-  const need = d.receipts.filter((r) => r.status !== 'not_needed')
-  if (d.receipts.length === 0) return 'No Worker affected'
-  if (need.length === 0) return 'Nothing to confirm'
-  return `${need.filter((r) => r.status === 'confirmed').length} of ${need.length} confirmed`
-}
 
 /**
  * One decision, read top to bottom: what was decided and its status, why, who it touched, the
@@ -251,6 +246,9 @@ export function SentinelDecisionPage() {
     followUps.push(<Button key="rs" variant="outline" asChild><Link to={`?agreement=${agreement.id}`} state={location.state} preventScrollReset>Open agreement to resume</Link></Button>)
   }
   const evidenceCount = d ? d.evidence.headlines.length + d.evidence.runs.length + d.evidence.refs.length : 0
+  const waiting = d && (d.outcome === 'applied') ? d.receipts.filter((r) => r.status === 'awaiting') : []
+  const ageDays = d ? Math.floor((Date.parse(SNAPSHOT_AT) - Date.parse(d.at)) / 86_400_000) : 0
+  const waitingDays = waiting.length > 0 && ageDays >= 1 ? ageDays : null
 
   return (
     <SentinelPage title={d?.title ?? 'Decision not found'} crumbs={[{ label: 'Sentinel', to: '/sentinel' }, { label: 'Decision log', to: back }, { label: d?.id ?? decisionId }]}>
@@ -258,29 +256,43 @@ export function SentinelDecisionPage() {
         <p className="rounded-block border border-dashed px-5 py-4 text-body text-muted-foreground">No decision with this id is in the demo record. <Link to="/sentinel/decisions" className={LINK}>Decision log</Link></p>
       ) : (
         <div className="flex flex-col gap-5">
-          <section aria-label="Decision summary" className="rounded-xl border bg-card p-5">
-            <div className="flex flex-wrap items-center gap-2">
+          {/* Attention first: a stop the Worker has not confirmed after a day is the thing to act on. */}
+          {waitingDays !== null && (
+            <div role="status" className="flex items-center gap-3 rounded-xl border border-warning/30 bg-warning/10 px-5 py-3.5 text-body text-warning">
+              <TriangleAlert className="size-5 shrink-0" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                {waiting.length === 1 ? <><WorkerLink id={waiting[0].workerId} className="font-medium" /> has not confirmed this {TYPE_LABEL[d.type].toLowerCase()}</> : `${waiting.length} Workers have not confirmed this ${TYPE_LABEL[d.type].toLowerCase()}`} for {waitingDays === 1 ? '1 day' : `${waitingDays} days`}.
+              </span>
+              <InfoTip>The platform applied the decision, but the Worker has not sent its receipt. Until it does, it may still be acting on the old state.</InfoTip>
+            </div>
+          )}
+
+          <section aria-label="Decision summary" className="overflow-hidden rounded-xl border bg-card">
+            <div className="flex flex-wrap items-center gap-3 px-5 py-4">
               <StatusOf s={s} d={d} />
-              <span className="text-meta text-muted-foreground">{TYPE_LABEL[d.type]}</span>
+              <p className="min-w-0 flex-1 text-body">{d.summary}</p>
+              {followUps.length > 0 && <div className="flex flex-wrap gap-2">{followUps}</div>}
             </div>
-            <p className="mt-3 text-body">{d.summary}</p>
-            <div className="mt-5 border-t pt-5">
-              <Details
-                rows={[
-                  { label: 'Decided by', value: <>{AUTHORITY_LABEL[d.decidedBy.kind]}{d.decidedBy.name !== AUTHORITY_LABEL[d.decidedBy.kind] && <span className="block text-meta text-muted-foreground">{d.decidedBy.name}</span>}</> },
-                  { label: 'When', value: <Timestamp iso={d.at} /> },
-                  { label: 'Affected Workers', value: d.workerIds.length === 0 ? 'Platform-wide' : d.workerIds.map((w, i) => <span key={w}>{i > 0 && ', '}<WorkerLink id={w} /></span>) },
-                  { label: 'Applied', value: reviewed(s, d) ? 'Reviewed' : APPLIED[d.outcome] },
-                  { label: 'Worker receipt', value: receiptSummary(d) },
-                  { label: 'Decision ID', value: <CopyValue value={d.id} display={d.id} label="decision id" /> },
-                  ...(agreement ? [{ label: 'Agreement', value: <AgreementLink id={agreement.id} className="text-primary-strong">{agreement.item}</AgreementLink> }] : []),
-                ]}
-              />
-            </div>
-            {followUps.length > 0 && <div className="mt-5 flex flex-wrap gap-2 border-t pt-5">{followUps}</div>}
+            {/* One strip of facts; the Worker and its receipt live in the Impact panel, not here too. */}
+            <dl className="grid grid-cols-1 divide-y border-t sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+              {[
+                { icon: Gavel, label: 'Decided by', value: <>{AUTHORITY_LABEL[d.decidedBy.kind]}{d.decidedBy.name !== AUTHORITY_LABEL[d.decidedBy.kind] && <span className="text-muted-foreground"> · {d.decidedBy.name}</span>}</> },
+                { icon: CalendarClock, label: 'When', value: <Timestamp iso={d.at} /> },
+                { icon: CircleCheck, label: 'Applied', value: reviewed(s, d) ? 'Reviewed' : APPLIED[d.outcome] },
+                { icon: Hash, label: 'Decision', value: <CopyValue value={d.id} display={`${d.id} · ${TYPE_LABEL[d.type]}`} label="decision id" /> },
+              ].map((f) => (
+                <div key={f.label} className="flex items-center gap-3 px-5 py-4">
+                  <f.icon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dt className="text-meta text-muted-foreground">{f.label}</dt>
+                    <dd className="truncate text-item">{f.value}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
           </section>
 
-          <div className={parent || followers.length > 0 ? 'grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]' : 'flex flex-col gap-5'}>
+          <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
             <div className="flex min-w-0 flex-col gap-5">
               <Panel id="reasoning" title="Reasoning" icon={Lightbulb} hue="amber">
                 <dl className="flex flex-col gap-4">
@@ -292,37 +304,12 @@ export function SentinelDecisionPage() {
                       <dd className="mt-0.5 text-body"><ul className="list-disc pl-5">{d.conditions.map((c) => <li key={c}>{c}</li>)}</ul></dd>
                     </div>
                   )}
+                  {agreement && <div><dt className="text-meta text-muted-foreground">Agreement</dt><dd className="mt-0.5 text-body"><AgreementLink id={agreement.id} className="text-primary-strong">{agreement.item}</AgreementLink></dd></div>}
                 </dl>
               </Panel>
 
-              <Panel id="impact" title="Impact" icon={Users} hue="blue" count={d.receipts.length} flush>
-                {d.receipts.length === 0 ? <p className="px-5 py-4 text-body text-muted-foreground">Platform-wide; no single Worker.</p> : (
-                  <div className="relative overflow-x-auto">
-                    <table className="w-full text-left text-body">
-                      <caption className="sr-only">Affected Workers</caption>
-                      <thead className="border-b bg-muted/40 text-meta text-muted-foreground">
-                        <tr>
-                          <th scope="col" className="px-5 py-2.5 font-medium">Worker</th>
-                          <th scope="col" className="px-4 py-2.5 font-medium">Receipt</th>
-                          <th scope="col" className="px-4 py-2.5"><span className="sr-only">History</span></th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y">
-                        {d.receipts.map((r) => (
-                          <tr key={r.workerId}>
-                            <td className="min-w-48 px-5 py-3"><WorkerLink id={r.workerId} className="font-medium" />{r.customer && <span className="block text-meta text-muted-foreground">{r.customer}</span>}</td>
-                            <td className="px-4 py-3"><StatusBadge tone={RECEIPT[r.status].tone}>{RECEIPT[r.status].label}</StatusBadge></td>
-                            <td className="px-4 py-3 text-right text-meta"><Link to={`/sentinel/decisions?worker=${r.workerId}`} className={LINK}>Its decisions</Link></td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </Panel>
-
               <Panel id="evidence" title="Evidence" icon={FileSearch} hue="teal" count={evidenceCount}>
-                {evidenceCount === 0 ? <p className="text-body text-muted-foreground">No evidence was recorded with this decision.</p> : (
+                {evidenceCount === 0 ? <p className="flex items-center gap-2 text-body text-muted-foreground"><FileSearch className="size-4" aria-hidden="true" />None recorded with this decision.</p> : (
                   <FactList>
                     {d.evidence.headlines.length > 0 && <Fact label="Recorded headline">{d.evidence.headlines.length === 1 ? d.evidence.headlines[0] : <ul className="list-disc pl-4">{d.evidence.headlines.map((h) => <li key={h}>{h}</li>)}</ul>}</Fact>}
                     {d.evidence.runs.length > 0 && <Fact label="Supporting runs"><ul>{d.evidence.runs.map((r) => <li key={r} className="font-mono text-meta">{r}</li>)}</ul></Fact>}
@@ -350,16 +337,32 @@ export function SentinelDecisionPage() {
               </Collapsible>
             </div>
 
-            {(parent || followers.length > 0) && (
-              <aside className="xl:sticky xl:top-6">
+            <aside className="flex flex-col gap-5 xl:sticky xl:top-6">
+              <Panel id="impact" title="Affected Workers" icon={Users} hue="blue" count={d.receipts.length} flush>
+                {d.receipts.length === 0 ? <p className="px-5 py-4 text-body text-muted-foreground">Platform-wide; no single Worker.</p> : (
+                  <ul className="divide-y">
+                    {d.receipts.map((r) => (
+                      <li key={r.workerId} className="flex items-center gap-3 px-5 py-3">
+                        <UserRound className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                        <div className="min-w-0 flex-1">
+                          <WorkerLink id={r.workerId} className="block truncate text-body font-medium" />
+                          <Link to={`/sentinel/decisions?worker=${r.workerId}`} className={`text-meta ${LINK}`}>Its decisions</Link>
+                        </div>
+                        <StatusBadge tone={RECEIPT[r.status].tone}>{RECEIPT[r.status].label}</StatusBadge>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Panel>
+              {(parent || followers.length > 0) && (
                 <Panel id="related" title="Related decisions" icon={ShieldCheck} hue="blue" count={(parent ? 1 : 0) + followers.length}>
                   <ul className="flex flex-col gap-3 text-body">
                     {parent && <li><span className="text-meta text-muted-foreground">Follows</span><Link to={`/sentinel/decisions/${parent.id}`} state={location.state} className={`block ${LINK}`}>{parent.title}</Link></li>}
                     {followers.map((r) => <li key={r.id}><span className="text-meta text-muted-foreground">Followed by</span><Link to={`/sentinel/decisions/${r.id}`} state={location.state} className={`block ${LINK}`}>{r.title}</Link></li>)}
                   </ul>
                 </Panel>
-              </aside>
-            )}
+              )}
+            </aside>
           </div>
         </div>
       )}

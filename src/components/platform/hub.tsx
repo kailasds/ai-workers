@@ -62,7 +62,16 @@ function readOpen() {
  * design.md §7.1: the navy identity panel, framing white inset cards. The screen's one navy mass.
  * It collapses to its title bar; the choice is remembered in this browser for every hub.
  */
-export function KpiBand({ title, columns = 4, children }: { title: string; columns?: 3 | 4 | 5; children: React.ReactNode }) {
+export interface BandSummary {
+  label: string
+  value: number | null | undefined
+}
+
+/**
+ * Folded, the band still says something: its headline figures sit in the title bar as
+ * "63 Workers · 5 need attention", so it never reads as an empty blue bar.
+ */
+export function KpiBand({ title, columns = 4, summary, children }: { title: string; columns?: 3 | 4 | 5; summary?: BandSummary[]; children: React.ReactNode }) {
   const [open, setOpen] = useState(readOpen)
   const toggle = () => {
     setOpen((o) => {
@@ -85,8 +94,21 @@ export function KpiBand({ title, columns = 4, children }: { title: string; colum
           aria-controls="glance-figures"
           className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg py-1.5 pr-3 pl-3 text-left outline-none hover:bg-primary-foreground/10 focus-visible:ring-3 focus-visible:ring-primary-foreground/60"
         >
-          {title}
-          <span className="inline-flex items-center gap-1.5 text-meta font-medium text-identity-foreground/90">
+          <span className="flex min-w-0 flex-1 items-center gap-4">
+            <span className="shrink-0">{title}</span>
+            {!open && summary && (
+              <span className="hidden min-w-0 items-center gap-1 truncate text-body text-identity-foreground/90 md:flex">
+                {summary.map((s, i) => (
+                  <span key={s.label} className="inline-flex shrink-0 items-baseline gap-1">
+                    {i > 0 && <span aria-hidden="true" className="px-1.5 text-identity-foreground/50">·</span>}
+                    <span className="font-medium text-identity-foreground tabular-nums">{s.value === null || s.value === undefined ? '–' : formatCount(s.value)}</span>
+                    {s.label}
+                  </span>
+                ))}
+              </span>
+            )}
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-meta font-medium text-identity-foreground/90">
             {open ? 'Hide' : 'Show'}
             <ChevronDown className={cn('size-4', open && 'rotate-180')} aria-hidden="true" />
           </span>
