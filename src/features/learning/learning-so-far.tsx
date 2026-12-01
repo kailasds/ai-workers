@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import {
-  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Building2,
@@ -42,7 +42,7 @@ import { formatCount, formatDay } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { LearnedItem, LearnedKind, WorkerLearningDetail } from '@/lib/api/learning'
 import { LessonsPanel } from './worker-detail'
-import { BrainMap, countStates } from './brain-map'
+import { countStates, LearningFlow } from './learning-flow'
 
 // "Learning so far" for one Worker: every learned item on a board by state (or a list), with the
 // detail panel the console opens for each; then lessons, Skills in use and context.
@@ -116,14 +116,13 @@ export function ItemSheet({ item, onClose }: { item: LearnedItem | null; onClose
 
 
 /**
- * The journey a learned item takes, laid out like the brain map: what it knows (approved, the left
- * brain) on the left, what it is still learning (the right brain) on the right, so learning moves
- * right to left. The columns are the states, so no state filter is needed.
+ * The journey a learned item takes, left to right like the learning flow above it: gathering
+ * evidence, waiting for Sentinel, approved. The columns are the states, so no state filter is needed.
  */
-const COLUMNS: { state: LearnedItem['state']; label: string; icon: LucideIcon; side: 'Left brain' | 'Right brain'; about: string }[] = [
-  { state: 'approved', label: 'Approved', icon: CircleCheck, side: 'Left brain', about: 'Sentinel approved it, and the Worker uses it in its runs.' },
-  { state: 'waiting', label: 'Waiting for Sentinel', icon: Hourglass, side: 'Right brain', about: 'Confirmed by enough runs. Sentinel decides whether the Worker may use it.' },
-  { state: 'gathering', label: 'Gathering evidence', icon: CircleDashed, side: 'Right brain', about: 'Seen in runs, but not yet confirmed by enough certified runs. It does not change how the Worker runs.' },
+const COLUMNS: { state: LearnedItem['state']; label: string; icon: LucideIcon; about: string }[] = [
+  { state: 'gathering', label: 'Gathering evidence', icon: CircleDashed, about: 'Seen in runs, but not yet confirmed by enough certified runs. It does not change how the Worker runs.' },
+  { state: 'waiting', label: 'Waiting for Sentinel', icon: Hourglass, about: 'Confirmed by enough runs. Sentinel decides whether the Worker may use it.' },
+  { state: 'approved', label: 'Approved', icon: CircleCheck, about: 'Sentinel approved it, and the Worker uses it in its runs.' },
 ]
 
 /** Items with the same kind, state and title read as one card with a count, not N identical cards. */
@@ -155,10 +154,7 @@ function Column({ col, items, focused, onOpen }: { col: (typeof COLUMNS)[number]
         <col.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         {col.label}
         <span className="rounded-full bg-chip-neutral px-2 text-meta tabular-nums">{formatCount(items.length)}</span>
-        <span className="ml-auto flex items-center gap-1.5">
-          <span className="hidden text-meta text-muted-foreground xl:inline">{col.side}</span>
-          <InfoTip label={`About ${col.label}`}>{col.about}</InfoTip>
-        </span>
+        <InfoTip label={`About ${col.label}`} className="ml-auto">{col.about}</InfoTip>
       </h3>
       {cards.length === 0 ? (
         <p className="flex items-center gap-2 px-4 py-4 text-meta text-muted-foreground"><col.icon className="size-4" aria-hidden="true" />Nothing here</p>
@@ -256,13 +252,13 @@ function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i
         <EmptyState className="m-5" icon={Search} title="No item matches" />
       ) : layout === 'board' ? (
         <>
-          <div className="border-b px-5 py-5">
-            <BrainMap compact counts={countStates(rows)} focus={focus} onSelect={setFocus} />
+          <div className="border-b">
+            <LearningFlow counts={countStates(rows)} focus={focus} onSelect={setFocus} />
           </div>
           <div className="grid items-start gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-2">
             {COLUMNS.map((col, i) => (
               <Fragment key={col.state}>
-                {i > 0 && <ArrowLeft className="mt-4 hidden size-5 text-muted-foreground lg:block" aria-label="moves to" />}
+                {i > 0 && <ArrowRight className="mt-4 hidden size-5 text-muted-foreground lg:block" aria-label="moves to" />}
                 <Column key={`${col.state}|${reset}`} col={col} items={rows.filter((x) => x.state === col.state)} focused={focus === col.state} onOpen={onOpen} />
               </Fragment>
             ))}

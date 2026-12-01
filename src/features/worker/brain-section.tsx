@@ -37,7 +37,7 @@ import { ROW_PAGE } from '@/lib/list-sizes'
 import { cn } from '@/lib/utils'
 import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
 import { ItemSheet } from '../learning/learning-so-far'
-import { BrainMap, countStates } from '../learning/brain-map'
+import { countStates, LearningFlow } from '../learning/learning-flow'
 import { detailFromItems } from '../learning/detail-from-items'
 import { MemoryRecordsCard } from './operations'
 
@@ -322,8 +322,8 @@ export function LearningView({ workerId, detail, ops }: { workerId: string; deta
   const board = (focus?: string) => navigate(`/learning/workers/${workerId}${focus ? `?focus=${focus}` : ''}#learning-so-far`)
   return (
     <div className="flex flex-col gap-5">
-      <Panel id="brain-map" title="Learning status" icon={BrainCircuit} hue="teal" aside={<Button variant="outline" size="sm" onClick={() => board()}>Open board<ArrowRight aria-hidden="true" /></Button>}>
-        <BrainMap counts={countStates(detail.items)} onSelect={board} />
+      <Panel id="learning-flow" title="Learning status" icon={BrainCircuit} hue="teal" flush aside={<span className="flex items-center gap-3"><span className="hidden text-meta text-muted-foreground sm:inline">{formatCount(detail.items.length)} items from {formatCount(new Set(detail.items.flatMap((i) => i.runs.map((r) => r.at))).size || detail.graph.source_runs)} runs</span><Button variant="outline" size="sm" onClick={() => board()}>Open board<ArrowRight aria-hidden="true" /></Button></span>}>
+        <LearningFlow counts={countStates(detail.items)} onSelect={board} />
       </Panel>
       <SkillsInProgress pipeline={detail.skill_pipeline ?? []} />
       <Learned detail={detail} />

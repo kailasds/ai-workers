@@ -284,10 +284,3 @@ body[data-detail-open] #main {
 .login-rise { animation: login-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes login-rise { from { opacity: 0; translate: 0 16px; } }
 
-/* Brain map: the dashed paths that carry learning from the right hemisphere to the left. */
-.brain-flow {
-  animation: brain-flow 1.6s linear infinite;
-}
-@keyframes brain-flow {
-  to { stroke-dashoffset: -20; }
-}

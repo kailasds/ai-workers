@@ -202,8 +202,8 @@ Files: `worker/brain-section.tsx` (new), `worker/knowledge-tab.tsx`, `worker/wor
 - A Skills tab that was always empty.
 
 **Changes**
-- **The canvas is replaced by a board by state.** Three columns in brain order: Approved ←
-  Waiting for Sentinel ← Gathering evidence (see Brain map below). Each column has a count, and its meaning sits behind the i.
+- **The canvas is replaced by a board by state.** Three columns, left to right: Gathering evidence
+  → Waiting for Sentinel → Approved (see Learning flow below). Each column has a count, and its meaning sits behind the i.
   Where an item sits says how far it has got.
 - **Identical items fold into one card** with "×16" and the total source runs. Cards are ordered by
   how many items they hold, then by the newest. Each card shows a coloured kind tile, the title, and
@@ -221,42 +221,37 @@ the backend (see 5–7). The "What it has learned" counts below the section are 
 
 Files: `learning/learning-so-far.tsx`; `learning/learning-canvas.tsx` deleted.
 
-### Brain map (What it is learning and the board)
+### Learning flow (What it is learning and the board)
 
 ![](after/06b-worker-brain-status.png)
 
-- **Learning status** opens What it is learning: a brain seen from above. The **left brain** holds
-  what it knows (Approved, 11). The **right brain** holds what it is still learning: Gathering
-  evidence (14) at the front and Waiting for Sentinel (7) at the back, split along a curved groove.
-  Counts sit in each region, with a card per state beside the brain; each card's i sits inside it.
-- **Drawn like a real brain:** top-view proportions (longer than wide, blunt frontal pole, widest
-  behind the middle), a gently lobed edge and a tight fissure. The gyri are generated in code as
-  evenly spaced winding ridges that follow a smooth swirling field, packed so only a thin sulcus is
-  left between them. Each ridge has a shadow below and a highlight above, with edge shading, a sheen
-  and a floor shadow. The right half splits along a groove like the central sulcus. Same tokens
-  (teal, cyan, amber); the geometry is computed once per load, and each layer is one SVG path.
-- **Mock data:** 7 of this Worker's items now wait for Sentinel (3 facts on the Scripts executed
-  step, 2 traceability facts, the drift fact and one model choice), so all three states show.
-- **Learning moves right to left:** dots travel from the front of the right brain to the back,
-  then across into the left brain. They are driven by `requestAnimationFrame`, so they move the
-  same in every browser. With reduced motion asked for, one slower dot per path. The dots only show
-  while something is still being learned.
-- **Clicking** any region, card or "Open board" opens the board at
-  `/learning/workers/:id?focus=<state>#learning-so-far`, scrolled to it, with that column outlined.
-- **The board carries the same brain:** a compact brain map above the columns (click to focus a
-  column), columns in brain order (Approved | Waiting for Sentinel | Gathering evidence) with ←
-  arrows between them, and a "Left brain" / "Right brain" label on each column.
+Chosen from seven concepts (`concepts/learning-brain/`, A · Learning flow). It replaced the earlier
+brain illustration after feedback.
 
-Files: `learning/brain-map.tsx` (new), `worker/brain-section.tsx`, `learning/learning-so-far.tsx`,
-`learning/worker-learning-page.tsx` (scroll to the board), `index.css` (`.brain-flow`).
+- **Learning status** opens What it is learning: a funnel read left to right. Gathering evidence
+  (everything seen, 32) → Sentinel review (what reached it, 18) → **In its brain** (approved, 11).
+  Band heights are item counts. What stays behind at each stage drifts off as a fading band
+  ("14 still gathering", "7 waiting for Sentinel").
+- Small dots travel along the forward bands, driven by `requestAnimationFrame`; with reduced motion
+  asked for, one slower dot per band.
+- Three cards under the flow (count, a short note, the i inside): Gathering "not used yet", Waiting
+  "needs review", Approved "34% of all". The header says "32 items from 25 runs".
+- Every node, band and card opens the board at `?focus=<state>#learning-so-far`.
+- **The board uses the same flow** above its columns, and the columns follow it left to right:
+  Gathering evidence → Waiting for Sentinel → Approved. The focused state is outlined in the
+  columns and dimmed elsewhere in the flow.
+- On phones the drawing is hidden and the three cards stack.
 
-### Every Worker gets the brain
+Files: `learning/learning-flow.tsx` (new; replaces `brain-map.tsx`), `worker/brain-section.tsx`,
+`learning/learning-so-far.tsx`.
+
+### Every Worker gets the learning flow
 
 ![](after/14b-learning-so-far-any-worker.png)
 
 Only one Worker has a record in the learning summary, but all 25 Workers that have run have learning
-items. `learning/detail-from-items.ts` turns those items into the same shape, so the brain map, the
-board and the Brain tab read the same way for every one of them.
+items. `learning/detail-from-items.ts` turns those items into the same shape, so the learning flow,
+the board and the Brain tab read the same way for every one of them.
 
 - States: agreed → Approved, proposed → Waiting for Sentinel, gathering and recorded → Gathering
   evidence. Kinds: run experiences, facts, techniques and patterns; a proposed Skill change becomes
