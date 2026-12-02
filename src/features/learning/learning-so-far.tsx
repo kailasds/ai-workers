@@ -68,9 +68,9 @@ const runs = (i: LearnedItem) => (i.source_runs === null ? 'Supplied' : `${i.sou
 /** The detail panel for one learned item. */
 export function ItemSheet({ item, onClose }: { item: LearnedItem | null; onClose: () => void }) {
   return (
-    <DetailSheet mode="panel" open={item !== null} onClose={onClose} title={item?.title ?? ''} description={item ? KIND[item.kind].label : undefined}>
+    <DetailSheet open={item !== null} onClose={onClose} title={item?.title ?? ''} description={item ? KIND[item.kind].label : undefined}>
       {item && (
-        <div className="flex flex-col gap-5 p-5">
+        <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone={STATE[item.state].tone}>{STATE[item.state].label}</StatusBadge>
             <span className="text-meta text-muted-foreground">{item.evidence}</span>
@@ -342,30 +342,34 @@ export function WhatItHasLearned({ detail, onAll }: { detail: WorkerLearningDeta
   )
 }
 
-export type SoFarTab = 'overview' | 'lessons' | 'skills' | 'knowledge' | 'context'
+export type SoFarTab = 'overview' | 'lessons' | 'skills' | 'changes' | 'knowledge' | 'context'
 
 /** The Worker's learning, one tab at a time; an item opens in the side panel from any tab. */
-export function LearningSoFar({ detail, tab, onTab }: { detail: WorkerLearningDetail; tab: SoFarTab; onTab: (t: SoFarTab) => void }) {
+export function LearningSoFar({ detail, tab, onTab, aside }: { detail: WorkerLearningDetail; tab: SoFarTab; onTab: (t: SoFarTab) => void; /** An action on the right of the heading. */ aside?: React.ReactNode }) {
   const [open, setOpen] = useState<LearnedItem | null>(null)
   const lessons = detail.lessons.length
   const skills = detail.skills_in_use.length
+  // Copies of the same change to the same section read as one row.
+  const changes = [...new Map(detail.skill_changes.rows.map((c) => [`${c.skill}|${c.section}|${c.change}`, { ...c, copies: detail.skill_changes.rows.filter((x) => x.skill === c.skill && x.section === c.section && x.change === c.change).length }])).values()]
   const items = useMemo(
     () => [
       { value: 'overview', label: 'Learned items', icon: Columns3, count: detail.items.length },
       ...(lessons > 0 || !detail.derived ? [{ value: 'lessons', label: 'Lessons', icon: GraduationCap, count: lessons }] : []),
       ...(skills > 0 ? [{ value: 'skills', label: 'Skills', icon: Wrench, count: skills }] : []),
+      ...(changes.length > 0 ? [{ value: 'changes', label: 'Skill changes', icon: GitPullRequestArrow, count: changes.length }] : []),
       // A Worker without a learning record has no context versions to show.
       ...(detail.derived ? [] : [{ value: 'context', label: 'Context', icon: BookOpen }]),
     ],
-    [lessons, skills, detail.items.length, detail.derived],
+    [lessons, skills, changes.length, detail.items.length, detail.derived],
   )
   // "knowledge" is kept for old callers: learned items now live in the overview.
-  const current = tab === 'knowledge' || (tab === 'skills' && skills === 0) || (detail.derived && (tab === 'context' || (tab === 'lessons' && lessons === 0))) ? 'overview' : tab
+  const current = tab === 'knowledge' || (tab === 'skills' && skills === 0) || (tab === 'changes' && changes.length === 0) || (detail.derived && (tab === 'context' || (tab === 'lessons' && lessons === 0))) ? 'overview' : tab
   return (
     <section id="learning-so-far" aria-labelledby="so-far-title" className="scroll-mt-24 overflow-hidden rounded-xl border bg-card">
       <h2 id="so-far-title" className="flex items-center gap-3 border-b px-5 py-3.5 text-item">
         <span aria-hidden="true" className={cn('grid size-8 place-items-center rounded-block [&>svg]:size-4', HUE.cyan.soft, HUE.cyan.text)}><GitFork /></span>
-        Learning so far
+        <span className="flex-1">Learning so far</span>
+        {aside}
       </h2>
       <TabBar label="Learning so far" value={current} onChange={(v) => onTab(v as SoFarTab)} items={items} />
       {current === 'overview' && <Overview detail={detail} onOpen={setOpen} />}
@@ -373,6 +377,18 @@ export function LearningSoFar({ detail, tab, onTab }: { detail: WorkerLearningDe
       {current === 'skills' && (detail.skills_in_use.length === 0 ? <EmptyState className="m-5" icon={Wrench} title="No Skills yet" /> : (
         <ul className="divide-y">{detail.skills_in_use.map((s) => <li key={s.key} className="flex items-center gap-3 px-5 py-3"><Wrench className="size-4 text-muted-foreground" aria-hidden="true" /><Link to={`/knowledge/skills?skill=${s.key}`} className="text-body">{s.title}</Link></li>)}</ul>
       ))}
+      {current === 'changes' && (
+        <ul className="divide-y">
+          {changes.map((c) => (
+            <li key={c.id} className="flex h-12 items-center gap-3 px-5">
+              <GitPullRequestArrow className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate text-body" title={`${c.skill} · ${c.section}`}>{c.skill} <span className="text-muted-foreground">· {c.section}</span></span>
+              <span className="hidden shrink-0 text-meta text-muted-foreground tabular-nums sm:block">{formatCount(c.runs)} runs</span>
+              <StatusBadge tone="warning" className="shrink-0">{c.change}{c.copies > 1 ? ` ×${c.copies}` : ''}</StatusBadge>
+            </li>
+          ))}
+        </ul>
+      )}
       {current === 'context' && <Context detail={detail} />}
       <ItemSheet item={open} onClose={() => setOpen(null)} />
     </section>

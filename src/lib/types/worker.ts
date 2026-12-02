@@ -93,6 +93,10 @@ export interface PackageableComposition {
     dod_criteria: number
     operating_mode: string | null
     harness: string | null
+    /** The exact parts the composition holds, when the record lists them; otherwise they are proposed from the catalogues. */
+    skill_names?: string[]
+    dsl_domain_ids?: string[]
+    evaluation_ids?: string[]
   }
   package: { id: string; status: string; composition_revision: number; created_at: string } | null
   maturity: {

@@ -35,6 +35,7 @@ export function DetailSheet({
   footer,
   width = 'md',
   mode = 'page',
+  bare = false,
 }: {
   open: boolean
   onClose: () => void
@@ -43,13 +44,15 @@ export function DetailSheet({
   children: React.ReactNode
   /** Actions for the item; shown at the top right of the page. */
   footer?: React.ReactNode
-  /** How wide the content column is. */
+  /** How wide a `panel` is; a page always uses the full content area. */
   width?: 'md' | 'lg' | '2xl'
   /** `panel` keeps a right-hand panel: only for a preview beside a canvas that must stay in view. */
   mode?: 'page' | 'panel'
+  /** The content brings its own panels: no card or padding around it, so it lines up like any page. */
+  bare?: boolean
 }) {
   if (mode === 'panel') return <SidePanel open={open} onClose={onClose} title={title} description={description} footer={footer} width={width}>{children}</SidePanel>
-  return <DetailPage open={open} onClose={onClose} title={title} description={description} footer={footer} width={width}>{children}</DetailPage>
+  return <DetailPage open={open} onClose={onClose} title={title} description={description} footer={footer} width={width} bare={bare}>{children}</DetailPage>
 }
 
 type Props = { open: boolean; onClose: () => void; title: React.ReactNode; description?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode; width: 'md' | 'lg' | '2xl' }
@@ -76,7 +79,7 @@ function SidePanel({ open, onClose, title, description, children, footer, width 
   )
 }
 
-function DetailPage({ open, onClose, title, description, children, footer, width }: Props) {
+function DetailPage({ open, onClose, title, description, children, footer, bare = false }: Props & { bare?: boolean }) {
   const [root, setRoot] = useState<HTMLElement | null>(null)
   useLayoutEffect(() => setRoot(document.getElementById(ROOT_ID)), [])
 
@@ -111,7 +114,8 @@ function DetailPage({ open, onClose, title, description, children, footer, width
         </div>
         {footer && <div className="flex shrink-0 flex-wrap items-center gap-2">{footer}</div>}
       </header>
-      <div className={cn('w-full rounded-xl border bg-card p-6', width === 'md' ? 'max-w-3xl' : width === 'lg' ? 'max-w-4xl' : 'max-w-5xl')}>{children}</div>
+      {/* A full page: the content uses the whole content area, like any other page. */}
+      {bare ? children : <div className="w-full rounded-xl border bg-card p-6">{children}</div>}
     </PageContainer>,
     root,
   )

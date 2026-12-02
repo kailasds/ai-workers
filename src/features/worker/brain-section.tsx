@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import {
   ArrowRight,
   Bot,
@@ -10,7 +10,6 @@ import {
   FileCode2,
   GitPullRequestArrow,
   Layers,
-  Lightbulb,
   ListChecks,
   Play,
   RefreshCw,
@@ -28,16 +27,15 @@ import { InfoTip } from '@/components/platform/info-tip'
 import { ListPager, useListPage } from '@/components/platform/list-pager'
 import { Panel } from '@/components/platform/panel'
 import { StatusBadge } from '@/components/platform/status-badge'
-import { TabBar } from '@/components/platform/tab-bar'
 import { Timestamp } from '@/components/platform/timestamp'
 import { useResource } from '@/hooks/use-resource'
-import { getLearningSummary, type LearnedItem, type Lesson, type PipelineStage, type SkillPipeline, type WorkerLearningDetail } from '@/lib/api/learning'
+import { getLearningSummary, type PipelineStage, type SkillPipeline, type WorkerLearningDetail } from '@/lib/api/learning'
 import { formatCount, formatDay } from '@/lib/format'
 import { ROW_PAGE } from '@/lib/list-sizes'
 import { cn } from '@/lib/utils'
 import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
-import { ItemSheet } from '../learning/learning-so-far'
-import { countStates, LearningFlow } from '../learning/learning-flow'
+import { LearningSoFar, type SoFarTab } from '../learning/learning-so-far'
+import { BrainTab } from './brain-tabs'
 import { detailFromItems } from '../learning/detail-from-items'
 import { MemoryRecordsCard } from './operations'
 
@@ -109,9 +107,9 @@ function MiniStepper({ p }: { p: SkillPipeline }) {
 function PipelineSheet({ p, onClose }: { p: SkillPipeline | null; onClose: () => void }) {
   const at = p ? STAGES.findIndex((s) => s.key === p.stage) : -1
   return (
-    <DetailSheet mode="panel" open={p !== null} onClose={onClose} title={p ? pipeName(p) : ''} description="Skill in progress">
+    <DetailSheet open={p !== null} onClose={onClose} title={p ? pipeName(p) : ''} description="Skill in progress">
       {p && (
-        <div className="flex flex-col gap-5 p-5">
+        <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone={PIPE_STATE[p.state].tone}>{PIPE_STATE[p.state].label}</StatusBadge>
             {p.attempts > 1 && <span className="text-meta text-muted-foreground">{p.attempts} attempts</span>}
@@ -182,153 +180,34 @@ function SkillsInProgress({ pipeline }: { pipeline: SkillPipeline[] }) {
   )
 }
 
-// ── What it learned ─────────────────────────────────────────────────────────
+// ── What it is learning ─────────────────────────────────────────────────────
 
-const ITEM_STATE: Record<LearnedItem['state'], { tone: Tone; label: string }> = {
-  approved: { tone: 'success', label: 'Approved' },
-  waiting: { tone: 'warning', label: 'Waiting for Sentinel' },
-  gathering: { tone: 'neutral', label: 'Gathering evidence' },
-}
-
-const LESSON_STATE: Record<Lesson['state'], { tone: Tone; label: string }> = {
-  open: { tone: 'info', label: 'Open' },
-  resolved: { tone: 'success', label: 'Resolved' },
-  dismissed: { tone: 'neutral', label: 'Dismissed' },
-}
-
-/** The same lesson from many runs reads as one row with its run count, not N identical rows. */
-interface LessonGroup { key: string; title: string; will_do: string; runs: number; latest: string; best: string; state: Lesson['state'] }
-
-function groupLessons(lessons: Lesson[]): LessonGroup[] {
-  const by = new Map<string, Lesson[]>()
-  for (const l of lessons) by.set(`${l.title}|${l.state}`, [...(by.get(`${l.title}|${l.state}`) ?? []), l])
-  return [...by.entries()]
-    .map(([key, ls]) => {
-      const best = ls.reduce((a, b) => (b.criteria_met > a.criteria_met ? b : a))
-      return { key, title: ls[0].title, will_do: ls[0].will_do, runs: ls.length, latest: ls.map((l) => l.learned_at).sort().at(-1)!, best: `${best.criteria_met} of ${best.criteria_total}`, state: ls[0].state }
-    })
-    .sort((a, b) => Number(a.state !== 'open') - Number(b.state !== 'open') || b.latest.localeCompare(a.latest))
-}
-
-const runsLabel = (n: number | null) => (n === null ? 'Supplied' : `${formatCount(n)} ${n === 1 ? 'run' : 'runs'}`)
-
-function Rows<T>({ rows, label, render, empty }: { rows: T[]; label: string; render: (r: T) => React.ReactNode; empty: string }) {
-  const pg = useListPage(rows, ROW_PAGE)
-  if (rows.length === 0) return <p className="px-5 py-4 text-body text-muted-foreground">{empty}</p>
-  return (
-    <>
-      <ul className="divide-y">{pg.visible.map(render)}</ul>
-      <ListPager p={pg} label={label} />
-    </>
-  )
-}
-
-type LearnedTab = 'lessons' | 'knowledge' | 'models' | 'changes'
-
-/** Everything the Worker drew from its runs, one kind per tab, a status on every row. */
-function Learned({ detail }: { detail: WorkerLearningDetail }) {
-  const [picked, setTab] = useState<LearnedTab | null>(null)
-  const [item, setItem] = useState<LearnedItem | null>(null)
-  const lessons = groupLessons(detail.lessons)
-  const knowledge = detail.items.filter((i) => i.kind === 'fact' || i.kind === 'technique' || i.kind === 'pattern' || i.kind === 'experience')
-  const models = detail.items.filter((i) => i.kind === 'model_choice')
-  const changeMap = new Map<string, { skill: string; section: string; change: string; runs: number; copies: number; at: string }>()
-  for (const c of detail.skill_changes.rows) {
-    const k = `${c.skill}|${c.section}|${c.change}`
-    const prev = changeMap.get(k)
-    changeMap.set(k, prev ? { ...prev, copies: prev.copies + 1 } : { skill: c.skill, section: c.section, change: c.change, runs: c.runs, copies: 1, at: c.recorded_at })
-  }
-  const changes = [...changeMap.values()]
-  // Only kinds this Worker has learned get a tab; the first one opens.
-  const tabs = [
-    { value: 'lessons', label: 'Lessons', icon: ListChecks, count: lessons.length },
-    { value: 'knowledge', label: 'Knowledge', icon: Layers, count: knowledge.length },
-    { value: 'models', label: 'Model choices', icon: Bot, count: models.length },
-    { value: 'changes', label: 'Skill changes', icon: GitPullRequestArrow, count: changes.length },
-  ].filter((t) => t.count > 0)
-  const tab: LearnedTab = picked && tabs.some((t) => t.value === picked) ? picked : ((tabs[0]?.value as LearnedTab | undefined) ?? 'knowledge')
-
-  const itemRow = (icon: LucideIcon) => (i: LearnedItem) => {
-    const Icon = icon
-    return (
-      <li key={i.id}>
-        <button type="button" onClick={() => setItem(i)} className="flex h-12 w-full items-center gap-3 px-5 text-left outline-none hover:bg-muted/50 focus-visible:bg-muted/50">
-          <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate text-body" title={i.title}>{i.title}</span>
-          <span className="hidden w-20 shrink-0 text-right text-meta text-muted-foreground tabular-nums sm:block">{runsLabel(i.source_runs)}</span>
-          <StatusBadge tone={ITEM_STATE[i.state].tone} className="shrink-0 justify-center md:w-44">{ITEM_STATE[i.state].label}</StatusBadge>
-          <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-        </button>
-      </li>
-    )
-  }
-
-  return (
-    <Panel id="learned" title="What it learned" icon={Lightbulb} hue="amber" flush>
-      <TabBar
-        label="What it learned"
-        variant="sub"
-        value={tab}
-        onChange={(v) => setTab(v as LearnedTab)}
-        items={tabs}
-      />
-      {tab === 'lessons' && (
-        <Rows
-          key="lessons"
-          rows={lessons}
-          label="Lessons"
-          empty="No lessons yet."
-          render={(l) => (
-            <li key={l.key} className="flex h-12 items-center gap-3 px-5">
-              <ListChecks className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <span className="flex min-w-0 flex-1 items-center gap-1.5">
-                <span className="truncate text-body" title={l.title}>{l.title}</span>
-                <InfoTip label="What the Worker does with this lesson">{l.will_do} Best run met {l.best} criteria; latest {formatDay(l.latest)}.</InfoTip>
-              </span>
-              <span className="hidden w-20 shrink-0 text-right text-meta text-muted-foreground tabular-nums sm:block">{runsLabel(l.runs)}</span>
-              <StatusBadge tone={LESSON_STATE[l.state].tone} className="shrink-0 justify-center md:w-44">{LESSON_STATE[l.state].label}</StatusBadge>
-              <span className="size-4 shrink-0" />
-            </li>
-          )}
-        />
-      )}
-      {tab === 'knowledge' && <Rows key="knowledge" rows={knowledge} label="Knowledge" empty="Nothing learned as knowledge yet." render={itemRow(Layers)} />}
-      {tab === 'models' && <Rows key="models" rows={models} label="Model choices" empty="No model choices learned yet." render={itemRow(Bot)} />}
-      {tab === 'changes' && (
-        <Rows
-          key="changes"
-          rows={changes}
-          label="Skill changes"
-          empty="No Skill changes proposed."
-          render={(c) => (
-            <li key={`${c.skill}|${c.section}|${c.change}`} className="flex h-12 items-center gap-3 px-5">
-              <GitPullRequestArrow className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <span className="min-w-0 flex-1 truncate text-body" title={`${c.skill} · ${c.section}`}>{c.skill} <span className="text-muted-foreground">· {c.section}</span></span>
-              <span className="hidden w-20 shrink-0 text-right text-meta text-muted-foreground tabular-nums sm:block">{runsLabel(c.runs)}</span>
-              <StatusBadge tone="warning" className="shrink-0 justify-center md:w-44">{c.change}{c.copies > 1 ? ` ×${c.copies}` : ''}</StatusBadge>
-              <span className="size-4 shrink-0" />
-            </li>
-          )}
-        />
-      )}
-      <ItemSheet item={item} onClose={() => setItem(null)} />
-    </Panel>
-  )
-}
-
-/** What it is learning: the Skills on their way, then everything learned so far, then its memory. */
-export function LearningView({ workerId, detail, ops }: { workerId: string; detail: WorkerLearningDetail; ops: WorkerOperations | null }) {
-  const navigate = useNavigate()
-  const board = (focus?: string) => navigate(`/learning/workers/${workerId}${focus ? `?focus=${focus}` : ''}#learning-so-far`)
+/**
+ * What it is learning: Learning so far first (the flow, the kind tags and the board), then the
+ * Skills on their way, then its memory. How it learns opens from the heading button.
+ */
+export function LearningView({ ws, detail, ops, howOpen, onHow }: { ws: WorkerWorkspace; detail: WorkerLearningDetail; ops: WorkerOperations | null; howOpen: boolean; onHow: (open: boolean) => void }) {
+  const [tab, setTab] = useState<SoFarTab>('overview')
   return (
     <div className="flex flex-col gap-5">
-      <Panel id="learning-flow" title="Learning status" icon={BrainCircuit} hue="teal" flush aside={<span className="flex items-center gap-3"><span className="hidden text-meta text-muted-foreground sm:inline">{formatCount(detail.items.length)} items from {formatCount(new Set(detail.items.flatMap((i) => i.runs.map((r) => r.at))).size || detail.graph.source_runs)} runs</span><Button variant="outline" size="sm" onClick={() => board()}>Open board<ArrowRight aria-hidden="true" /></Button></span>}>
-        <LearningFlow counts={countStates(detail.items)} onSelect={board} />
-      </Panel>
+      <LearningSoFar detail={detail} tab={tab} onTab={setTab} aside={<HowItLearnsButton onClick={() => onHow(true)} />} />
       <SkillsInProgress pipeline={detail.skill_pipeline ?? []} />
-      <Learned detail={detail} />
       {ops && <MemoryRecordsCard ops={ops} />}
+      <HowItLearnsSheet open={howOpen} onClose={() => onHow(false)} ws={ws} detail={detail} ops={ops} />
     </div>
+  )
+}
+
+export function HowItLearnsButton({ onClick }: { onClick: () => void }) {
+  return <Button variant="outline" size="sm" onClick={onClick}><RefreshCw aria-hidden="true" />How it learns</Button>
+}
+
+/** How it learns, opened on demand: the loop and settings, or the memory engine when there is no learning record. */
+export function HowItLearnsSheet({ open, onClose, ws, detail, ops }: { open: boolean; onClose: () => void; ws: WorkerWorkspace; detail: WorkerLearningDetail | null; ops: WorkerOperations | null }) {
+  return (
+    <DetailSheet open={open} onClose={onClose} title="How it learns" bare>
+      {detail ? <HowItLearnsView ws={ws} detail={detail} /> : <BrainTab ws={ws} ops={ops} />}
+    </DetailSheet>
   )
 }
 

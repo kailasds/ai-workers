@@ -20,7 +20,9 @@ export function proposalFor(d: Draft, c: Catalogs) {
   const counts = d.contents
   const harness = c.harnesses.find((h) => h.display_name === ctx?.harness) ?? null
 
-  const skills = (qe
+  // The parts the composition lists, in its order, when it lists them; otherwise proposed by rule.
+  const pick = <T,>(ids: string[] | undefined, pool: T[], key: (t: T) => string) => (ids?.length ? ids.flatMap((id) => pool.filter((t) => key(t) === id)) : null)
+  const skills = pick(counts?.skill_names, c.skills, (s) => s.name) ?? (qe
     ? c.skills.filter((s) => s.name.startsWith('qe-'))
     : c.skills.filter((s) => s.category === 'modernisation' || /spring/i.test(s.name))
   )
@@ -29,9 +31,9 @@ export function proposalFor(d: Draft, c: Catalogs) {
 
   const prefix = domainOf(d.business_domain_key)?.dslPrefix
   const dslPool = qe ? c.dsl.filter((x) => x.path.startsWith('Cross-industry > Quality engineering')) : c.dsl.filter((x) => prefix && x.path.startsWith(prefix))
-  const languages = dslPool.slice(0, Math.max(counts?.languages ?? 1, 1))
+  const languages = pick(counts?.dsl_domain_ids, c.dsl, (x) => x.domain_id) ?? dslPool.slice(0, Math.max(counts?.languages ?? 1, 1))
 
-  const evals = c.evals.filter((e) => (qe ? e.id.startsWith('qe.') : e.id.startsWith('codeplus.') || e.id.startsWith('modernisation.'))).slice(0, counts?.evaluations || 10)
+  const evals = pick(counts?.evaluation_ids, c.evals, (e) => e.id) ?? c.evals.filter((e) => (qe ? e.id.startsWith('qe.') : e.id.startsWith('codeplus.') || e.id.startsWith('modernisation.'))).slice(0, counts?.evaluations || 10)
 
   const withTests = d.context_key.includes('-tests')
   const rubrics = c.rubrics

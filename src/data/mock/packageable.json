@@ -1279,12 +1279,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "7abf0d94-c744-51c3-a3a7-137f3deea7d1",
@@ -1713,12 +1739,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "6863d774-7d71-5ac8-b3f2-e8970bc65de1",
@@ -1833,10 +1885,36 @@
     "business_domain_key": "insurance-claims",
     "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "79f4ee2a-5397-5301-9070-135ece7efe97",
@@ -2007,12 +2085,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "c64d9c73-e9dc-593f-9415-1b6636f72585",
@@ -2481,12 +2585,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "41dc3cc5-1a0d-58ac-9d3c-1394e543c7e9",
@@ -2833,12 +2963,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 10,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "6a9d51da-13c7-5e65-856a-7407529d46a5",
@@ -3018,12 +3174,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "e77e5c18-e73e-5630-8cd8-4ca50164b31c",
@@ -3383,12 +3565,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "0dd776a2-b91d-5dde-bea2-572b398d98dc",
@@ -3441,12 +3649,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "70365e01-ff83-5db8-8a66-f31b74de9654",
@@ -3619,12 +3853,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "bf3fe6a4-dfe3-5d23-9eff-dd1776b2df9b",
@@ -3855,12 +4115,38 @@
    "contents": {
     "context_label": "Test Automation Script Generation + Test Suite Execution + Reporting",
     "business_domain_key": "insurance",
-    "skills": 5,
+    "skills": 7,
     "languages": 1,
-    "evaluations": 4,
+    "evaluations": 12,
     "dod_criteria": 5,
     "operating_mode": "bounded",
-    "harness": "Quality Engineering Harness"
+    "harness": "Quality Engineering Harness",
+    "skill_names": [
+     "qe-page-object-standards",
+     "qe-bdd-authoring-standards",
+     "qe-synthetic-data-rules",
+     "qe-test-design-standards",
+     "qe-coverage-audit-rubric",
+     "dora-ict-operational-resilience",
+     "eu-ai-act-high-risk-conformance"
+    ],
+    "dsl_domain_ids": [
+     "parametric-insurance-product-lifecycle"
+    ],
+    "evaluation_ids": [
+     "qe.test_script_traceability",
+     "qe.gherkin_conformance",
+     "qe.test_data_availability",
+     "qe.report_generation",
+     "bfsi.compliance.dora.governance_and_framework",
+     "bfsi.compliance.dora.incident_classification",
+     "bfsi.compliance.dora.resilience_testing",
+     "bfsi.compliance.dora.third_party_arrangements",
+     "bfsi.compliance.eu_ai_act.human_oversight",
+     "bfsi.compliance.eu_ai_act.record_keeping",
+     "bfsi.compliance.eu_ai_act.role_and_classification",
+     "bfsi.compliance.eu_ai_act.transparency_duties"
+    ]
    },
    "package": {
     "id": "88219bef-fa0f-50ed-a745-b4649c053fc5",

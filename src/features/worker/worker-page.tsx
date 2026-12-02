@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
-import { Activity, ArrowLeft, Brain, Ellipsis, Fingerprint, GitBranch, LayoutDashboard, MessageSquare, Monitor, RefreshCw, PackageCheck, Pencil, SearchX, Send, Server, ShieldCheck, Sprout, type LucideIcon } from 'lucide-react'
+import { Activity, ArrowLeft, Brain, Ellipsis, Fingerprint, GitBranch, LayoutDashboard, MessageSquare, Monitor, PackageCheck, Pencil, SearchX, Send, Server, ShieldCheck, Sprout, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -16,7 +16,7 @@ import { ApiError } from '@/lib/api/client'
 import { getWorkerOperations, getWorkerWorkspace } from '@/lib/api/workers'
 import type { WorkerOperations, WorkerWorkspace } from '@/lib/types/worker'
 import { consoleState } from '../registry/worker-actions'
-import { BrainTab, LearningTab } from './brain-tabs'
+import { LearningTab } from './brain-tabs'
 import { DeliveryTab } from './delivery-tab'
 import { KnowledgeTab } from './knowledge-tab'
 import { IdentityDetails, PackageTab } from './package-tab'
@@ -28,7 +28,7 @@ import { SimilarWorkers } from './similar-workers'
 import { VersionsTab } from './versions-tab'
 import { WorkerKpis } from './worker-kpis'
 import { MeetingsTab } from './operations'
-import { BrainAttention, HowItLearnsView, LearningView, useLearningDetail } from './brain-section'
+import { BrainAttention, HowItLearnsButton, HowItLearnsSheet, LearningView, useLearningDetail } from './brain-section'
 import { SECTION_OF, useWorkerParams, WORKER_SECTIONS, type WorkerSection, type WorkerView } from './use-worker-params'
 
 const SECTION_ICON: Record<WorkerSection, LucideIcon> = { package: LayoutDashboard, runs: Activity, brain: Brain, sentinel: ShieldCheck, runtimes: Server, versions: GitBranch }
@@ -207,12 +207,11 @@ export function WorkerPage() {
           label="Brain"
           variant="sub"
           className="-mb-2 rounded-xl border"
-          value={view}
+          value={view === 'brain' ? 'learning' : view}
           onChange={setView}
           items={[
             { value: 'knowledge', label: 'What it knows', icon: Brain },
             { value: 'learning', label: 'What it is learning', icon: Sprout, count: learning?.skill_pipeline?.length || undefined },
-            { value: 'brain', label: 'How it learns', icon: RefreshCw },
           ]}
         />
       )}
@@ -230,9 +229,18 @@ export function WorkerPage() {
         )}
         {view === 'runs' && <RunsTab ws={ws} ops={ops} selected={run} onSelect={(r) => update({ run: r }, r !== null)} />}
         {section === 'brain' && <div className="mb-5"><BrainAttention detail={learning} onReview={() => setView('learning')} /></div>}
-        {view === 'brain' && (learning ? <HowItLearnsView ws={ws} detail={learning} /> : <BrainTab ws={ws} ops={ops} />)}
         {view === 'knowledge' && <KnowledgeTab comp={comp} />}
-        {view === 'learning' && (learning ? <LearningView workerId={id} detail={learning} ops={ops} /> : <LearningTab ws={ws} ops={ops} />)}
+        {/* How it learns opens over What it is learning; ?view=brain keeps old links and the back button working. */}
+        {(view === 'learning' || view === 'brain') &&
+          (learning ? (
+            <LearningView ws={ws} detail={learning} ops={ops} howOpen={view === 'brain'} onHow={(open) => setView(open ? 'brain' : 'learning')} />
+          ) : (
+            <div className="flex flex-col gap-3">
+              <div className="flex justify-end"><HowItLearnsButton onClick={() => setView('brain')} /></div>
+              <LearningTab ws={ws} ops={ops} />
+              <HowItLearnsSheet open={view === 'brain'} onClose={() => setView('learning')} ws={ws} detail={null} ops={ops} />
+            </div>
+          ))}
         {view === 'sentinel' && <SentinelTab ws={ws} ops={ops} />}
         {view === 'runtimes' && <RuntimesTab ws={ws} ops={ops} />}
         {view === 'meetings' && <MeetingsTab ops={ops} />}

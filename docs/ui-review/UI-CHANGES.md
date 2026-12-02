@@ -222,6 +222,35 @@ the backend (see 5–7). The "What it has learned" counts below the section are 
 
 Files: `learning/learning-so-far.tsx`; `learning/learning-canvas.tsx` deleted.
 
+### Second pass on the Brain tab
+
+- **What it knows carries the manager's data.** A composition can now list its exact parts
+  (`contents.skill_names`, `dsl_domain_ids`, `evaluation_ids`); the proposal uses them when present
+  and proposes by rule otherwise. Every "Test Script Generation and Execution · Insurance" Worker
+  (the manager's Worker) and Claims Regression Test Engineer list the 7 Skills (with DORA and
+  EU AI Act), the "Parametric product, policy and payout" language and the 12 EVALs (4 QE, 4 DORA,
+  4 AI Act). They show in the manager's four groups, as tabs on one What it knows panel: Skills 7 ·
+  Domain languages 1 · EVAL Playbooks 12 · Definition of Done 5, in his order, with each row's
+  version or Gate badge, paged at 7. One panel with tabs means a group of one never leaves a
+  half-empty box beside a long one.
+- **Learning so far moved to the top of What it is learning** (the flow, the kind tags and the
+  board), with a Skill changes tab when there are any. Skills in progress and Memory records follow.
+  The separate Learning status and What it learned panels are gone; they repeated the board.
+- **How it learns is no longer a tab.** A "How it learns" button in the Learning so far heading opens
+  it as a page (the loop, settings and links). `?view=brain` opens it, so old links and the back
+  button still work. Workers without a learning record get the same button over their memory view.
+- **No right-hand panels.** A learned item and a Skill in progress now open as pages with a back
+  button, like every other detail, and the detail page uses the full content width (it was capped).
+  `content-rules.md` drops the canvas exception, since the canvas is gone.
+- **Same side margins on every page.** `PageContainer` no longer caps content at 1400px, so every page
+  keeps the 32px gutter whatever the screen width (before, pages wider than 1400px got ~65px while
+  Home had 32px). A detail page built from panels (`DetailSheet bare`, used by How it learns) no
+  longer sits inside an extra padded card.
+
+Files: `compose/proposal.ts`, `lib/types/worker.ts`, `data/mock/packageable.json`,
+`worker/brain-section.tsx`, `worker/worker-page.tsx`, `learning/learning-so-far.tsx`,
+`components/platform/detail-sheet.tsx`, `.claude/skills/frontend-kit/references/content-rules.md`.
+
 ### Learning flow (What it is learning and the board)
 
 ![](after/06b-worker-brain-status.png)
