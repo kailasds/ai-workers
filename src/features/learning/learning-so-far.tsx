@@ -17,16 +17,14 @@ import {
   Layers,
   Hourglass,
   List,
+  ListChecks,
   Network,
   Route,
   Scale,
-  Search,
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { CopyValue } from '@/components/platform/copy-value'
 import { DetailSheet } from '@/components/platform/detail-sheet'
@@ -208,8 +206,8 @@ function ItemRows({ rows, onOpen }: { rows: LearnedItem[]; onOpen: (i: LearnedIt
 }
 
 /**
- * Everything learned, as a board by state (or a list). One filter row: kind and search. Kinds with
- * nothing learned are not offered.
+ * Everything learned, as a board by state (or a list). One filter row: kind tags (pick any number;
+ * none picked means all) and the layout switch. Kinds with nothing learned get no tag.
  */
 function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i: LearnedItem) => void }) {
   const [layout, setLayout] = useState<'board' | 'list'>('board')
@@ -220,36 +218,41 @@ function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i
     setLayout('board')
     setParams((p) => { const n = new URLSearchParams(p); if (focus === st) n.delete('focus'); else n.set('focus', st); return n }, { replace: true, preventScrollReset: true })
   }
-  const [kind, setKind] = useState<'all' | LearnedKind>('all')
-  const [q, setQ] = useState('')
+  const [picked, setPicked] = useState<Set<LearnedKind>>(new Set())
   const all = detail.items
-  const term = q.trim().toLowerCase()
-  const rows = all.filter((i) => (kind === 'all' || i.kind === kind) && (!term || i.title.toLowerCase().includes(term)))
+  const rows = all.filter((i) => picked.size === 0 || picked.has(i.kind))
   const kinds = KIND_ORDER.filter((k) => all.some((i) => i.kind === k))
-  const reset = `${kind}|${term}`
+  const toggle = (k: LearnedKind) => setPicked((cur) => { const n = new Set(cur); if (n.has(k)) n.delete(k); else n.add(k); return n })
+  const reset = [...picked].sort().join(',')
+  const tag = (on: boolean) => cn('inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-meta font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', on ? 'border-primary bg-primary-soft text-primary-strong' : 'bg-card text-foreground hover:bg-muted')
 
   return (
     <div className="flex flex-col">
-      <div className="flex flex-wrap items-center gap-3 border-b px-5 py-3">
-        <Select value={kind} onValueChange={(v) => setKind(v as typeof kind)}>
-          <SelectTrigger size="sm" className="w-52" aria-label="Kind"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All kinds · {formatCount(all.length)}</SelectItem>
-            {kinds.map((k) => <SelectItem key={k} value={k}>{KIND[k].plural} · {formatCount(all.filter((i) => i.kind === k).length)}</SelectItem>)}
-          </SelectContent>
-        </Select>
-        {kind !== 'all' && <InfoTip label={`About ${KIND[kind].plural}`}>{KIND[kind].about}</InfoTip>}
-        <InputGroup className="h-8 w-full sm:w-60">
-          <InputGroupAddon><Search aria-hidden="true" /></InputGroupAddon>
-          <InputGroupInput placeholder="Search learning items" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search learning items" />
-        </InputGroup>
-        <ToggleGroup type="single" variant="outline" size="sm" value={layout} onValueChange={(v) => v && setLayout(v as typeof layout)} aria-label="Layout" className="sm:ml-auto">
+      <div className="flex flex-col gap-3 border-b px-5 py-3 lg:flex-row lg:items-start">
+        <div role="group" aria-label="Filter by kind" className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+          <button type="button" aria-pressed={picked.size === 0} onClick={() => setPicked(new Set())} className={tag(picked.size === 0)}>
+            <ListChecks className="size-3.5" aria-hidden="true" />All<span className="rounded-full bg-chip-neutral px-1.5 text-foreground tabular-nums">{formatCount(all.length)}</span>
+          </button>
+          {kinds.map((k) => {
+            const K = KIND[k]
+            const on = picked.has(k)
+            return (
+              <button key={k} type="button" aria-pressed={on} title={K.about} onClick={() => toggle(k)} className={tag(on)}>
+                <K.icon className={cn('size-3.5', on ? 'text-primary' : HUE[K.hue].text)} aria-hidden="true" />{K.plural}
+                <span className="rounded-full bg-chip-neutral px-1.5 text-foreground tabular-nums">{formatCount(all.filter((i) => i.kind === k).length)}</span>
+              </button>
+            )
+          })}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+        <ToggleGroup type="single" variant="outline" size="sm" value={layout} onValueChange={(v) => v && setLayout(v as typeof layout)} aria-label="Layout">
           <ToggleGroupItem value="board" aria-label="Board by state" title="Board by state"><Columns3 aria-hidden="true" /></ToggleGroupItem>
           <ToggleGroupItem value="list" aria-label="List" title="List"><List aria-hidden="true" /></ToggleGroupItem>
         </ToggleGroup>
+        </div>
       </div>
       {rows.length === 0 ? (
-        <EmptyState className="m-5" icon={Search} title="No item matches" />
+        <EmptyState className="m-5" icon={ListChecks} title="No item of these kinds" />
       ) : layout === 'board' ? (
         <>
           <div className="border-b">

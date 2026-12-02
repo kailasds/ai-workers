@@ -208,9 +208,10 @@ Files: `worker/brain-section.tsx` (new), `worker/knowledge-tab.tsx`, `worker/wor
 - **Identical items fold into one card** with "×16" and the total source runs. Cards are ordered by
   how many items they hold, then by the newest. Each card shows a coloured kind tile, the title, and
   "kind · N source runs". A card opens the existing item side panel.
-- **One filter row:** a Kind select (kinds at 0 are not offered; the kind's meaning shows behind the
-  i once one is picked), search, and a Board / List switch. The list is one row per item with kind,
-  runs and status, 7 a page, newest first.
+- **One filter row of kind tags:** All plus one tag per kind the Worker has (icon, name, count;
+  kinds at 0 get no tag). Pick any number of tags to combine kinds; All, or clearing every tag,
+  shows everything. The kind's meaning shows on hover. The Board / List switch sits at the right.
+  No search box. The list is one row per item with kind, runs and status, 7 a page, newest first.
 - **Tabs:** Learned items (32) · Lessons (24) · Context. The Knowledge tab is folded into Learned
   items. Skills appears only when the Worker has Skills in use. Old links to the Knowledge tab open
   Learned items.
