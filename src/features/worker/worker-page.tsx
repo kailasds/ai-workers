@@ -202,19 +202,6 @@ export function WorkerPage() {
         items={WORKER_SECTIONS.map((v) => ({ value: v.value, label: v.label, icon: SECTION_ICON[v.value], count: sectionCounts[v.value] }))}
       />
 
-      {section === 'brain' && (
-        <TabBar
-          label="Brain"
-          variant="sub"
-          className="-mb-2 rounded-xl border"
-          value={view === 'brain' ? 'learning' : view}
-          onChange={setView}
-          items={[
-            { value: 'knowledge', label: 'What it knows', icon: Brain },
-            { value: 'learning', label: 'What it is learning', icon: Sprout, count: learning?.skill_pipeline?.length || undefined },
-          ]}
-        />
-      )}
       {section === 'runs' && ops && (
         <TabBar label="Runs" variant="sub" className="-mb-2 rounded-xl border" value={view} onChange={setView} items={[{ value: 'runs', label: 'Runs', icon: Activity, count: ws.runs.length }, { value: 'meetings', label: 'Meetings', icon: MessageSquare }]} />
       )}
@@ -228,19 +215,28 @@ export function WorkerPage() {
           </div>
         )}
         {view === 'runs' && <RunsTab ws={ws} ops={ops} selected={run} onSelect={(r) => update({ run: r }, r !== null)} />}
-        {section === 'brain' && <div className="mb-5"><BrainAttention detail={learning} onReview={() => setView('learning')} /></div>}
-        {view === 'knowledge' && <KnowledgeTab comp={comp} />}
-        {/* How it learns opens over What it is learning; ?view=brain keeps old links and the back button working. */}
-        {(view === 'learning' || view === 'brain') &&
-          (learning ? (
-            <LearningView ws={ws} detail={learning} ops={ops} howOpen={view === 'brain'} onHow={(open) => setView(open ? 'brain' : 'learning')} />
-          ) : (
-            <div className="flex flex-col gap-3">
-              <div className="flex justify-end"><HowItLearnsButton onClick={() => setView('brain')} /></div>
-              <LearningTab ws={ws} ops={ops} />
-              <HowItLearnsSheet open={view === 'brain'} onClose={() => setView('learning')} ws={ws} detail={null} ops={ops} />
-            </div>
-          ))}
+        {/* Brain is one page: what it knows, then what it is learning. ?view=brain opens How it learns. */}
+        {section === 'brain' && (
+          <div className="flex flex-col gap-5">
+            <BrainAttention detail={learning} onReview={() => document.getElementById('skills-in-progress')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+            <KnowledgeTab comp={comp} />
+            <section id="what-it-is-learning" aria-labelledby="learning-heading" className="flex scroll-mt-6 flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <Sprout className="size-5 text-muted-foreground" aria-hidden="true" />
+                <h2 id="learning-heading" className="flex-1 text-section">What it is learning</h2>
+                {!learning && <HowItLearnsButton onClick={() => setView('brain')} />}
+              </div>
+              {learning ? (
+                <LearningView ws={ws} detail={learning} ops={ops} howOpen={view === 'brain'} onHow={(open) => setView(open ? 'brain' : 'knowledge')} />
+              ) : (
+                <>
+                  <LearningTab ws={ws} ops={ops} />
+                  <HowItLearnsSheet open={view === 'brain'} onClose={() => setView('knowledge')} ws={ws} detail={null} ops={ops} />
+                </>
+              )}
+            </section>
+          </div>
+        )}
         {view === 'sentinel' && <SentinelTab ws={ws} ops={ops} />}
         {view === 'runtimes' && <RuntimesTab ws={ws} ops={ops} />}
         {view === 'meetings' && <MeetingsTab ops={ops} />}

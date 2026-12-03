@@ -233,6 +233,9 @@ Files: `learning/learning-so-far.tsx`; `learning/learning-canvas.tsx` deleted.
   Domain languages 1 · EVAL Playbooks 12 · Definition of Done 5, in his order, with each row's
   version or Gate badge, paged at 7. One panel with tabs means a group of one never leaves a
   half-empty box beside a long one.
+- **Brain is one page, not two tabs.** What it knows comes first, then a "What it is learning"
+  section with Learning so far, Skills in progress and Memory records. The alert's Review button
+  scrolls to Skills in progress. Each What it knows tab still pages at 7 (EVAL Playbooks: 7 + 5).
 - **Learning so far moved to the top of What it is learning** (the flow, the kind tags and the
   board), with a Skill changes tab when there are any. Skills in progress and Memory records follow.
   The separate Learning status and What it learned panels are gone; they repeated the board.
