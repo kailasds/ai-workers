@@ -413,3 +413,17 @@ Files: `sentinel/decisions-page.tsx`.
 - `npx vitest run`: 35 of 35 pass.
 - `npm run build`: passes.
 - Every `after/` screenshot was taken from the running dev server.
+
+### Brain as one loop
+
+- **Brain map first.** Four tiles read left to right: Learns from runs (30 runs, 14 notes gathering) →
+  Sentinel checks (7 waiting) → It knows (8 Skills and languages, +11 learned) → Judged by (17 checks
+  and rules, 13 must pass). Each has an i and jumps to its section; the two learning tiles also focus
+  that board column.
+- **Plain names for the manager's groups.** What it knows is two equal cards: "How to do the work"
+  (Skills · Domain languages) and "How work is judged" (EVAL Playbooks · Definition of Done), each
+  paged at 7.
+- **Skills in progress live behind the alert.** The alert counts every Skill improving and what waits
+  or is stuck; Review opens them as a page, a row swaps to that Skill's path, Back steps out.
+- **Learning trimmed.** The panel is titled What it is learning; the three summary cards show only on
+  a phone (the board columns carry the counts); the kind tags sit behind a Kind button.

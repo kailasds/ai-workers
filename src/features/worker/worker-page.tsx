@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { Activity, ArrowLeft, Brain, Ellipsis, Fingerprint, GitBranch, LayoutDashboard, MessageSquare, Monitor, PackageCheck, Pencil, SearchX, Send, Server, ShieldCheck, Sprout, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -28,7 +28,8 @@ import { SimilarWorkers } from './similar-workers'
 import { VersionsTab } from './versions-tab'
 import { WorkerKpis } from './worker-kpis'
 import { MeetingsTab } from './operations'
-import { BrainAttention, HowItLearnsButton, HowItLearnsSheet, LearningView, useLearningDetail } from './brain-section'
+import { BrainAttention, HowItLearnsButton, HowItLearnsSheet, LearningView, SkillsInProgressPage, useLearningDetail } from './brain-section'
+import { BrainMap, type BrainTarget } from './brain-map'
 import { SECTION_OF, useWorkerParams, WORKER_SECTIONS, type WorkerSection, type WorkerView } from './use-worker-params'
 
 const SECTION_ICON: Record<WorkerSection, LucideIcon> = { package: LayoutDashboard, runs: Activity, brain: Brain, sentinel: ShieldCheck, runtimes: Server, versions: GitBranch }
@@ -146,6 +147,8 @@ export function WorkerPage() {
   const ops = opsRead.data ?? null
   const learning = useLearningDetail(id)
   const [identityOpen, setIdentityOpen] = useState(false)
+  const [skillsOpen, setSkillsOpen] = useState(false)
+  const [, setParams] = useSearchParams()
 
   useEffect(() => {
     if (data && !('redirect' in data)) document.title = `${data.worker.name} · AI Worker Platform`
@@ -181,6 +184,12 @@ export function WorkerPage() {
   }
   const section = SECTION_OF[view]
   const setView = (v: string) => update({ view: v, run: null }, true)
+  // A brain-map step jumps to its section; the two learning steps also focus that board column.
+  const goBrain = (t: BrainTarget) => {
+    if (t === 'gathering' || t === 'waiting') setParams((p) => { const n = new URLSearchParams(p); n.set('focus', t); return n }, { replace: true, preventScrollReset: true })
+    const target = t === 'work' ? 'knows-work' : t === 'judged' ? 'knows-judged' : 'learning-so-far'
+    requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
 
   return (
     <PageContainer aria-busy={pending}>
@@ -215,26 +224,27 @@ export function WorkerPage() {
           </div>
         )}
         {view === 'runs' && <RunsTab ws={ws} ops={ops} selected={run} onSelect={(r) => update({ run: r }, r !== null)} />}
-        {/* Brain is one page: what it knows, then what it is learning. ?view=brain opens How it learns. */}
+        {/* Brain reads as one loop: the map first, then what needs a person, what it knows and what
+            it is learning. ?view=brain opens How it learns. */}
         {section === 'brain' && (
           <div className="flex flex-col gap-5">
-            <BrainAttention detail={learning} onReview={() => document.getElementById('skills-in-progress')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+            <BrainMap runs={ws.runs.length} detail={learning} comp={comp} onGo={goBrain} />
+            <BrainAttention detail={learning} onReview={() => setSkillsOpen(true)} />
             <KnowledgeTab comp={comp} />
-            <section id="what-it-is-learning" aria-labelledby="learning-heading" className="flex scroll-mt-6 flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <Sprout className="size-5 text-muted-foreground" aria-hidden="true" />
-                <h2 id="learning-heading" className="flex-1 text-section">What it is learning</h2>
-                {!learning && <HowItLearnsButton onClick={() => setView('brain')} />}
-              </div>
-              {learning ? (
-                <LearningView ws={ws} detail={learning} ops={ops} howOpen={view === 'brain'} onHow={(open) => setView(open ? 'brain' : 'knowledge')} />
-              ) : (
-                <>
-                  <LearningTab ws={ws} ops={ops} />
-                  <HowItLearnsSheet open={view === 'brain'} onClose={() => setView('knowledge')} ws={ws} detail={null} ops={ops} />
-                </>
-              )}
-            </section>
+            {learning ? (
+              <LearningView ws={ws} detail={learning} ops={ops} howOpen={view === 'brain'} onHow={(open) => setView(open ? 'brain' : 'knowledge')} />
+            ) : (
+              <section id="learning-so-far" aria-labelledby="learning-heading" className="flex scroll-mt-6 flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <Sprout className="size-5 text-muted-foreground" aria-hidden="true" />
+                  <h2 id="learning-heading" className="flex-1 text-section">What it is learning</h2>
+                  <HowItLearnsButton onClick={() => setView('brain')} />
+                </div>
+                <LearningTab ws={ws} ops={ops} />
+                <HowItLearnsSheet open={view === 'brain'} onClose={() => setView('knowledge')} ws={ws} detail={null} ops={ops} />
+              </section>
+            )}
+            <SkillsInProgressPage open={skillsOpen} onClose={() => setSkillsOpen(false)} pipeline={learning?.skill_pipeline ?? []} />
           </div>
         )}
         {view === 'sentinel' && <SentinelTab ws={ws} ops={ops} />}

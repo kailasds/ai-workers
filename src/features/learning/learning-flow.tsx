@@ -171,7 +171,7 @@ function StateCard({ s, count, note, focus, onSelect }: { s: LearnState; count: 
  * The learning flow with its three state cards. `flush` drops the outer padding when it sits inside
  * a Panel that already has none.
  */
-export function LearningFlow({ counts, focus = null, onSelect }: { counts: Record<LearnState, number>; focus?: LearnState | null; onSelect: (s: LearnState) => void }) {
+export function LearningFlow({ counts, focus = null, onSelect, cardsOnPhoneOnly = false }: { counts: Record<LearnState, number>; focus?: LearnState | null; onSelect: (s: LearnState) => void; /** Under a board whose columns already carry the counts: the state cards only stand in for the flow on a phone. */ cardsOnPhoneOnly?: boolean }) {
   const total = counts.gathering + counts.waiting + counts.approved
   const notes: Record<LearnState, string | null> = {
     gathering: counts.gathering > 0 ? 'not used yet' : null,
@@ -183,7 +183,7 @@ export function LearningFlow({ counts, focus = null, onSelect }: { counts: Recor
       <div className="hidden px-7 pt-5 pb-1 md:block">
         <FlowSvg counts={counts} focus={focus} onSelect={onSelect} />
       </div>
-      <div className="grid md:grid-cols-3 md:divide-x md:border-t max-md:divide-y">
+      <div className={cn('grid md:grid-cols-3 md:divide-x md:border-t max-md:divide-y', cardsOnPhoneOnly && 'md:hidden')}>
         {(['gathering', 'waiting', 'approved'] as LearnState[]).map((s) => <StateCard key={s} s={s} count={counts[s]} note={notes[s]} focus={focus} onSelect={onSelect} />)}
       </div>
     </div>

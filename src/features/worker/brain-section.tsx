@@ -104,11 +104,11 @@ function MiniStepper({ p }: { p: SkillPipeline }) {
 }
 
 /** The full path for one Skill: every stage with when it was reached, and why it sits where it is. */
-function PipelineSheet({ p, onClose }: { p: SkillPipeline | null; onClose: () => void }) {
-  const at = p ? STAGES.findIndex((s) => s.key === p.stage) : -1
+function PipelineBody({ p }: { p: SkillPipeline }) {
+  const at = STAGES.findIndex((s) => s.key === p.stage)
   return (
-    <DetailSheet open={p !== null} onClose={onClose} title={p ? pipeName(p) : ''} description="Skill in progress">
-      {p && (
+    <div className="w-full rounded-xl border bg-card p-6">
+      {(
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone={PIPE_STATE[p.state].tone}>{PIPE_STATE[p.state].label}</StatusBadge>
@@ -143,15 +143,14 @@ function PipelineSheet({ p, onClose }: { p: SkillPipeline | null; onClose: () =>
           <p className="text-meta text-muted-foreground">Last change <Timestamp iso={p.updated_at} /></p>
         </div>
       )}
-    </DetailSheet>
+    </div>
   )
 }
 
 /** Skills on their way to being used: one row each, with a mini path and the reason it sits there. */
-function SkillsInProgress({ pipeline }: { pipeline: SkillPipeline[] }) {
+function SkillsInProgress({ pipeline, onOpen }: { pipeline: SkillPipeline[]; onOpen: (p: SkillPipeline) => void }) {
   const rows = [...pipeline].sort((a, b) => PIPE_ORDER.indexOf(a.state) - PIPE_ORDER.indexOf(b.state))
   const pg = useListPage(rows, ROW_PAGE)
-  const [open, setOpen] = useState<SkillPipeline | null>(null)
   return (
     <Panel id="skills-in-progress" title="Skills in progress" icon={Sparkles} hue="violet" count={rows.length} flush aside={<InfoTip label="About Skills in progress">Each Skill moves through seven stages: noticed in runs, due, drafted, checked, handed to the Worker, decided by Sentinel, then in use. Open a row for every stage.</InfoTip>}>
       {rows.length === 0 ? (
@@ -160,7 +159,7 @@ function SkillsInProgress({ pipeline }: { pipeline: SkillPipeline[] }) {
         <ul className="divide-y">
           {pg.visible.map((p) => (
             <li key={p.id}>
-              <button type="button" onClick={() => setOpen(p)} className="flex w-full items-center gap-4 px-5 py-3 text-left outline-none hover:bg-muted/50 focus-visible:bg-muted/50">
+              <button type="button" onClick={() => onOpen(p)} className="flex w-full items-center gap-4 px-5 py-3 text-left outline-none hover:bg-muted/50 focus-visible:bg-muted/50">
                 <Sparkles className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-item">{pipeName(p)}</span>
@@ -175,23 +174,35 @@ function SkillsInProgress({ pipeline }: { pipeline: SkillPipeline[] }) {
         </ul>
       )}
       <ListPager p={pg} label="Skills in progress" />
-      <PipelineSheet p={open} onClose={() => setOpen(null)} />
     </Panel>
+  )
+}
+
+/**
+ * Skills in progress as their own page, opened from the Brain alert. A row swaps the page to that
+ * Skill's full path; Back returns to the list, then to the Brain.
+ */
+export function SkillsInProgressPage({ open, onClose, pipeline }: { open: boolean; onClose: () => void; pipeline: SkillPipeline[] }) {
+  const [row, setRow] = useState<SkillPipeline | null>(null)
+  const close = () => (row ? setRow(null) : onClose())
+  return (
+    <DetailSheet open={open} onClose={close} title={row ? pipeName(row) : 'Skills in progress'} description={row ? 'Skill in progress' : undefined} bare>
+      {row ? <PipelineBody p={row} /> : <SkillsInProgress pipeline={pipeline} onOpen={setRow} />}
+    </DetailSheet>
   )
 }
 
 // ── What it is learning ─────────────────────────────────────────────────────
 
 /**
- * What it is learning: Learning so far first (the flow, the kind tags and the board), then the
- * Skills on their way, then its memory. How it learns opens from the heading button.
+ * What it is learning: the flow and the board, then its memory. Skills in progress open from the
+ * Brain alert; How it learns opens from the heading button.
  */
 export function LearningView({ ws, detail, ops, howOpen, onHow }: { ws: WorkerWorkspace; detail: WorkerLearningDetail; ops: WorkerOperations | null; howOpen: boolean; onHow: (open: boolean) => void }) {
   const [tab, setTab] = useState<SoFarTab>('overview')
   return (
     <div className="flex flex-col gap-5">
-      <LearningSoFar detail={detail} tab={tab} onTab={setTab} aside={<HowItLearnsButton onClick={() => onHow(true)} />} />
-      <SkillsInProgress pipeline={detail.skill_pipeline ?? []} />
+      <LearningSoFar title="What it is learning" detail={detail} tab={tab} onTab={setTab} aside={<HowItLearnsButton onClick={() => onHow(true)} />} />
       {ops && <MemoryRecordsCard ops={ops} />}
       <HowItLearnsSheet open={howOpen} onClose={() => onHow(false)} ws={ws} detail={detail} ops={ops} />
     </div>
@@ -216,18 +227,20 @@ export function HowItLearnsSheet({ open, onClose, ws, detail, ops }: { open: boo
 /** Above every Brain view: what waits on a person or has stopped moving. Nothing when all is well. */
 export function BrainAttention({ detail, onReview }: { detail: WorkerLearningDetail | null; onReview: () => void }) {
   const pipeline = detail?.skill_pipeline ?? []
-  const waiting = pipeline.filter((p) => p.state === 'waiting')
-  const stuck = pipeline.filter((p) => p.state === 'stopped')
-  if (waiting.length + stuck.length === 0) return null
+  if (pipeline.length === 0) return null
+  const waiting = pipeline.filter((p) => p.state === 'waiting').length
+  const stuck = pipeline.filter((p) => p.state === 'stopped').length
+  const needs = waiting + stuck > 0
   const parts = [
-    waiting.length > 0 && `${waiting.length} Skill ${waiting.length === 1 ? 'change waits' : 'changes wait'} for Sentinel`,
-    ...stuck.map((s) => `${s.skill} stopped ${s.attempts} ${s.attempts === 1 ? 'time' : 'times'} at ${STAGES.find((x) => x.key === s.stage)!.label}`),
+    `${pipeline.length} ${pipeline.length === 1 ? 'Skill' : 'Skills'} improving`,
+    waiting > 0 && `${waiting} ${waiting === 1 ? 'waits' : 'wait'} for Sentinel`,
+    stuck > 0 && `${stuck} stuck`,
   ].filter(Boolean)
   return (
-    <div role="status" className="flex items-center gap-3 rounded-xl border border-warning/30 bg-warning/10 px-5 py-3 text-body text-warning">
-      <TriangleAlert className="size-5 shrink-0" aria-hidden="true" />
+    <div role="status" className={cn('flex items-center gap-3 rounded-xl border px-5 py-3 text-body', needs ? 'border-warning/30 bg-warning/10 text-warning' : 'bg-card')}>
+      {needs ? <TriangleAlert className="size-5 shrink-0" aria-hidden="true" /> : <Sparkles className="size-5 shrink-0 text-hue-violet" aria-hidden="true" />}
       <span className="min-w-0 flex-1">{parts.join(' · ')}</span>
-      <Button size="sm" variant="outline" className="bg-card" onClick={onReview}>Review</Button>
+      <Button size="sm" variant="outline" className="bg-card" onClick={onReview}>{needs ? 'Review' : 'View'}</Button>
     </div>
   )
 }

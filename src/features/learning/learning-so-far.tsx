@@ -5,11 +5,13 @@ import {
   ArrowUpRight,
   BookOpen,
   Building2,
+  ChevronDown,
   ChevronRight,
   CircleCheck,
   CircleDashed,
   Columns3,
   FileText,
+  Filter,
   GitFork,
   GitPullRequestArrow,
   GraduationCap,
@@ -219,6 +221,7 @@ function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i
     setParams((p) => { const n = new URLSearchParams(p); if (focus === st) n.delete('focus'); else n.set('focus', st); return n }, { replace: true, preventScrollReset: true })
   }
   const [picked, setPicked] = useState<Set<LearnedKind>>(new Set())
+  const [kindsOpen, setKindsOpen] = useState(false)
   const all = detail.items
   const rows = all.filter((i) => picked.size === 0 || picked.has(i.kind))
   const kinds = KIND_ORDER.filter((k) => all.some((i) => i.kind === k))
@@ -228,8 +231,21 @@ function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i
 
   return (
     <div className="flex flex-col">
-      <div className="flex flex-col gap-3 border-b px-5 py-3 lg:flex-row lg:items-start">
-        <div role="group" aria-label="Filter by kind" className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+      <div className="flex flex-col gap-3 border-b px-5 py-3">
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" aria-expanded={kindsOpen} aria-controls="kind-tags" onClick={() => setKindsOpen((o) => !o)}>
+            <Filter aria-hidden="true" />Kind{picked.size > 0 && <span className="rounded-full bg-primary-soft px-1.5 text-meta text-primary-strong tabular-nums">{picked.size}</span>}
+            <ChevronDown className={cn('transition-transform', kindsOpen && 'rotate-180')} aria-hidden="true" />
+          </Button>
+          {picked.size > 0 && <Button variant="ghost" size="sm" onClick={() => setPicked(new Set())}>Clear</Button>}
+          <span className="flex-1" />
+        <ToggleGroup type="single" variant="outline" size="sm" value={layout} onValueChange={(v) => v && setLayout(v as typeof layout)} aria-label="Layout">
+          <ToggleGroupItem value="board" aria-label="Board by state" title="Board by state"><Columns3 aria-hidden="true" /></ToggleGroupItem>
+          <ToggleGroupItem value="list" aria-label="List" title="List"><List aria-hidden="true" /></ToggleGroupItem>
+        </ToggleGroup>
+        </div>
+        {kindsOpen && (
+        <div id="kind-tags" role="group" aria-label="Filter by kind" className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
           <button type="button" aria-pressed={picked.size === 0} onClick={() => setPicked(new Set())} className={tag(picked.size === 0)}>
             <ListChecks className="size-3.5" aria-hidden="true" />All<span className="rounded-full bg-chip-neutral px-1.5 text-foreground tabular-nums">{formatCount(all.length)}</span>
           </button>
@@ -244,19 +260,14 @@ function Overview({ detail, onOpen }: { detail: WorkerLearningDetail; onOpen: (i
             )
           })}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-        <ToggleGroup type="single" variant="outline" size="sm" value={layout} onValueChange={(v) => v && setLayout(v as typeof layout)} aria-label="Layout">
-          <ToggleGroupItem value="board" aria-label="Board by state" title="Board by state"><Columns3 aria-hidden="true" /></ToggleGroupItem>
-          <ToggleGroupItem value="list" aria-label="List" title="List"><List aria-hidden="true" /></ToggleGroupItem>
-        </ToggleGroup>
-        </div>
+        )}
       </div>
       {rows.length === 0 ? (
         <EmptyState className="m-5" icon={ListChecks} title="No item of these kinds" />
       ) : layout === 'board' ? (
         <>
           <div className="border-b">
-            <LearningFlow counts={countStates(rows)} focus={focus} onSelect={setFocus} />
+            <LearningFlow counts={countStates(rows)} focus={focus} onSelect={setFocus} cardsOnPhoneOnly />
           </div>
           <div className="grid items-start gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-2">
             {COLUMNS.map((col, i) => (
@@ -345,7 +356,7 @@ export function WhatItHasLearned({ detail, onAll }: { detail: WorkerLearningDeta
 export type SoFarTab = 'overview' | 'lessons' | 'skills' | 'changes' | 'knowledge' | 'context'
 
 /** The Worker's learning, one tab at a time; an item opens in the side panel from any tab. */
-export function LearningSoFar({ detail, tab, onTab, aside }: { detail: WorkerLearningDetail; tab: SoFarTab; onTab: (t: SoFarTab) => void; /** An action on the right of the heading. */ aside?: React.ReactNode }) {
+export function LearningSoFar({ title = 'Learning so far', detail, tab, onTab, aside }: { title?: string; detail: WorkerLearningDetail; tab: SoFarTab; onTab: (t: SoFarTab) => void; /** An action on the right of the heading. */ aside?: React.ReactNode }) {
   const [open, setOpen] = useState<LearnedItem | null>(null)
   const lessons = detail.lessons.length
   const skills = detail.skills_in_use.length
@@ -368,10 +379,10 @@ export function LearningSoFar({ detail, tab, onTab, aside }: { detail: WorkerLea
     <section id="learning-so-far" aria-labelledby="so-far-title" className="scroll-mt-24 overflow-hidden rounded-xl border bg-card">
       <h2 id="so-far-title" className="flex items-center gap-3 border-b px-5 py-3.5 text-item">
         <span aria-hidden="true" className={cn('grid size-8 place-items-center rounded-block [&>svg]:size-4', HUE.cyan.soft, HUE.cyan.text)}><GitFork /></span>
-        <span className="flex-1">Learning so far</span>
+        <span className="flex-1">{title}</span>
         {aside}
       </h2>
-      <TabBar label="Learning so far" value={current} onChange={(v) => onTab(v as SoFarTab)} items={items} />
+      <TabBar label={title} value={current} onChange={(v) => onTab(v as SoFarTab)} items={items} />
       {current === 'overview' && <Overview detail={detail} onOpen={setOpen} />}
       {current === 'lessons' && <div className="p-5"><LessonsPanel detail={detail} /></div>}
       {current === 'skills' && (detail.skills_in_use.length === 0 ? <EmptyState className="m-5" icon={Wrench} title="No Skills yet" /> : (
